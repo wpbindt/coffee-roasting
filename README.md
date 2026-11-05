@@ -17,17 +17,28 @@ need in separate terminals first, then run the tests.
 npx nx serve frontend
 
 # terminal 2
-npx nx e2e acceptance-tests
+npx nx ui acceptance-tests
 ```
 
-If you forget, the failure is explicit:
+Which app you need running depends on the target (see below): `ui` needs the
+frontend, `backend` needs the backend.
 
-```
-net::ERR_CONNECTION_REFUSED at http://localhost:4200/
+```sh
+# terminal 1
+npx nx serve backend
+
+# terminal 2
+npx nx no-ui acceptance-tests
 ```
 
-The frontend is expected at `http://localhost:4200`. Override with the
-`FRONTEND_URL` environment variable.
+If you forget, the failure is explicit — `net::ERR_CONNECTION_REFUSED at
+http://localhost:4200/` for the frontend, `Connection refused (localhost:5080)`
+for the backend. A stopped server never looks like a missing feature.
+
+| App | Default address | Override with |
+| --- | --- | --- |
+| frontend | `http://localhost:4200` | `FRONTEND_URL` |
+| backend | `http://localhost:5080` | `BACKEND_URL` |
 
 ### Choosing a target
 
@@ -38,23 +49,25 @@ than the values below, fails the run with a message listing what is supported.
 | Value | Meaning |
 | --- | --- |
 | `ui` | Drive a real browser against the frontend. |
-| `backend` | Drive the backend directly, no browser. Not implemented yet. |
+| `backend` | Drive the backend's HTTP API directly, no browser. |
 
-The `e2e` target sets it to `ui`, so no shell ceremony is needed:
+There is one Nx target per value, each setting the variable itself, so no shell
+ceremony is needed:
 
-```sh
-npx nx e2e acceptance-tests
-```
+| Target | Runs with | Needs running |
+| --- | --- | --- |
+| `npx nx ui acceptance-tests` | `ui` | frontend |
+| `npx nx no-ui acceptance-tests` | `backend` | backend |
 
-Note that this value wins over anything exported in your shell. To run a
-different target, invoke the tests directly:
-
-```sh
-ACCEPTANCE_TEST_TARGET=backend dotnet test apps/acceptance-tests/AcceptanceTests.csproj
-```
+Both set the variable through `options.env`, which wins over anything exported
+in your shell — so `ACCEPTANCE_TEST_TARGET=backend npx nx ui ...` will still
+run the UI target. Use the matching Nx target, or invoke `dotnet test` directly.
 
 The feature files are the same either way; only the driver behind the steps
-changes.
+changes. Be aware that the two drivers currently verify slightly different
+things: the UI driver checks for a link whose accessible name is "Guide to
+coffee roasting", while the backend driver can only check that `/guide` returns
+a URL, because the payload carries no name.
 
 ## Run tasks
 

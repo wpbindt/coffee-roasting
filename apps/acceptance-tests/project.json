@@ -12,13 +12,23 @@
         "command": "dotnet build apps/acceptance-tests/AcceptanceTests.csproj"
       }
     },
-    "e2e": {
+    "ui": {
       "executor": "nx:run-commands",
       "options": {
         "cwd": "{workspaceRoot}",
         "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj",
         "env": {
           "ACCEPTANCE_TEST_TARGET": "ui"
+        }
+      }
+    },
+    "no-ui": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj",
+        "env": {
+          "ACCEPTANCE_TEST_TARGET": "backend"
         }
       }
     }
