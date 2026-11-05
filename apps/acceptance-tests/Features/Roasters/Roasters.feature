@@ -5,4 +5,12 @@ Feature: Creating roasters
 
   Scenario: A newly added roaster can be found
     Given I add a roaster named "Bob"
-    Then I see exactly one roaster named "Bob"
+    Then I see exactly 1 roasters named "Bob"
+
+  Scenario: No roasters means no roasters
+    Then I see exactly 0 roasters named "Bob"
+
+  Scenario: Multiple roasters can be added
+    Given I add a roaster named "Bob"
+    Given I add a roaster named "Alice"
+    Then I see exactly 1 roasters named "Bob"

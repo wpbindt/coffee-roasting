@@ -11,10 +11,10 @@ public sealed class RoasterStepDefinitions(RoasterDriver roasters)
     public async Task GivenIAddARoasterNamed(RoasterContext roaster) =>
         await roasters.AddRoaster(roaster.Name);
 
-    [Then("I see exactly one roaster named {string}")]
-    public async Task ThenISeeExactlyOneRoasterNamed(RoasterContext roaster)
+    [Then("I see exactly {int} roasters named {string}")]
+    public async Task ThenISeeExactlyNumRoasterNamed(int num, RoasterContext roaster)
     {
         var count = await roasters.CountRoastersNamed(roaster.Name);
-        Assert.True(count == 1, $"expected exactly one roaster named {roaster.Name}, but found {count}");
+        Assert.True(count == num, $"expected exactly one roaster named {roaster.Name}, but found {count}");
     }
 }
