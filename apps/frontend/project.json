@@ -47,7 +47,10 @@
           "extractLicenses": false,
           "sourceMap": true
         }
-      }
+      },
+      "dependsOn": [
+        "generate-api-client"
+      ]
     },
     "serve": {
       "continuous": true,
@@ -66,7 +69,10 @@
       },
       "options": {
         "port": 4200
-      }
+      },
+      "dependsOn": [
+        "generate-api-client"
+      ]
     },
     "serve-static": {
       "continuous": true,
@@ -81,6 +87,46 @@
         "buildTarget": "frontend:build",
         "staticFilePath": "dist/apps/frontend/browser",
         "spa": true
+      }
+    },
+    "generate-api-client": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        {
+          "projects": [
+            "backend"
+          ],
+          "target": "build"
+        }
+      ],
+      "outputs": [
+        "{workspaceRoot}/apps/frontend/src/generated/backend-api.ts"
+      ],
+      "cache": true,
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "command": "pnpm generate:api-client"
+      },
+      "inputs": [
+        "{workspaceRoot}/apps/backend/**/*.cs",
+        "{workspaceRoot}/apps/backend/**/*.csproj"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "generate-api-client"
+      ]
+    },
+    "watch": {
+      "continuous": true,
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "parallel": true,
+        "commands": [
+          "nx serve frontend",
+          "chokidar apps/backend/Backend.json -c 'pnpm generate:api-client'"
+        ]
       }
     }
   }

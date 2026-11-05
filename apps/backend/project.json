@@ -19,6 +19,14 @@
         "cwd": "{workspaceRoot}",
         "command": "dotnet run --project apps/backend/Backend.csproj"
       }
+    },
+    "watch": {
+      "continuous": true,
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "command": "dotnet watch --no-hot-reload run --project apps/backend/Backend.csproj"
+      }
     }
   }
 }

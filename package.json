@@ -2,7 +2,9 @@
   "name": "@coffee-roasting/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "generate:api-client": "nswag openapi2tsclient /input:apps/backend/Backend.json /output:apps/frontend/src/generated/backend-api.ts /template:Fetch /className:BackendApiClient /typeScriptVersion:5.0"
+  },
   "private": true,
   "devDependencies": {
     "@angular-devkit/core": "~22.2.0",
@@ -20,10 +22,12 @@
     "@swc/helpers": "~0.5.18",
     "@types/jest": "~30.0.0",
     "@types/node": "^22.0.0",
+    "chokidar-cli": "3.0.0",
     "jest": "~30.3.0",
     "jest-environment-jsdom": "~30.3.0",
     "jest-preset-angular": "~17.0.0",
     "jest-util": "~30.3.0",
+    "nswag": "14.7.1",
     "nx": "24.0.4",
     "prettier": "~3.6.2",
     "ts-jest": "^29.4.7",

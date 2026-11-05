@@ -58,3 +58,6 @@ obj/
 # The backend emits its OpenAPI document at build time; the acceptance tests
 # generate their client from it. Both are build output.
 apps/backend/Backend.json
+
+# The frontend's typed backend client, generated from that document
+apps/frontend/src/generated/
