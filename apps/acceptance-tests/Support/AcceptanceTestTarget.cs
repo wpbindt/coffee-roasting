@@ -6,8 +6,14 @@ public enum AcceptanceTestTarget
     /// <summary>Drive a real browser against the frontend.</summary>
     Ui,
 
-    /// <summary>Drive the backend directly, without a browser.</summary>
+    /// <summary>Drive the backend over HTTP, without a browser.</summary>
     Backend,
+
+    /// <summary>
+    /// Drive the backend hosted in memory: same pipeline, no socket and
+    /// nothing for the developer to start.
+    /// </summary>
+    NoIo,
 }
 
 public static class AcceptanceTestTargetResolver
@@ -19,6 +25,7 @@ public static class AcceptanceTestTargetResolver
         {
             ["ui"] = AcceptanceTestTarget.Ui,
             ["backend"] = AcceptanceTestTarget.Backend,
+            ["no-io"] = AcceptanceTestTarget.NoIo,
         };
 
     private static string Supported => string.Join(", ", Targets.Keys);

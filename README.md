@@ -49,7 +49,8 @@ than the values below, fails the run with a message listing what is supported.
 | Value | Meaning |
 | --- | --- |
 | `ui` | Drive a real browser against the frontend. |
-| `backend` | Drive the backend's HTTP API directly, no browser. |
+| `backend` | Drive the backend's HTTP API over a real socket, no browser. |
+| `no-io` | Host the backend in memory and drive the same HTTP API. No socket, nothing to start. |
 
 There is one Nx target per value, each setting the variable itself, so no shell
 ceremony is needed:
@@ -58,10 +59,18 @@ ceremony is needed:
 | --- | --- | --- |
 | `npx nx ui acceptance-tests` | `ui` | frontend |
 | `npx nx no-ui acceptance-tests` | `backend` | backend |
+| `npx nx no-io acceptance-tests` | `no-io` | **nothing** |
 
-Both set the variable through `options.env`, which wins over anything exported
+`no-io` hosts the backend with `WebApplicationFactory`, so the full request
+pipeline — routing, serialisation, status codes — still runs, but over an
+in-memory transport instead of a socket. It verifies exactly what `no-ui`
+verifies; it is just faster and needs no terminal of its own.
+
+Each sets the variable through `options.env`, which wins over anything exported
 in your shell — so `ACCEPTANCE_TEST_TARGET=backend npx nx ui ...` will still
 run the UI target. Use the matching Nx target, or invoke `dotnet test` directly.
+`BACKEND_URL` and `FRONTEND_URL` are not set by any target, so those still work
+from the shell (and `BACKEND_URL` is simply unused by `no-io`).
 
 The feature files are the same either way; only the driver behind the steps
 changes. Be aware that the two drivers currently verify slightly different

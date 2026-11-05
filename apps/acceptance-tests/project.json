@@ -31,6 +31,16 @@
           "ACCEPTANCE_TEST_TARGET": "backend"
         }
       }
+    },
+    "no-io": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj",
+        "env": {
+          "ACCEPTANCE_TEST_TARGET": "no-io"
+        }
+      }
     }
   }
 }
