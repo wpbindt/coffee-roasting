@@ -1,0 +1,23 @@
+{
+  "name": "acceptance-tests",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/acceptance-tests",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "command": "dotnet build apps/acceptance-tests/AcceptanceTests.csproj"
+      }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "command": "start-server-and-test \"nx serve frontend\" http://localhost:4200 \"dotnet test apps/acceptance-tests/AcceptanceTests.csproj\""
+      }
+    }
+  }
+}
