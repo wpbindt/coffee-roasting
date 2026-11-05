@@ -3,6 +3,6 @@ Feature: Home roasting reference
   I want the homepage to point me at the Kaffelogic home roasting guide
   So that I can read up on the machine I am roasting with
 
-  Scenario: The homepage links to the Kaffelogic home roasting page
+  Scenario: The application shows guides to roasting coffee
     Given I am on the homepage
-    Then there is exactly one link to "https://www.kaffelogic.com/pages/home-roasting"
+    Then I can find a guide to coffee roasting

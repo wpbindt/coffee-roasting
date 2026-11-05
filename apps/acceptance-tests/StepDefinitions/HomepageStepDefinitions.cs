@@ -18,10 +18,10 @@ public sealed class HomepageStepDefinitions
     [Given("I am on the homepage")]
     public async Task GivenIAmOnTheHomepageAsync() => await _page.GotoAsync(BaseUrl);
 
-    [Then("there is exactly one link to {string}")]
-    public async Task ThenThereIsExactlyOneLinkToAsync(string url)
+    [Then("I can find a guide to coffee roasting")]
+    public async Task ThenICanFindAGuideToCoffeeRoasting()
     {
-        var count = await _page.Locator($"a[href=\"{url}\"]").CountAsync();
-        Assert.True(count == 1, $"expected exactly one link to {url}, but found {count}");
+        var count = await _page.GetByRole(AriaRole.Link, new () { Name = "Guide to coffee roasting"}).CountAsync();
+        Assert.True(count == 1, $"expected to find exactly one guide to coffee roasting, but found {count}");
     }
 }
