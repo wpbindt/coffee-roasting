@@ -1,1 +1,3 @@
-<a aria-label="Guide to coffee roasting" href="https://www.kaffelogic.com/pages/home-roasting">Click here for roasting!</a>
+@if (guideUrl(); as url) {
+  <a aria-label="Guide to coffee roasting" [href]="url">Click here for roasting!</a>
+}

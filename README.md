@@ -14,14 +14,21 @@ need in separate terminals first, then run the tests.
 
 ```sh
 # terminal 1
-npx nx serve frontend
+npx nx serve backend
 
 # terminal 2
+npx nx serve frontend
+
+# terminal 3
 npx nx ui acceptance-tests
 ```
 
-Which app you need running depends on the target (see below): `ui` needs the
-frontend, `backend` needs the backend.
+The homepage fetches its content from the backend, so a `ui` run needs **both**
+servers. The frontend calls `http://localhost:5080/guide` directly — the URL is
+hardcoded in `apps/frontend/src/app/app.ts`, and the backend allows the
+`http://localhost:4200` origin via CORS (`apps/backend/Program.cs`). Both are
+hardcoded for local development and will need to come from configuration before
+this runs anywhere else.
 
 ```sh
 # terminal 1
@@ -57,7 +64,7 @@ ceremony is needed:
 
 | Target | Runs with | Needs running |
 | --- | --- | --- |
-| `npx nx ui acceptance-tests` | `ui` | frontend |
+| `npx nx ui acceptance-tests` | `ui` | frontend **and** backend |
 | `npx nx no-ui acceptance-tests` | `backend` | backend |
 | `npx nx no-io acceptance-tests` | `no-io` | **nothing** |
 
