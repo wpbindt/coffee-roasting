@@ -1,5 +1,8 @@
 module.exports = {
   displayName: 'frontend',
+  // The frontend is currently covered by the acceptance tests only; without
+  // this, jest exits 1 as soon as there are no spec files.
+  passWithNoTests: true,
   preset: '../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   coverageDirectory: '../../coverage/apps/frontend',

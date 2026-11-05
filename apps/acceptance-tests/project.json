@@ -16,7 +16,7 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": "{workspaceRoot}",
-        "command": "start-server-and-test \"nx serve frontend\" http://localhost:4200 \"dotnet test apps/acceptance-tests/AcceptanceTests.csproj\""
+        "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj"
       }
     }
   }

@@ -6,6 +6,29 @@
 
 [Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
 
+## Running the acceptance tests
+
+The acceptance tests drive a real browser against a running application. They do
+**not** start anything themselves — that is the developer's job. Start what you
+need in separate terminals first, then run the tests.
+
+```sh
+# terminal 1
+npx nx serve frontend
+
+# terminal 2
+npx nx e2e acceptance-tests
+```
+
+If you forget, the failure is explicit:
+
+```
+net::ERR_CONNECTION_REFUSED at http://localhost:4200/
+```
+
+The frontend is expected at `http://localhost:4200`. Override with the
+`FRONTEND_URL` environment variable.
+
 ## Run tasks
 
 To run tasks with Nx use:
