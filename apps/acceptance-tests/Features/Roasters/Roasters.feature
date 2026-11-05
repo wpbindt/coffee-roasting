@@ -3,5 +3,6 @@ Feature: Creating roasters
   I want to add roasters to the application
   So that they can use the application to help them roast coffee
 
-  Scenario: The application has no registered roasters
-    Then I see 0 roasters in the application
+  Scenario: A newly added roaster can be found
+    Given I add a roaster named "Bob"
+    Then I see exactly one roaster named "Bob"

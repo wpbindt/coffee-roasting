@@ -6,14 +6,16 @@ using Reqnroll.BoDi;
 namespace CoffeeRoasting.AcceptanceTests.Support;
 
 /// <summary>
-/// Owns the typed API client the backend scenarios talk through. One client for
-/// the whole run, handed to each scenario — the mirror image of how
-/// <see cref="BrowserHooks"/> treats the browser.
+/// Owns the typed API client, and provides it on <em>every</em> target.
 ///
-/// Both backend targets use the same client and the same driver; they differ
-/// only in what sits behind it. <c>backend</c> talks to a server the developer
-/// started, over a real socket. <c>no-io</c> hosts the application in memory,
-/// so the full request pipeline still runs with nothing to start.
+/// <para>
+/// Some capabilities have no UI and never will — creating roasters, for one —
+/// so a scenario must be free to mix backend-only steps with UI steps. That is
+/// only possible if the backend client exists during a browser run too. The
+/// target therefore chooses the <em>transport</em>, not whether the channel
+/// exists at all: <c>no-io</c> hosts the application in memory, everything else
+/// talks to a running server over a socket.
+/// </para>
 /// </summary>
 [Binding]
 public sealed class BackendHooks(IObjectContainer container)
@@ -24,9 +26,6 @@ public sealed class BackendHooks(IObjectContainer container)
 
     private static AcceptanceTestTarget Target => AcceptanceTestTargetResolver.Current;
 
-    private static bool TargetsBackend =>
-        Target is AcceptanceTestTarget.Backend or AcceptanceTestTarget.NoIo;
-
     private static string BaseUrl =>
         Environment.GetEnvironmentVariable("BACKEND_URL") ?? "http://localhost:5080";
 
@@ -35,15 +34,11 @@ public sealed class BackendHooks(IObjectContainer container)
     {
         _transport = Target switch
         {
-            AcceptanceTestTarget.Backend => new HttpClient { BaseAddress = new Uri(BaseUrl) },
             AcceptanceTestTarget.NoIo => CreateInMemoryTransport(),
-            _ => null,
+            _ => new HttpClient { BaseAddress = new Uri(BaseUrl) },
         };
 
-        if (_transport is not null)
-        {
-            _api = new BackendApiClient(_transport.BaseAddress!.ToString(), _transport);
-        }
+        _api = new BackendApiClient(_transport.BaseAddress!.ToString(), _transport);
     }
 
     private static HttpClient CreateInMemoryTransport()
@@ -55,11 +50,6 @@ public sealed class BackendHooks(IObjectContainer container)
     [BeforeScenario]
     public void ProvideApiClient()
     {
-        if (!TargetsBackend)
-        {
-            return;
-        }
-
         if (_api is null)
         {
             throw new InvalidOperationException(
