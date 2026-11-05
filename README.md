@@ -29,6 +29,33 @@ net::ERR_CONNECTION_REFUSED at http://localhost:4200/
 The frontend is expected at `http://localhost:4200`. Override with the
 `FRONTEND_URL` environment variable.
 
+### Choosing a target
+
+`ACCEPTANCE_TEST_TARGET` selects how the scenarios reach the application. It is
+required, and matched exactly — leaving it unset, or giving it anything other
+than the values below, fails the run with a message listing what is supported.
+
+| Value | Meaning |
+| --- | --- |
+| `ui` | Drive a real browser against the frontend. |
+| `backend` | Drive the backend directly, no browser. Not implemented yet. |
+
+The `e2e` target sets it to `ui`, so no shell ceremony is needed:
+
+```sh
+npx nx e2e acceptance-tests
+```
+
+Note that this value wins over anything exported in your shell. To run a
+different target, invoke the tests directly:
+
+```sh
+ACCEPTANCE_TEST_TARGET=backend dotnet test apps/acceptance-tests/AcceptanceTests.csproj
+```
+
+The feature files are the same either way; only the driver behind the steps
+changes.
+
 ## Run tasks
 
 To run tasks with Nx use:
