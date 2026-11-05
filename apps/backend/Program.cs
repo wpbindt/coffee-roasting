@@ -10,6 +10,9 @@ app.MapOpenApi();
 app.MapGet("/guide", () => new Guide("https://www.kaffelogic.com/pages/home-roasting"))
    .WithName("GetGuide");
 
+app.MapGet("/roasters", () => new List<int>())
+   .WithName("GetRoasters");
+
 app.Run();
 
 internal sealed record Guide(string Url);
