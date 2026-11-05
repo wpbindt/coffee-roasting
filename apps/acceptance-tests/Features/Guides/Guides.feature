@@ -4,5 +4,4 @@ Feature: Home roasting reference
   So that I can read up on the machine I am roasting with
 
   Scenario: The application shows guides to roasting coffee
-    Given I am on the homepage
     Then I can find a guide to coffee roasting

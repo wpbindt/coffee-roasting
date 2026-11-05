@@ -10,9 +10,6 @@ namespace CoffeeRoasting.AcceptanceTests.Features.Guides;
 /// </summary>
 public sealed class BackendGuideDriver(BackendApiClient api) : IGuideDriver
 {
-    /// <summary>Arriving somewhere is a UI idea; the backend has no homepage.</summary>
-    public Task OpenHomepage() => Task.CompletedTask;
-
     public async Task<int> CountGuidesToCoffeeRoasting()
     {
         var guide = await api.GetGuideAsync();

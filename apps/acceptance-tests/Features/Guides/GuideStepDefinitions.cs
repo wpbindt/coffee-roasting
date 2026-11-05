@@ -6,9 +6,6 @@ namespace CoffeeRoasting.AcceptanceTests.Features.Guides;
 [Binding]
 public sealed class GuideStepDefinitions(IGuideDriver guides)
 {
-    [Given("I am on the homepage")]
-    public async Task GivenIAmOnTheHomepage() => await guides.OpenHomepage();
-
     [Then("I can find a guide to coffee roasting")]
     public async Task ThenICanFindAGuideToCoffeeRoasting()
     {

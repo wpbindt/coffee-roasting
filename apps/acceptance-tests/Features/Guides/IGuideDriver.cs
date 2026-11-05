@@ -6,8 +6,6 @@ namespace CoffeeRoasting.AcceptanceTests.Features.Guides;
 /// </summary>
 public interface IGuideDriver
 {
-    Task OpenHomepage();
-
-    /// <summary>How many guides to coffee roasting the homepage offers.</summary>
+    /// <summary>How many guides to coffee roasting the application offers.</summary>
     Task<int> CountGuidesToCoffeeRoasting();
 }

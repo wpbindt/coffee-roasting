@@ -8,14 +8,14 @@ public sealed class UiGuideDriver(IPage page) : IGuideDriver
     private static string BaseUrl =>
         Environment.GetEnvironmentVariable("FRONTEND_URL") ?? "http://localhost:4200";
 
-    /// <summary>
-    /// The homepage fetches its content from the backend, so "I am on the
-    /// homepage" means the page has finished loading, not just that navigation
-    /// returned.
-    /// </summary>
-    public async Task OpenHomepage() =>
+    public async Task<int> CountGuidesToCoffeeRoasting()
+    {
+        // Where the guides live, and getting there, are details of this
+        // transport. The page fetches its content, so wait for it to settle.
         await page.GotoAsync(BaseUrl, new() { WaitUntil = WaitUntilState.NetworkIdle });
 
-    public async Task<int> CountGuidesToCoffeeRoasting() =>
-        await page.GetByRole(AriaRole.Link, new() { Name = "Guide to coffee roasting" }).CountAsync();
+        return await page
+            .GetByRole(AriaRole.Link, new() { Name = "Guide to coffee roasting" })
+            .CountAsync();
+    }
 }
