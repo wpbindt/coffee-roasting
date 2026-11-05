@@ -1,7 +1,11 @@
 var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
+builder.Services.AddOpenApi();
 
-app.MapGet("/guide", () => new Guide("https://www.kaffelogic.com/pages/home-roasting"));
+var app = builder.Build();
+app.MapOpenApi();
+
+app.MapGet("/guide", () => new Guide("https://www.kaffelogic.com/pages/home-roasting"))
+   .WithName("GetGuide");
 
 app.Run();
 

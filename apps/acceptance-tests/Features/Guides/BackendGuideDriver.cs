@@ -1,22 +1,21 @@
-using System.Net.Http.Json;
+using CoffeeRoasting.AcceptanceTests.Backend;
 
 namespace CoffeeRoasting.AcceptanceTests.Features.Guides;
 
-/// <summary>Reaches the guides through the backend's HTTP API, without a browser.</summary>
-public sealed class BackendGuideDriver(HttpClient backend) : IGuideDriver
+/// <summary>
+/// Reaches the guides through the backend's typed API client, without a
+/// browser. The client is generated at build time from the OpenAPI document
+/// the backend emits, so the route and the payload shape are checked by the
+/// compiler.
+/// </summary>
+public sealed class BackendGuideDriver(BackendApiClient api) : IGuideDriver
 {
     /// <summary>Arriving somewhere is a UI idea; the backend has no homepage.</summary>
     public Task OpenHomepage() => Task.CompletedTask;
 
     public async Task<int> CountGuidesToCoffeeRoasting()
     {
-        var response = await backend.GetAsync("/guide");
-
-        response.EnsureSuccessStatusCode();
-
-        var guide = await response.Content.ReadFromJsonAsync<GuideResponse>();
-        return guide?.Url is { Length: > 0 } ? 1 : 0;
+        var guide = await api.GetGuideAsync();
+        return string.IsNullOrEmpty(guide.Url) ? 0 : 1;
     }
-
-    private sealed record GuideResponse(string? Url);
 }

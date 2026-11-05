@@ -54,3 +54,7 @@ obj/
 
 # Reqnroll generates these code-behind files from the .feature files at build time
 *.feature.cs
+
+# The backend emits its OpenAPI document at build time; the acceptance tests
+# generate their client from it. Both are build output.
+apps/backend/Backend.json

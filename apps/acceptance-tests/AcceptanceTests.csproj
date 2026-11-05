@@ -17,11 +17,24 @@
     <PackageReference Include="Microsoft.Playwright" Version="1.64.1" />
     <PackageReference Include="Reqnroll.xUnit.v3" Version="3.3.4" />
     <PackageReference Include="xunit.v3" Version="4.0.2" />
+    <PackageReference Include="NSwag.ApiDescription.Client" Version="14.7.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
     <!-- Needed by the no-io target, which hosts the backend in memory. -->
     <ProjectReference Include="../backend/Backend.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Typed client, generated at build time from the document the backend
+         emits. Nothing here is hand-maintained. -->
+    <OpenApiReference Include="../backend/Backend.json"
+                      ClassName="BackendApiClient"
+                      Namespace="CoffeeRoasting.AcceptanceTests.Backend"
+                      Options="/JsonLibrary:SystemTextJson" />
   </ItemGroup>
 
 </Project>

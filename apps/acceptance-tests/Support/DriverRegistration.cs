@@ -20,7 +20,7 @@ public static class DriverRegistration
                 container.RegisterTypeAs<TUi, TDriver>();
                 break;
             // Both backend targets use the same driver. They differ only in
-            // the HttpClient they are handed, which BackendHooks decides.
+            // the transport behind the API client, which BackendHooks decides.
             case AcceptanceTestTarget.Backend:
             case AcceptanceTestTarget.NoIo:
                 container.RegisterTypeAs<TBackend, TDriver>();
