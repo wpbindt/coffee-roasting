@@ -1,38 +1,48 @@
-using System.Collections.Concurrent;
+using CoffeeRoasting.Backend.Api;
+using CoffeeRoasting.Backend.Infrastructure;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
 builder.Services.AddOpenApi();
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy => policy.WithOrigins("http://localhost:4200")));
 
+// --- driven adapter: persistence -------------------------------------------
+// An in-memory SQLite database lives only as long as a connection to it is
+// open, and every connection gets its own. One shared, process-lifetime
+// connection is what makes this a single database rather than a new empty one
+// per request.
+builder.Services.AddSingleton(_ =>
+{
+    var connection = new SqliteConnection("DataSource=:memory:");
+    connection.Open();
+    return connection;
+});
+
+builder.Services.AddDbContext<CoffeeRoastingDbContext>((services, options) =>
+    options.UseSqlite(services.GetRequiredService<SqliteConnection>()));
+
+builder.Services.AddScoped<IRoasterData>(services =>
+    services.GetRequiredService<CoffeeRoastingDbContext>());
+
 var app = builder.Build();
+
+// The database starts empty every run, so the schema has to be built.
+using (var scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<CoffeeRoastingDbContext>().Database.Migrate();
+}
+
 app.UseCors();
 app.MapOpenApi();
 
-var roasters = new ConcurrentBag<Roaster>();
-
-app.MapGet("/guide", () => new Guide("https://www.kaffelogic.com/pages/home-roasting"))
-   .WithName("GetGuide");
-
-app.MapGet("/roasters", () => roasters.ToList())
-   .WithName("GetRoasters");
-
-app.MapPost("/roasters", (NewRoaster newRoaster) =>
-{
-    var roaster = new Roaster(newRoaster.Name);
-    roasters.Add(roaster);
-    // No Location: there is no GET /roasters/{name} to point at yet.
-    return TypedResults.Created((string?)null, roaster);
-})
-.WithName("AddRoaster");
+// --- driving adapter: HTTP --------------------------------------------------
+app.MapGuides();
+app.MapRoasters();
 
 app.Run();
-
-internal sealed record Guide(string Url);
-
-internal sealed record Roaster(string Name);
-
-internal sealed record NewRoaster(string Name);
 
 /// <summary>
 /// Top-level statements compile to an internal Program, which
