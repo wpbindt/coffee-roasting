@@ -1,29 +1,40 @@
-<h1>Roasts</h1>
+<section class="card">
+  <h1>Roasts</h1>
+  <p class="lede">Record what you roasted and how hot you ran it.</p>
 
-<form (submit)="add($event, durationInput.value, heatInput.value)">
-  <label for="duration">Duration</label>
-  <input id="duration" #durationInput />
+  <form (submit)="add($event, durationInput.value, heatInput.value)">
+    <div class="field">
+      <label for="duration">Duration</label>
+      <input id="duration" #durationInput placeholder="10:00" />
+    </div>
 
-  <label for="heat">Heat</label>
-  <input id="heat" type="number" #heatInput />
+    <div class="field">
+      <label for="heat">Heat</label>
+      <input id="heat" type="number" min="1" max="10" #heatInput />
+    </div>
 
-  <button type="submit">Add roast</button>
-</form>
+    <button type="submit">Add roast</button>
+  </form>
 
-<table>
-  <caption>Roasts</caption>
-  <thead>
-    <tr>
-      <th scope="col">Duration</th>
-      <th scope="col">Heat</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (roast of roasts(); track roast.id) {
+  <table>
+    <caption>Recorded roasts</caption>
+    <thead>
       <tr>
-        <td>{{ roast.duration }}</td>
-        <td>{{ roast.heat }}</td>
+        <th scope="col">Duration</th>
+        <th scope="col">Heat</th>
       </tr>
-    }
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      @for (roast of roasts(); track roast.id) {
+        <tr>
+          <td>{{ roast.duration }}</td>
+          <td>{{ roast.heat }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (roasts().length === 0) {
+    <p class="empty">No roasts recorded yet.</p>
+  }
+</section>

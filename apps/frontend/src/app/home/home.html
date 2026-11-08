@@ -1,3 +1,8 @@
-@if (guideUrl(); as url) {
-  <a aria-label="Guide to coffee roasting" [href]="url">Click here for roasting!</a>
-}
+<section class="card">
+  <h1>Welcome</h1>
+  <p class="lede">New to roasting? Start with the manufacturer's guide.</p>
+
+  @if (guideUrl(); as url) {
+    <a class="button" [href]="url">Guide to coffee roasting</a>
+  }
+</section>
