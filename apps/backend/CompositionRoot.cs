@@ -1,3 +1,4 @@
+using CoffeeRoasting.Backend.Api;
 using CoffeeRoasting.Backend.Infrastructure;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,9 @@ public static class CompositionRoot
 
         services.AddCors(options =>
             options.AddDefaultPolicy(policy => policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
+
+        services.AddProblemDetails();
+        services.AddExceptionHandler<InvalidRequestHandler>();
 
         services.AddPersistence(configuration);
 

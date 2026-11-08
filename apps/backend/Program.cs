@@ -9,6 +9,7 @@ var app = builder.Build();
 
 await app.RunMigrations();
 
+app.UseExceptionHandler();
 app.UseCors();
 app.MapOpenApi();
 

@@ -10,3 +10,5 @@ public interface IRoastDriver
 }
 
 public sealed record RoastDetails(TimeSpan Duration, int Heat);
+
+public sealed class RoastRejected(string reason) : Exception(reason);

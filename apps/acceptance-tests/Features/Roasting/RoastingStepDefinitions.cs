@@ -16,4 +16,9 @@ public sealed class RoastingStepDefinitions(IRoastDriver roasts)
         Assert.Contains(
             await roasts.RoastsOf(roaster),
             roast => roast.Heat == heat && roast.Duration == duration.Value);
+
+    [Then(@"""(.*)"" cannot roast some coffee with the roaster settings set to (.*) and heat (.*)")]
+    public async Task ThenCannotRoast(RoasterContext roaster, RoastDuration duration, int heat) =>
+        await Assert.ThrowsAsync<RoastRejected>(
+            () => roasts.AddRoast(roaster, duration.Value, heat));
 }
