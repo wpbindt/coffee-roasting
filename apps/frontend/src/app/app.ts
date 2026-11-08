@@ -1,17 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { BackendApiClient } from '../generated/backend-api';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
-  protected readonly guideUrl = signal<string | null>(null);
-
-  private readonly backend = new BackendApiClient('http://localhost:5080');
-
-  constructor() {
-    this.backend.getGuide().then((guide) => this.guideUrl.set(guide.url));
-  }
-}
+export class App {}

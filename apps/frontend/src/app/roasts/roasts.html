@@ -1,0 +1,29 @@
+<h1>Roasts</h1>
+
+<form (submit)="add($event, durationInput.value, heatInput.value)">
+  <label for="duration">Duration</label>
+  <input id="duration" #durationInput />
+
+  <label for="heat">Heat</label>
+  <input id="heat" type="number" #heatInput />
+
+  <button type="submit">Add roast</button>
+</form>
+
+<table>
+  <caption>Roasts</caption>
+  <thead>
+    <tr>
+      <th scope="col">Duration</th>
+      <th scope="col">Heat</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (roast of roasts(); track roast.id) {
+      <tr>
+        <td>{{ display(roast.duration) }}</td>
+        <td>{{ roast.heat }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

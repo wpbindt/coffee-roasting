@@ -5,7 +5,7 @@ using Xunit;
 namespace CoffeeRoasting.AcceptanceTests.Features.Roasting;
 
 [Binding]
-public sealed class RoastingStepDefinitions(RoastDriver roasts)
+public sealed class RoastingStepDefinitions(IRoastDriver roasts)
 {
     [When(@"""(.*)"" roasts some coffee with the roaster settings set to (.*) and heat (.*)")]
     public async Task WhenRoastsSomeCoffee(RoasterContext roaster, RoastDuration duration, int heat) =>

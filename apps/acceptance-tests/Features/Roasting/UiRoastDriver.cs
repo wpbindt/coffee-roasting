@@ -1,0 +1,42 @@
+using CoffeeRoasting.AcceptanceTests.Support;
+using Microsoft.Playwright;
+
+namespace CoffeeRoasting.AcceptanceTests.Features.Roasting;
+
+public sealed class UiRoastDriver(IPage page) : IRoastDriver
+{
+
+    public async Task AddRoast(RoasterContext roaster, TimeSpan duration, int heat)
+    {
+        await OpenRoastsOf(roaster);
+
+        await page.GetByLabel("Duration").FillAsync(RoastDurationFormat.Format(duration));
+        await page.GetByLabel("Heat").FillAsync(heat.ToString());
+        await page.GetByRole(AriaRole.Button, new() { Name = "Add roast" }).ClickAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+    }
+
+    public async Task<IReadOnlyCollection<RoastDetails>> RoastsOf(RoasterContext roaster)
+    {
+        await OpenRoastsOf(roaster);
+
+        var rows = page.GetByRole(AriaRole.Row)
+                       .Filter(new() { Has = page.GetByRole(AriaRole.Cell) });
+
+        var roasts = new List<RoastDetails>();
+        for (var row = 0; row < await rows.CountAsync(); row++)
+        {
+            var cells = rows.Nth(row).GetByRole(AriaRole.Cell);
+            roasts.Add(new RoastDetails(
+                RoastDurationFormat.Parse(await cells.Nth(0).InnerTextAsync()),
+                int.Parse(await cells.Nth(1).InnerTextAsync())));
+        }
+
+        return roasts;
+    }
+
+    private async Task OpenRoastsOf(RoasterContext roaster) =>
+        await page.GotoAsync(
+            $"{FrontendUrl.Get()}/roasters/{roaster.Id}/roasts",
+            new() { WaitUntil = WaitUntilState.NetworkIdle });
+}

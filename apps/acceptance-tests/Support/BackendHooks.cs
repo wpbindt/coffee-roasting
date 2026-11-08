@@ -14,8 +14,6 @@ public sealed class BackendHooks(IObjectContainer container)
 
     private static AcceptanceTestTargetValue Target => AcceptanceTestTarget.Get();
 
-    private static string BaseUrl =>
-        Environment.GetEnvironmentVariable("BACKEND_URL") ?? "http://localhost:5080";
 
     [BeforeTestRun]
     public static void CreateApiClient()
@@ -23,7 +21,7 @@ public sealed class BackendHooks(IObjectContainer container)
         _transport = Target switch
         {
             AcceptanceTestTargetValue.NoIo => CreateInMemoryTransport(),
-            _ => new HttpClient { BaseAddress = new Uri(BaseUrl) },
+            _ => new HttpClient { BaseAddress = new Uri(BackendUrl.Get()) },
         };
 
         _api = new BackendApiClient(_transport.BaseAddress!.ToString(), _transport);
