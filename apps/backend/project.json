@@ -17,7 +17,11 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": "{workspaceRoot}",
-        "command": "dotnet run --project apps/backend/Backend.csproj"
+        "command": "dotnet run --project apps/backend/Backend.csproj",
+        "env": {
+          "EXECUTION_ENVIRONMENT": "local",
+          "SkipOpenApi": "true"
+        }
       }
     },
     "watch": {
@@ -25,7 +29,11 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": "{workspaceRoot}",
-        "command": "dotnet watch --no-hot-reload run --project apps/backend/Backend.csproj"
+        "command": "dotnet watch --no-hot-reload run --project apps/backend/Backend.csproj",
+        "env": {
+          "EXECUTION_ENVIRONMENT": "local",
+          "SkipOpenApi": "true"
+        }
       }
     }
   }

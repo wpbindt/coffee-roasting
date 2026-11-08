@@ -1,11 +1,13 @@
 using CoffeeRoasting.Backend;
 using CoffeeRoasting.Backend.Api;
+using CoffeeRoasting.Backend.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddCoffeeRoasting();
+builder.Services.AddCoffeeRoasting(builder.Configuration);
 
 var app = builder.Build();
-app.CreateDatabaseSchema();
+
+await app.RunMigrations();
 
 app.UseCors();
 app.MapOpenApi();

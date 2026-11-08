@@ -12,8 +12,7 @@
          their client from it. -->
     <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
     <!-- `dotnet ef` builds the project, and that build boots the app to emit
-         the document. The app applies migrations on boot, which fails while a
-         migration is pending — so adding one needs this off. -->
+         the document. Turn the document off for those builds. -->
     <OpenApiGenerateDocuments Condition="'$(SkipOpenApi)' == 'true'">false</OpenApiGenerateDocuments>
     <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)</OpenApiDocumentsDirectory>
   </PropertyGroup>
@@ -25,6 +24,7 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
     <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" Version="10.0.14">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

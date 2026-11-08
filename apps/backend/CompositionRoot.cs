@@ -10,19 +10,39 @@ namespace CoffeeRoasting.Backend;
 /// </summary>
 public static class CompositionRoot
 {
-    public static IServiceCollection AddCoffeeRoasting(this IServiceCollection services)
+    public static IServiceCollection AddCoffeeRoasting(
+        this IServiceCollection services,
+        IConfiguration configuration)
     {
         services.AddOpenApi();
 
         services.AddCors(options =>
             options.AddDefaultPolicy(policy => policy.WithOrigins("http://localhost:4200")));
 
-        services.AddPersistence();
+        services.AddPersistence(configuration);
 
         return services;
     }
 
-    private static void AddPersistence(this IServiceCollection services)
+    private static void AddPersistence(this IServiceCollection services, IConfiguration configuration)
+    {
+        switch (ExecutionEnvironment.Get())
+        {
+            case ExecutionEnvironmentValue.InMemory:
+                services.AddInMemoryDatabase();
+                break;
+            case ExecutionEnvironmentValue.Local:
+                services.AddDbContext<CoffeeRoastingDbContext>(options =>
+                    options.UseSqlServer(configuration.GetConnectionString("CoffeeRoasting")));
+                break;
+        }
+
+        services.AddScoped<IRoasterData>(provider =>
+            provider.GetRequiredService<CoffeeRoastingDbContext>());
+
+    }
+
+    private static void AddInMemoryDatabase(this IServiceCollection services)
     {
         // An in-memory SQLite database lives only as long as a connection to it
         // is open, and every connection gets its own. One shared,
@@ -37,15 +57,5 @@ public static class CompositionRoot
 
         services.AddDbContext<CoffeeRoastingDbContext>((provider, options) =>
             options.UseSqlite(provider.GetRequiredService<SqliteConnection>()));
-
-        services.AddScoped<IRoasterData>(provider =>
-            provider.GetRequiredService<CoffeeRoastingDbContext>());
-    }
-
-    /// <summary>The database starts empty every run, so the schema has to be built.</summary>
-    public static void CreateDatabaseSchema(this WebApplication app)
-    {
-        using var scope = app.Services.CreateScope();
-        scope.ServiceProvider.GetRequiredService<CoffeeRoastingDbContext>().Database.Migrate();
     }
 }
