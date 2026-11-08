@@ -4,10 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeRoasting.Backend;
 
-/// <summary>
-/// Where the object graph is wired. The only place that knows which concrete
-/// adapters sit behind the application's interfaces.
-/// </summary>
 public static class CompositionRoot
 {
     public static IServiceCollection AddCoffeeRoasting(
@@ -39,15 +35,10 @@ public static class CompositionRoot
 
         services.AddScoped<IRoasterData>(provider =>
             provider.GetRequiredService<CoffeeRoastingDbContext>());
-
     }
 
     private static void AddInMemoryDatabase(this IServiceCollection services)
     {
-        // An in-memory SQLite database lives only as long as a connection to it
-        // is open, and every connection gets its own. One shared,
-        // process-lifetime connection is what makes this a single database
-        // rather than a new empty one per request.
         services.AddSingleton(_ =>
         {
             var connection = new SqliteConnection("DataSource=:memory:");

@@ -4,11 +4,6 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace CoffeeRoasting.Backend.Infrastructure;
 
-/// <summary>
-/// All EF knowledge about <see cref="Roaster"/> lives here, so the domain type
-/// carries no attributes, no parameterless constructor and no public setters.
-/// EF reaches the private setters by convention.
-/// </summary>
 internal sealed class RoasterConfiguration : IEntityTypeConfiguration<Roaster>
 {
     public void Configure(EntityTypeBuilder<Roaster> roaster)

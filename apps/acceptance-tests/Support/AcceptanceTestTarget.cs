@@ -1,18 +1,11 @@
 namespace CoffeeRoasting.AcceptanceTests.Support;
 
-/// <summary>How the acceptance tests reach the application under test.</summary>
 public enum AcceptanceTestTarget
 {
-    /// <summary>Drive a real browser against the frontend.</summary>
     Ui,
 
-    /// <summary>Drive the backend over HTTP, without a browser.</summary>
     Backend,
 
-    /// <summary>
-    /// Drive the backend hosted in memory: same pipeline, no socket and
-    /// nothing for the developer to start.
-    /// </summary>
     NoIo,
 }
 

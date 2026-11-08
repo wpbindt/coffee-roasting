@@ -4,12 +4,6 @@ using Reqnroll.BoDi;
 
 namespace CoffeeRoasting.AcceptanceTests.Support;
 
-/// <summary>
-/// Owns the browser for the whole test run and hands each scenario its own
-/// isolated page, so scenarios cannot leak state into one another. Does
-/// nothing unless the run actually targets the UI — a backend run should not
-/// pay for a browser it never opens.
-/// </summary>
 [Binding]
 public sealed class BrowserHooks(IObjectContainer container)
 {

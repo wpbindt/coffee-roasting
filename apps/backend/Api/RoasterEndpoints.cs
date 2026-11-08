@@ -24,7 +24,6 @@ public static class RoasterEndpoints
             data.Roasters.Add(roaster);
             await data.SaveChangesAsync(cancellationToken);
 
-            // No Location: there is no GET /roasters/{id} to point at yet.
             return TypedResults.Created((string?)null, new RoasterResponse(roaster.Id, roaster.Name));
         })
         .WithName("AddRoaster");
@@ -33,5 +32,4 @@ public static class RoasterEndpoints
 
 public sealed record NewRoaster(string Name);
 
-/// <summary>The wire shape, kept separate so the domain is not the contract.</summary>
 public sealed record RoasterResponse(int Id, string Name);

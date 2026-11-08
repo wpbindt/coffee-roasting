@@ -1,8 +1,5 @@
 namespace CoffeeRoasting.Backend.Domain;
 
-/// <summary>
-/// A tenant of the application. Knows nothing about how it is stored.
-/// </summary>
 public sealed class Roaster
 {
     public Roaster(string name)
@@ -15,7 +12,6 @@ public sealed class Roaster
         Name = name;
     }
 
-    /// <summary>Assigned by the store on first commit.</summary>
     public int Id { get; private set; }
 
     public string Name { get; private set; }

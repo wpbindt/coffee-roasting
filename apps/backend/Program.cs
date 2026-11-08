@@ -16,9 +16,3 @@ app.MapGuides();
 app.MapRoasters();
 
 app.Run();
-
-/// <summary>
-/// Top-level statements compile to an internal Program, which
-/// WebApplicationFactory&lt;Program&gt; cannot reach. This makes it public.
-/// </summary>
-public partial class Program;

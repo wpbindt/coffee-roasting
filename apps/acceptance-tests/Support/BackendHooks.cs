@@ -5,18 +5,6 @@ using Reqnroll.BoDi;
 
 namespace CoffeeRoasting.AcceptanceTests.Support;
 
-/// <summary>
-/// Owns the typed API client, and provides it on <em>every</em> target.
-///
-/// <para>
-/// Some capabilities have no UI and never will — creating roasters, for one —
-/// so a scenario must be free to mix backend-only steps with UI steps. That is
-/// only possible if the backend client exists during a browser run too. The
-/// target therefore chooses the <em>transport</em>, not whether the channel
-/// exists at all: <c>no-io</c> hosts the application in memory, everything else
-/// talks to a running server over a socket.
-/// </para>
-/// </summary>
 [Binding]
 public sealed class BackendHooks(IObjectContainer container)
 {
