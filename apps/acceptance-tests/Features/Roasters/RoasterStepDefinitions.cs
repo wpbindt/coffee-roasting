@@ -9,12 +9,9 @@ public sealed class RoasterStepDefinitions(RoasterDriver roasters)
 {
     [Given("I add a roaster named {string}")]
     public async Task GivenIAddARoasterNamed(RoasterContext roaster) =>
-        await roasters.AddRoaster(roaster.Name);
+        roaster.Id = (await roasters.AddRoaster(roaster.Name)).Id;
 
     [Then("I see exactly {int} roasters named {string}")]
-    public async Task ThenISeeExactlyNumRoasterNamed(int num, RoasterContext roaster)
-    {
-        var count = await roasters.CountRoastersNamed(roaster.Name);
-        Assert.True(count == num, $"expected exactly one roaster named {roaster.Name}, but found {count}");
-    }
+    public async Task ThenISeeExactlyNumRoasterNamed(int expected, RoasterContext roaster) =>
+        Assert.Equal(expected, await roasters.CountRoastersNamed(roaster.Name));
 }

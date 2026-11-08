@@ -14,5 +14,6 @@ app.MapOpenApi();
 
 app.MapGuides();
 app.MapRoasters();
+app.MapRoasts();
 
 app.Run();

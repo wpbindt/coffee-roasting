@@ -1,0 +1,30 @@
+namespace CoffeeRoasting.Backend.Domain;
+
+public sealed class Roast
+{
+    public const int MinimumHeat = 1;
+    public const int MaximumHeat = 10;
+
+    public Roast(TimeSpan duration, int heat)
+    {
+        if (duration <= TimeSpan.Zero)
+        {
+            throw new ArgumentException("A roast must last longer than no time at all.", nameof(duration));
+        }
+
+        if (heat is < MinimumHeat or > MaximumHeat)
+        {
+            throw new ArgumentException(
+                $"Heat must be between {MinimumHeat} and {MaximumHeat}.", nameof(heat));
+        }
+
+        Duration = duration;
+        Heat = heat;
+    }
+
+    public int Id { get; private set; }
+
+    public TimeSpan Duration { get; private set; }
+
+    public int Heat { get; private set; }
+}

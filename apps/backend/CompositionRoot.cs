@@ -10,7 +10,16 @@ public static class CompositionRoot
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddOpenApi();
+        services.AddOpenApi(options =>
+            options.AddSchemaTransformer((schema, context, _) =>
+            {
+                if (context.JsonTypeInfo.Type == typeof(TimeSpan))
+                {
+                    schema.Format = "duration";
+                }
+
+                return Task.CompletedTask;
+            }));
 
         services.AddCors(options =>
             options.AddDefaultPolicy(policy => policy.WithOrigins("http://localhost:4200")));
@@ -34,6 +43,12 @@ public static class CompositionRoot
         }
 
         services.AddScoped<IRoasterData>(provider =>
+            provider.GetRequiredService<CoffeeRoastingDbContext>());
+
+        services.AddHttpContextAccessor();
+        services.AddScoped<ICurrentRoaster, RoasterFromRequestHeader>();
+
+        services.AddScoped<IRoastData>(provider =>
             provider.GetRequiredService<CoffeeRoastingDbContext>());
     }
 

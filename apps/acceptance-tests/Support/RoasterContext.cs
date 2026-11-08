@@ -11,4 +11,6 @@ public sealed class RoasterContext
     public string Label { get; }
 
     public string Name { get; }
+
+    public int Id { get; internal set; }
 }
