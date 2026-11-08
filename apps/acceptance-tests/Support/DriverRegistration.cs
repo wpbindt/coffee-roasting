@@ -9,13 +9,13 @@ public static class DriverRegistration
         where TUi : class, TDriver
         where TBackend : class, TDriver
     {
-        switch (AcceptanceTestTargetResolver.Current)
+        switch (AcceptanceTestTarget.Get())
         {
-            case AcceptanceTestTarget.Ui:
+            case AcceptanceTestTargetValue.Ui:
                 container.RegisterTypeAs<TUi, TDriver>();
                 break;
-            case AcceptanceTestTarget.Backend:
-            case AcceptanceTestTarget.NoIo:
+            case AcceptanceTestTargetValue.Backend:
+            case AcceptanceTestTargetValue.NoIo:
                 container.RegisterTypeAs<TBackend, TDriver>();
                 break;
         }

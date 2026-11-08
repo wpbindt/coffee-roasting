@@ -12,7 +12,7 @@ public sealed class BrowserHooks(IObjectContainer container)
 
     private IBrowserContext? _browserContext;
 
-    private static bool TargetsUi => AcceptanceTestTargetResolver.Current == AcceptanceTestTarget.Ui;
+    private static bool TargetsUi => AcceptanceTestTarget.Get() == AcceptanceTestTargetValue.Ui;
 
     [BeforeTestRun]
     public static async Task LaunchBrowser()
