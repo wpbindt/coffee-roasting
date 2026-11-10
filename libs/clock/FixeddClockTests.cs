@@ -1,4 +1,3 @@
-using Microsoft.VisualBasic;
 using Xunit;
 
 public class FixeddClockTests
