@@ -6,4 +6,8 @@
   <Folder Name="/apps/backend/">
     <Project Path="apps/backend/Backend.csproj" />
   </Folder>
+  <Folder Name="/libs/" />
+  <Folder Name="/libs/clock/">
+    <Project Path="libs/clock/Clock.csproj" />
+  </Folder>
 </Solution>
