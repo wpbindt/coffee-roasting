@@ -12,8 +12,15 @@ public class SystemClock : IClock
 
 }
 
-public class FixeddClock(DateTimeOffset time) : IClock
+public class FixeddClock : IClock
 {
+    private DateTimeOffset time;
+
+    public FixeddClock()
+    {
+        time = new DateTimeOffset(new DateTime(new DateOnly(1999,12,14), new TimeOnly(12, 14, 31)));
+    }
+
     public async Task<DateTimeOffset> Now()
     {
         return time;
