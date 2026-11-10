@@ -30,4 +30,22 @@ public class TenantClockCollectionTests
         var returnedTime = await sameClock.Now();
         Assert.Equal(returnedTime, newTime);
     }
+
+    [Fact]
+    public async Task ItGivesDifferentTenantsDifferentClocks()
+    {
+        var collection = new TenantClockCollection<int>();
+
+        var tenantId = 1;
+        var clock = collection.GetClock(tenantId);
+        var newTime = new DateTimeOffset(new DateTime(new DateOnly(1989, 12, 14), new TimeOnly(13, 14, 31)));
+        await clock.SetTime(newTime);
+
+        var otherTenantId = 2;
+        var otherClock = collection.GetClock(otherTenantId);
+
+        var expectedTime = await new FixeddClock().Now();
+        var returnedTime = await otherClock.Now();
+        Assert.Equal(returnedTime, expectedTime);
+    }
 }

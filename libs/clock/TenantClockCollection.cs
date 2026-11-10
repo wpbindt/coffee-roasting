@@ -2,15 +2,15 @@ using System.Collections.Concurrent;
 
 public class TenantClockCollection<TTenant> where TTenant : notnull
 {
-    private FixeddClock clocks;
+    private ConcurrentDictionary<TTenant, FixeddClock> clocks;
 
     public TenantClockCollection()
     {
-        clocks = new FixeddClock();
+        clocks = new ConcurrentDictionary<TTenant, FixeddClock>();
     }
 
     public FixeddClock GetClock(TTenant tenantId)
     {
-        return clocks;
+        return clocks.GetOrAdd(tenantId, new FixeddClock());
     }
 }
