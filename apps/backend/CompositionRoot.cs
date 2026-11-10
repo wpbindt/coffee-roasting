@@ -29,8 +29,18 @@ public static class CompositionRoot
         services.AddExceptionHandler<InvalidRequestHandler>();
 
         services.AddPersistence(configuration);
+        services.AddClock();
 
         return services;
+    }
+
+    private static void AddClock(this IServiceCollection services)
+    {
+        services.AddSingleton<TenantClockCollection<int>>();
+
+        services.AddScoped<IClock>(provider =>
+            provider.GetRequiredService<TenantClockCollection<int>>()
+                    .GetClock(provider.GetRequiredService<ICurrentRoaster>().Id));
     }
 
     private static void AddPersistence(this IServiceCollection services, IConfiguration configuration)
