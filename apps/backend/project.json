@@ -35,6 +35,17 @@
           "SkipOpenApi": "true"
         }
       }
+    },
+    "add-migration": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "command": "dotnet ef migrations add {args.name} --project apps/backend/Backend.csproj --output-dir Infrastructure/Migrations",
+        "env": {
+          "EXECUTION_ENVIRONMENT": "local",
+          "SkipOpenApi": "true"
+        }
+      }
     }
   },
   "implicitDependencies": [

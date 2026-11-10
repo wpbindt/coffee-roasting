@@ -29,7 +29,8 @@ public sealed class UiRoastDriver(IPage page) : IRoastDriver
             var cells = rows.Nth(row).GetByRole(AriaRole.Cell);
             roasts.Add(new RoastDetails(
                 RoastDurationFormat.Parse(await cells.Nth(0).InnerTextAsync()),
-                int.Parse(await cells.Nth(1).InnerTextAsync())));
+                int.Parse(await cells.Nth(1).InnerTextAsync()),
+                RoastedAt: null));
         }
 
         return roasts;

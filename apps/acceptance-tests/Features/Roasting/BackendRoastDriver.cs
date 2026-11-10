@@ -19,6 +19,6 @@ public sealed class BackendRoastDriver(BackendApiClient api) : IRoastDriver
 
     public async Task<IReadOnlyCollection<RoastDetails>> RoastsOf(RoasterContext roaster) =>
         (await api.GetRoastsAsync(roaster.Id))
-            .Select(roast => new RoastDetails(roast.Duration, roast.Heat))
+            .Select(roast => new RoastDetails(roast.Duration, roast.Heat, roast.RoastedAt))
             .ToList();
 }

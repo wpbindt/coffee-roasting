@@ -43,6 +43,7 @@ public sealed class BackendHooks(IObjectContainer container)
         }
 
         container.RegisterInstanceAs(_api);
+        container.RegisterInstanceAs(_transport);
     }
 
     [AfterTestRun]

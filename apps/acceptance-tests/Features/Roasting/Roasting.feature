@@ -12,3 +12,9 @@ Feature: Roasting coffee
   Scenario: Roasts must have a positive heat
     Given I add a roaster named "Bob"
     Then "Bob" cannot roast some coffee with the roaster settings set to 10:00 and heat -1
+
+  Scenario: Roasts have a time associated with them
+    Given I add a roaster named "Bob"
+    Given The time is "2023-11-13T20:30:21Z" on "Bob"'s watch
+    When "Bob" roasts some coffee with the roaster settings set to 10:00 and heat 5
+    Then "Bob" can see a roast was done at "2023-11-13T20:30:21Z"

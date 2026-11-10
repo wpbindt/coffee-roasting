@@ -10,14 +10,15 @@ public static class RoastEndpoints
     {
         app.MapGet("/roasts", async (IRoastData roasts) =>
             await roasts.Roasts
-                .Select(roast => new RoastResponse(roast.Id, roast.Duration, roast.Heat))
+                .Select(roast => new RoastResponse(roast.Id, roast.Duration, roast.Heat, roast.RoastedAt))
                 .ToListAsync())
            .WithName("GetRoasts")
            .RequiresRoaster();
 
-        app.MapPost("/roasts", async (NewRoast newRoast, IRoastData roasts) =>
+        app.MapPost("/roasts", async (NewRoast newRoast, IRoastData roasts, IClock clock) =>
         {
-            roasts.Roasts.Add(new Roast(newRoast.Duration, newRoast.Heat));
+            var roastedAt = await clock.Now();
+            roasts.Roasts.Add(new Roast(newRoast.Duration, newRoast.Heat, roastedAt));
             await roasts.SaveChangesAsync();
         })
         .WithName("AddRoast")
@@ -27,4 +28,4 @@ public static class RoastEndpoints
 
 public sealed record NewRoast(TimeSpan Duration, int Heat);
 
-public sealed record RoastResponse(int Id, TimeSpan Duration, int Heat);
+public sealed record RoastResponse(int Id, TimeSpan Duration, int Heat, DateTimeOffset RoastedAt);

@@ -36,6 +36,9 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                     b.Property<int>("Heat")
                         .HasColumnType("int");
 
+                    b.Property<DateTimeOffset>("RoastedAt")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<int>("RoasterId")
                         .HasColumnType("int");
 

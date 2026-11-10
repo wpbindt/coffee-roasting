@@ -9,6 +9,6 @@ public interface IRoastDriver
     Task<IReadOnlyCollection<RoastDetails>> RoastsOf(RoasterContext roaster);
 }
 
-public sealed record RoastDetails(TimeSpan Duration, int Heat);
+public sealed record RoastDetails(TimeSpan Duration, int Heat, DateTimeOffset? RoastedAt);
 
 public sealed class RoastRejected(string reason) : Exception(reason);
