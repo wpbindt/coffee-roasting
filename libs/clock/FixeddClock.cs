@@ -1,3 +1,5 @@
+namespace CoffeeRoasting.Clock;
+
 public class FixeddClock : IClock
 {
     private DateTimeOffset time;

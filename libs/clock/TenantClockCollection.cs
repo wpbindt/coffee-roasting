@@ -1,5 +1,7 @@
 using System.Collections.Concurrent;
 
+namespace CoffeeRoasting.Clock;
+
 public class TenantClockCollection<TTenant> where TTenant : notnull
 {
     private ConcurrentDictionary<TTenant, FixeddClock> clocks;

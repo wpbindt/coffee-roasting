@@ -1,5 +1,7 @@
 using Xunit;
 
+namespace CoffeeRoasting.Clock;
+
 public class FixeddClockTests
 {
     [Fact]

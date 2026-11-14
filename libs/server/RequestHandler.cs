@@ -1,3 +1,5 @@
+namespace CoffeeRoasting.Server;
+
 public interface IResponse {}
 public interface IRequest<TResponse> where TResponse : IResponse {}
 

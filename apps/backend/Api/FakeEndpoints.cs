@@ -1,3 +1,5 @@
+using CoffeeRoasting.Clock;
+
 namespace CoffeeRoasting.Backend.Api;
 
 public static class FakeEndpoints
