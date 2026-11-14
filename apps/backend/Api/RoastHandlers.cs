@@ -1,6 +1,7 @@
 using CoffeeRoasting.Backend.Domain;
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Backend.RequestHandler;
+using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeRoasting.Backend.Api;
 
@@ -16,5 +17,21 @@ public sealed class AddRoastHandler(IClock clock, IRoastData roasts) : IRequestH
             roasts.Roasts.Add(new Roast(request.Duration, request.Heat, roastedAt));
             await roasts.SaveChangesAsync();
             return new AddRoastResponse();
+    }
+}
+
+
+public sealed record RoastDTO(int Id, TimeSpan Duration, int Heat, DateTimeOffset RoastedAt);
+public sealed record GetRoastsResponse(List<RoastDTO> Roasts) : IResponse;
+public sealed record GetRoasts() : IRequest<GetRoastsResponse>;
+
+public sealed class GetRoastsHandler(IRoastData roasts) : IRequestHandler<GetRoasts, GetRoastsResponse>
+{
+    public async Task<GetRoastsResponse> Handle(GetRoasts request)
+    {
+            var rawRoasts = await roasts.Roasts
+                .Select(roast => new RoastDTO(roast.Id, roast.Duration, roast.Heat, roast.RoastedAt))
+                .ToListAsync();
+            return new GetRoastsResponse(rawRoasts);
     }
 }

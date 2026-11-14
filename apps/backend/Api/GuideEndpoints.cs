@@ -2,9 +2,14 @@ namespace CoffeeRoasting.Backend.Api;
 
 public static class GuideEndpoints
 {
-    public static void MapGuides(this IEndpointRouteBuilder app) =>
-        app.MapGet("/guide", () => new Guide("https://www.kaffelogic.com/pages/home-roasting"))
-           .WithName("GetGuide");
+    public static void MapGuides(this IEndpointRouteBuilder app)
+    {
+        app.MapGet("/guide", async () =>
+            {
+                var handler = new GetGuideHandler();
+                var response = await handler.Handle(new GetGuide());
+                return response.Guide;
+            }
+        ).WithName("GetGuide");
+    }
 }
-
-public sealed record Guide(string Url);
