@@ -1,6 +1,8 @@
 using CoffeeRoasting.Backend.Domain;
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Backend.RequestHandler;
+using Microsoft.EntityFrameworkCore;
+using SQLitePCL;
 
 namespace CoffeeRoasting.Backend.Api;
 
@@ -19,5 +21,25 @@ public sealed class AddRoasterHandler(
         data.Roasters.Add(roaster);
         await data.SaveChangesAsync(cancellationToken);
         return new AddRoasterResponse(roaster.Id, roaster.Name);
+    }
+}
+
+
+public sealed record RoasterDTO(int Id, string Name);
+public sealed record GetRoastersResponse(List<RoasterDTO> Roasters) : IResponse;
+public sealed record GetRoasters() : IRequest<GetRoastersResponse>;
+
+public sealed class GetRoastersHandler(
+    IRoasterData data,
+    CancellationToken cancellationToken
+) : IRequestHandler<GetRoasters, GetRoastersResponse>
+{
+    public async Task<GetRoastersResponse> Handle(GetRoasters request)
+    {
+            var rawRoasters = await data.Roasters
+                .AsNoTracking()
+                .Select(roaster => new RoasterDTO(roaster.Id, roaster.Name))
+                .ToListAsync(cancellationToken);
+            return new GetRoastersResponse(rawRoasters);
     }
 }

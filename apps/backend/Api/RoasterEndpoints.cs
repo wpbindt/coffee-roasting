@@ -1,6 +1,6 @@
-using CoffeeRoasting.Backend.Domain;
 using CoffeeRoasting.Backend.Infrastructure;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualBasic;
 
 namespace CoffeeRoasting.Backend.Api;
 
@@ -9,11 +9,12 @@ public static class RoasterEndpoints
     public static void MapRoasters(this IEndpointRouteBuilder app)
     {
         app.MapGet("/roasters", async (IRoasterData data, CancellationToken cancellationToken) =>
-            await data.Roasters
-                      .AsNoTracking()
-                      .Select(roaster => new RoasterResponse(roaster.Id, roaster.Name))
-                      .ToListAsync(cancellationToken))
-           .WithName("GetRoasters");
+            {
+                var handler = new GetRoastersHandler(data, cancellationToken);
+                var response = await handler.Handle(new GetRoasters());
+                return response.Roasters;
+            }
+        ).WithName("GetRoasters");
 
         app.MapPost("/roasters", async (
             NewRoaster newRoaster,
