@@ -2,7 +2,6 @@ using CoffeeRoasting.Backend.Domain;
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Backend.RequestHandler;
 using Microsoft.EntityFrameworkCore;
-using SQLitePCL;
 
 namespace CoffeeRoasting.Backend.Api;
 
