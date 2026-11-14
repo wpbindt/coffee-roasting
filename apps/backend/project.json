@@ -27,6 +27,7 @@
     "watch": {
       "continuous": true,
       "executor": "nx:run-commands",
+      "dependsOn": ["db"],
       "options": {
         "cwd": "{workspaceRoot}",
         "command": "dotnet watch --no-hot-reload run --project apps/backend/Backend.csproj",
@@ -34,6 +35,12 @@
           "EXECUTION_ENVIRONMENT": "local",
           "SkipOpenApi": "true"
         }
+      }
+    },
+    "db": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose up -d"
       }
     },
     "add-migration": {
