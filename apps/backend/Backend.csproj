@@ -33,6 +33,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../../libs/clock/Clock.csproj" />
+    <ProjectReference Include="../../libs/server/Server.csproj" />
   </ItemGroup>
 
 </Project>

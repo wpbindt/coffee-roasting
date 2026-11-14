@@ -1,6 +1,5 @@
 using CoffeeRoasting.Backend.Domain;
 using CoffeeRoasting.Backend.Infrastructure;
-using CoffeeRoasting.Backend.RequestHandler;
 using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeRoasting.Backend.Api;

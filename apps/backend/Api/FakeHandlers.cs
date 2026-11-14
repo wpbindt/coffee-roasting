@@ -1,5 +1,3 @@
-using CoffeeRoasting.Backend.RequestHandler;
-
 namespace CoffeeRoasting.Backend.Api;
 
 public sealed record SetClockResponse() : IResponse;

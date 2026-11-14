@@ -10,4 +10,7 @@
   <Folder Name="/libs/clock/">
     <Project Path="libs/clock/Clock.csproj" />
   </Folder>
+  <Folder Name="/libs/server/">
+    <Project Path="libs/server/Server.csproj" />
+  </Folder>
 </Solution>

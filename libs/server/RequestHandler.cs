@@ -1,5 +1,3 @@
-namespace CoffeeRoasting.Backend.RequestHandler;
-
 public interface IResponse {}
 public interface IRequest<TResponse> where TResponse : IResponse {}
 
