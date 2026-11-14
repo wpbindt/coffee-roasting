@@ -15,6 +15,7 @@
     "@angular/compiler-cli": "~22.2.0",
     "@angular/language-service": "~22.2.0",
     "@nx/angular": "24.0.4",
+    "@nx/dotnet": "24.0.6",
     "@nx/jest": "24.0.4",
     "@nx/js": "24.0.4",
     "@nx/web": "24.0.4",

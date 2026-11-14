@@ -54,6 +54,9 @@ importers:
       '@nx/angular':
         specifier: 24.0.4
         version: 24.0.4(62a3c1976dff54a78b8ba75a50f2b88e)
+      '@nx/dotnet':
+        specifier: 24.0.6
+        version: 24.0.6(nx@24.0.4)
       '@nx/jest':
         specifier: 24.0.4
         version: 24.0.4(@babel/traverse@7.29.12(supports-color@11.0.0))(@types/node@22.20.5)(babel-plugin-macros@3.1.0)(jest@30.3.0(@types/node@22.20.5)(babel-plugin-macros@3.1.0)(supports-color@11.0.0)(ts-node@10.9.1(@types/node@22.20.5)(typescript@6.0.3)))(nx@24.0.4)(supports-color@11.0.0)(ts-jest@29.4.15(@babel/core@7.29.7(supports-color@11.0.0))(@jest/transform@30.5.2(supports-color@11.0.0))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.7(supports-color@11.0.0))(supports-color@11.0.0))(esbuild@0.28.2)(jest-util@30.3.0)(jest@30.3.0(@types/node@22.20.5)(babel-plugin-macros@3.1.0)(supports-color@11.0.0)(ts-node@10.9.1(@types/node@22.20.5)(typescript@6.0.3)))(typescript@6.0.3))(ts-node@10.9.1(@types/node@22.20.5)(typescript@6.0.3))(typescript@6.0.3)
@@ -1839,6 +1842,14 @@ packages:
     resolution: {integrity: sha512-g42KgT36Ecs9mtvPbIRkUOi0pg3Nbs5U5n8BnD0Apn0DieaFUo/ytWjsQPn2SfRq76GcZmAnMSYrbS0KX37TvQ==}
     peerDependencies:
       nx: '>= 23 <= 25 || ^24.0.0-0'
+
+  '@nx/devkit@24.0.6':
+    resolution: {integrity: sha512-b/VfBRKLcjQm3w8m+tsQCpUIq8ChTiAghMFk2zgNDwXHFkQNblAA96Hm7a7+kbX2diPsQ7a1HpMXPp0iNbL6AA==}
+    peerDependencies:
+      nx: '>= 23 <= 25 || ^24.0.0-0'
+
+  '@nx/dotnet@24.0.6':
+    resolution: {integrity: sha512-HsrLDUdk986vN7o2i0YH3JqHzdGbL8FBID7YeYk+9pH2zGTLP6+uBsZJWiM+yUdR/swxG0YPi4FzhRJYo2Bgag==}
 
   '@nx/eslint@24.0.4':
     resolution: {integrity: sha512-If4lssYh+ewDjGUSEc3aON9wc+O6/aJd+8ZCS9nizuwg/tdN35IhXjqNaV43fr0R7dYYdOic+cZdBazNdfE+VA==}
@@ -7140,6 +7151,23 @@ snapshots:
       semver: 7.8.6
       tslib: 2.9.1
       yargs-parser: 21.1.1
+
+  '@nx/devkit@24.0.6(nx@24.0.4)':
+    dependencies:
+      ejs: 5.0.1
+      minimatch: 10.2.5
+      nx: 24.0.4
+      semver: 7.8.6
+      tslib: 2.9.1
+      yargs-parser: 21.1.1
+
+  '@nx/dotnet@24.0.6(nx@24.0.4)':
+    dependencies:
+      '@nx/devkit': 24.0.6(nx@24.0.4)
+      ignore: 7.0.14
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - nx
 
   '@nx/eslint@24.0.4(@babel/traverse@7.29.12(supports-color@11.0.0))(@nx/jest@24.0.4(@babel/traverse@7.29.12(supports-color@11.0.0))(@types/node@22.20.5)(babel-plugin-macros@3.1.0)(jest@30.3.0(@types/node@22.20.5)(babel-plugin-macros@3.1.0)(supports-color@11.0.0)(ts-node@10.9.1(@types/node@22.20.5)(typescript@6.0.3)))(nx@24.0.4)(supports-color@11.0.0)(ts-jest@29.4.15(@babel/core@7.29.7(supports-color@11.0.0))(@jest/transform@30.5.2(supports-color@11.0.0))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.7(supports-color@11.0.0))(supports-color@11.0.0))(esbuild@0.28.2)(jest-util@30.3.0)(jest@30.3.0(@types/node@22.20.5)(babel-plugin-macros@3.1.0)(supports-color@11.0.0)(ts-node@10.9.1(@types/node@22.20.5)(typescript@6.0.3)))(typescript@6.0.3))(ts-node@10.9.1(@types/node@22.20.5)(typescript@6.0.3))(typescript@6.0.3))(@zkochan/js-yaml@0.0.7)(eslint@10.14.0(supports-color@11.0.0))(nx@24.0.4)(supports-color@11.0.0)':
     dependencies:
