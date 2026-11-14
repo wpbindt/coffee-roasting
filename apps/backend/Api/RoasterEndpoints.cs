@@ -20,11 +20,11 @@ public static class RoasterEndpoints
             IRoasterData data,
             CancellationToken cancellationToken) =>
         {
-            var roaster = new Roaster(newRoaster.Name);
-            data.Roasters.Add(roaster);
-            await data.SaveChangesAsync(cancellationToken);
+            var handler = new AddRoasterHandler(data, cancellationToken);
 
-            return TypedResults.Created((string?)null, new RoasterResponse(roaster.Id, roaster.Name));
+            var response = await handler.Handle(new AddRoaster(newRoaster.Name));
+
+            return TypedResults.Created((string?)null, new RoasterResponse(response.Id, response.Name));
         })
         .WithName("AddRoaster");
     }
