@@ -14,14 +14,14 @@ public sealed class AddRoastHandler(IClock clock, IRoastData roasts) : IRequestH
     public async Task<AddRoastResponse> Handle(AddRoast request)
     {
             var roastedAt = await clock.Now();
-            roasts.Roasts.Add(new Roast(request.Duration, request.Heat, roastedAt));
+            roasts.Roasts.Add(new Roast(Guid.NewGuid(), request.Duration, request.Heat, roastedAt));
             await roasts.SaveChangesAsync();
             return new AddRoastResponse();
     }
 }
 
 
-public sealed record RoastDTO(int Id, TimeSpan Duration, int Heat, DateTimeOffset RoastedAt);
+public sealed record RoastDTO(Guid Id, TimeSpan Duration, int Heat, DateTimeOffset RoastedAt);
 public sealed record GetRoastsResponse(List<RoastDTO> Roasts) : IResponse;
 public sealed record GetRoasts() : IRequest<GetRoastsResponse>;
 

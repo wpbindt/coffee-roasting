@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CoffeeRoasting.Backend.Infrastructure.Migrations
 {
     [DbContext(typeof(CoffeeRoastingDbContext))]
-    [Migration("20261108095606_AddRoasts")]
-    partial class AddRoasts
+    [Migration("20261115100943_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,17 +27,17 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
 
             modelBuilder.Entity("CoffeeRoasting.Backend.Domain.Roast", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<TimeSpan>("Duration")
                         .HasColumnType("time");
 
                     b.Property<int>("Heat")
                         .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("RoastedAt")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<int>("RoasterId")
                         .HasColumnType("int");

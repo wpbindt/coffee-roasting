@@ -24,11 +24,8 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
 
             modelBuilder.Entity("CoffeeRoasting.Backend.Domain.Roast", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<TimeSpan>("Duration")
                         .HasColumnType("time");

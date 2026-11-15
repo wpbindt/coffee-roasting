@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { BackendApiClient, NewRoast } from '../../generated/backend-api';
 
 export interface Roast {
-  id: number;
+  id: string;
   duration: string;
   heat: number;
 }

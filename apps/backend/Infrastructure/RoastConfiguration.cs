@@ -12,7 +12,7 @@ internal sealed class RoastConfiguration : IEntityTypeConfiguration<Roast>
     {
         roast.ToTable("Roasts");
         roast.HasKey(r => r.Id);
-        roast.Property(r => r.Id).ValueGeneratedOnAdd();
+        roast.Property(r => r.Id).ValueGeneratedNever();
         roast.Property(r => r.Duration).IsRequired();
         roast.Property(r => r.Heat).IsRequired();
         roast.Property(r => r.RoastedAt).IsRequired();

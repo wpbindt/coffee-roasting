@@ -6,19 +6,32 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace CoffeeRoasting.Backend.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class AddRoasts : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Roasts",
+                name: "Roasters",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Roasters", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Roasts",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Duration = table.Column<TimeSpan>(type: "time", nullable: false),
                     Heat = table.Column<int>(type: "int", nullable: false),
+                    RoastedAt = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
                     RoasterId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -43,6 +56,9 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
         {
             migrationBuilder.DropTable(
                 name: "Roasts");
+
+            migrationBuilder.DropTable(
+                name: "Roasters");
         }
     }
 }

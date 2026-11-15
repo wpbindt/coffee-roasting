@@ -5,7 +5,7 @@ public sealed class Roast
     public const int MinimumHeat = 1;
     public const int MaximumHeat = 10;
 
-    public Roast(TimeSpan duration, int heat, DateTimeOffset roastedAt)
+    public Roast(Guid id, TimeSpan duration, int heat, DateTimeOffset roastedAt)
     {
         if (duration <= TimeSpan.Zero)
         {
@@ -18,12 +18,13 @@ public sealed class Roast
                 $"Heat must be between {MinimumHeat} and {MaximumHeat}.", nameof(heat));
         }
 
+        Id = id;
         Duration = duration;
         Heat = heat;
         RoastedAt = roastedAt;
     }
 
-    public int Id { get; private set; }
+    public Guid Id { get; }
 
     public TimeSpan Duration { get; private set; }
 
