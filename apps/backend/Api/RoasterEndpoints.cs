@@ -11,8 +11,8 @@ public static class RoasterEndpoints
     {
         app.MapGet("/roasters", async (IRoasterData data, CancellationToken cancellationToken) =>
             {
-                var handler = new GetRoastersHandler(data, cancellationToken);
-                var response = await handler.Handle(new GetRoasters());
+                var handler = new GetRoastersHandler(data);
+                var response = await handler.Handle(new GetRoasters(), cancellationToken);
                 return response.Roasters;
             }
         ).WithName("GetRoasters");
@@ -24,9 +24,9 @@ public static class RoasterEndpoints
             IUnitOfWork uow
             ) =>
         {
-            var handler = new AddRoasterHandler(data, cancellationToken, uow);
+            var handler = new AddRoasterHandler(data, uow);
 
-            var response = await handler.Handle(new AddRoaster(newRoaster.Name));
+            var response = await handler.Handle(new AddRoaster(newRoaster.Name), cancellationToken);
 
             return TypedResults.Created((string?)null, new RoasterResponse(response.Id, response.Name));
         })

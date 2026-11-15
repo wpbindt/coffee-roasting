@@ -12,11 +12,10 @@ public sealed record AddRoast(TimeSpan Duration, int Heat) : IRequest<AddRoastRe
 public sealed class AddRoastHandler(
     IClock clock, 
     IRoastData roasts, 
-    IUnitOfWork uow,
-    CancellationToken cancellationToken
+    IUnitOfWork uow
 ) : IRequestHandler<AddRoast, AddRoastResponse>
 {
-    public async Task<AddRoastResponse> Handle(AddRoast request)
+    public async Task<AddRoastResponse> Handle(AddRoast request, CancellationToken cancellationToken)
     {
             var roastedAt = await clock.Now();
             roasts.Roasts.Add(new Roast(Guid.NewGuid(), request.Duration, request.Heat, roastedAt));
@@ -32,7 +31,7 @@ public sealed record GetRoasts() : IRequest<GetRoastsResponse>;
 
 public sealed class GetRoastsHandler(IRoastData roasts) : IRequestHandler<GetRoasts, GetRoastsResponse>
 {
-    public async Task<GetRoastsResponse> Handle(GetRoasts request)
+    public async Task<GetRoastsResponse> Handle(GetRoasts request, CancellationToken cancellationToken)
     {
             var rawRoasts = await roasts.Roasts
                 .Select(roast => new RoastDTO(roast.Id, roast.Duration, roast.Heat, roast.RoastedAt))
