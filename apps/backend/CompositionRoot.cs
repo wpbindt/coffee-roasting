@@ -1,4 +1,5 @@
 using CoffeeRoasting.Backend.Api;
+using CoffeeRoasting.Backend.Domain.Handlers;
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Clock;
 using Microsoft.Data.Sqlite;
@@ -31,6 +32,7 @@ public static class CompositionRoot
 
         services.AddPersistence(configuration);
         services.AddClock();
+        services.AddHandlers();
 
         return services;
     }
@@ -42,6 +44,11 @@ public static class CompositionRoot
         services.AddScoped<IClock>(provider =>
             provider.GetRequiredService<TenantClockCollection<Guid>>()
                     .GetClock(provider.GetRequiredService<ICurrentRoaster>().Id));
+    }
+
+    private static void AddHandlers(this IServiceCollection services)
+    {
+        services.AddScoped<AddRoastHandler>();
     }
 
     private static void AddPersistence(this IServiceCollection services, IConfiguration configuration)
