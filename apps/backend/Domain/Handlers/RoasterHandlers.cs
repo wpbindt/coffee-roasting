@@ -10,14 +10,15 @@ public sealed record AddRoasterResponse(Guid Id, string Name) : IResponse;
 
 public sealed class AddRoasterHandler(
     IRoasterData data,
-    CancellationToken cancellationToken
+    CancellationToken cancellationToken,
+    IUnitOfWork uow
 ) : IRequestHandler<AddRoaster, AddRoasterResponse>
 {
     public async Task<AddRoasterResponse> Handle(AddRoaster request)
     {
         var roaster = new Roaster(Guid.NewGuid(), request.Name);
         data.Roasters.Add(roaster);
-        await data.SaveChangesAsync(cancellationToken);
+        await uow.Commit(cancellationToken);
         return new AddRoasterResponse(roaster.Id, roaster.Name);
     }
 }

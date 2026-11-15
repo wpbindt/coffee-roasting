@@ -17,9 +17,9 @@ public static class RoastEndpoints
         ).WithName("GetRoasts")
          .RequiresRoaster();
 
-        app.MapPost("/roasts", async (NewRoast newRoast, IRoastData roasts, IClock clock) =>
+        app.MapPost("/roasts", async (NewRoast newRoast, IRoastData roasts, IClock clock, IUnitOfWork uow, CancellationToken cancellationToken) =>
         {
-            var handler = new AddRoastHandler(clock, roasts);
+            var handler = new AddRoastHandler(clock, roasts, uow, cancellationToken);
             var response = await handler.Handle(new AddRoast(newRoast.Duration, newRoast.Heat));
         })
         .WithName("AddRoast")

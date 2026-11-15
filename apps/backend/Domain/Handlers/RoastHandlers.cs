@@ -9,13 +9,18 @@ public sealed record AddRoastResponse() : IResponse;
 public sealed record AddRoast(TimeSpan Duration, int Heat) : IRequest<AddRoastResponse>;
 
 
-public sealed class AddRoastHandler(IClock clock, IRoastData roasts) : IRequestHandler<AddRoast, AddRoastResponse>
+public sealed class AddRoastHandler(
+    IClock clock, 
+    IRoastData roasts, 
+    IUnitOfWork uow,
+    CancellationToken cancellationToken
+) : IRequestHandler<AddRoast, AddRoastResponse>
 {
     public async Task<AddRoastResponse> Handle(AddRoast request)
     {
             var roastedAt = await clock.Now();
             roasts.Roasts.Add(new Roast(Guid.NewGuid(), request.Duration, request.Heat, roastedAt));
-            await roasts.SaveChangesAsync();
+            await uow.Commit(cancellationToken);
             return new AddRoastResponse();
     }
 }

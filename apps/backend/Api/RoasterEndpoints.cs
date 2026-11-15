@@ -20,9 +20,11 @@ public static class RoasterEndpoints
         app.MapPost("/roasters", async (
             NewRoaster newRoaster,
             IRoasterData data,
-            CancellationToken cancellationToken) =>
+            CancellationToken cancellationToken,
+            IUnitOfWork uow
+            ) =>
         {
-            var handler = new AddRoasterHandler(data, cancellationToken);
+            var handler = new AddRoasterHandler(data, cancellationToken, uow);
 
             var response = await handler.Handle(new AddRoaster(newRoaster.Name));
 
