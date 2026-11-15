@@ -1,7 +1,7 @@
 using CoffeeRoasting.Clock;
 using CoffeeRoasting.Server;
 
-namespace CoffeeRoasting.Backend.Api;
+namespace CoffeeRoasting.Backend.Domain.Handlers;
 
 public sealed record SetClockResponse() : IResponse;
 public sealed record SetClock(DateTimeOffset Time) : IRequest<SetClockResponse>;

@@ -1,3 +1,5 @@
+using CoffeeRoasting.Backend.Domain.Handlers;
+
 namespace CoffeeRoasting.Backend.Api;
 
 public static class GuideEndpoints

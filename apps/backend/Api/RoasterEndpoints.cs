@@ -1,3 +1,4 @@
+using CoffeeRoasting.Backend.Domain.Handlers;
 using CoffeeRoasting.Backend.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualBasic;
