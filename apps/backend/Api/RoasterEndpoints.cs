@@ -1,7 +1,4 @@
 using CoffeeRoasting.Backend.Domain.Handlers;
-using CoffeeRoasting.Backend.Infrastructure;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualBasic;
 
 namespace CoffeeRoasting.Backend.Api;
 
@@ -9,9 +6,8 @@ public static class RoasterEndpoints
 {
     public static void MapRoasters(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/roasters", async (IRoasterData data, CancellationToken cancellationToken) =>
+        app.MapGet("/roasters", async (GetRoastersHandler handler, CancellationToken cancellationToken) =>
             {
-                var handler = new GetRoastersHandler(data);
                 var response = await handler.Handle(new GetRoasters(), cancellationToken);
                 return response.Roasters;
             }
@@ -19,13 +15,10 @@ public static class RoasterEndpoints
 
         app.MapPost("/roasters", async (
             NewRoaster newRoaster,
-            IRoasterData data,
-            CancellationToken cancellationToken,
-            IUnitOfWork uow
+            AddRoasterHandler handler,
+            CancellationToken cancellationToken
             ) =>
         {
-            var handler = new AddRoasterHandler(data, uow);
-
             var response = await handler.Handle(new AddRoaster(newRoaster.Name), cancellationToken);
 
             return TypedResults.Created((string?)null, new RoasterResponse(response.Id, response.Name));

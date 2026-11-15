@@ -49,6 +49,10 @@ public static class CompositionRoot
     private static void AddHandlers(this IServiceCollection services)
     {
         services.AddScoped<AddRoastHandler>();
+        services.AddScoped<GetRoastsHandler>();
+        services.AddScoped<AddRoasterHandler>();
+        services.AddScoped<GetRoastersHandler>();
+        services.AddScoped<GetGuideHandler>();
     }
 
     private static void AddPersistence(this IServiceCollection services, IConfiguration configuration)

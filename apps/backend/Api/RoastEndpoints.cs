@@ -1,6 +1,4 @@
 using CoffeeRoasting.Backend.Domain.Handlers;
-using CoffeeRoasting.Backend.Infrastructure;
-using CoffeeRoasting.Clock;
 
 namespace CoffeeRoasting.Backend.Api;
 
@@ -8,9 +6,8 @@ public static class RoastEndpoints
 {
     public static void MapRoasts(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/roasts", async (IRoastData roasts, CancellationToken cancellationToken) =>
+        app.MapGet("/roasts", async (GetRoastsHandler handler, CancellationToken cancellationToken) =>
             {
-                var handler = new GetRoastsHandler(roasts);
                 var response = await handler.Handle(new GetRoasts(), cancellationToken);
                 return response.Roasts;
             }
