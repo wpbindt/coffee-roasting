@@ -17,7 +17,7 @@ internal sealed class RoastConfiguration : IEntityTypeConfiguration<Roast>
         roast.Property(r => r.Heat).IsRequired();
         roast.Property(r => r.RoastedAt).IsRequired();
 
-        roast.Property<int>(RoasterId);
+        roast.Property<Guid>(RoasterId);
         roast.HasOne<Roaster>().WithMany().HasForeignKey(RoasterId).IsRequired();
     }
 }

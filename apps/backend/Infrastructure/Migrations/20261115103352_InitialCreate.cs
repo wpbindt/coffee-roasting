@@ -15,8 +15,7 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                 name: "Roasters",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
@@ -32,7 +31,7 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                     Duration = table.Column<TimeSpan>(type: "time", nullable: false),
                     Heat = table.Column<int>(type: "int", nullable: false),
                     RoastedAt = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
-                    RoasterId = table.Column<int>(type: "int", nullable: false)
+                    RoasterId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
                 {

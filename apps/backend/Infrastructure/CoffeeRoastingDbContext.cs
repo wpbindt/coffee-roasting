@@ -16,7 +16,7 @@ public sealed class CoffeeRoastingDbContext(
     {
         foreach (var added in ChangeTracker.Entries<Roast>().Where(entry => entry.State == EntityState.Added))
         {
-            added.Property<int>(RoastConfiguration.RoasterId).CurrentValue = currentRoaster.Id;
+            added.Property<Guid>(RoastConfiguration.RoasterId).CurrentValue = currentRoaster.Id;
         }
 
         return base.SaveChangesAsync(cancellationToken);
@@ -27,6 +27,6 @@ public sealed class CoffeeRoastingDbContext(
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CoffeeRoastingDbContext).Assembly);
 
         modelBuilder.Entity<Roast>().HasQueryFilter(
-            roast => EF.Property<int>(roast, RoastConfiguration.RoasterId) == currentRoaster.Id);
+            roast => EF.Property<Guid>(roast, RoastConfiguration.RoasterId) == currentRoaster.Id);
     }
 }

@@ -10,7 +10,7 @@ internal sealed class RoasterConfiguration : IEntityTypeConfiguration<Roaster>
     {
         roaster.ToTable("Roasters");
         roaster.HasKey(r => r.Id);
-        roaster.Property(r => r.Id).ValueGeneratedOnAdd();
+        roaster.Property(r => r.Id).ValueGeneratedNever();
         roaster.Property(r => r.Name).IsRequired();
     }
 }

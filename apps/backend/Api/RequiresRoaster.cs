@@ -15,7 +15,7 @@ public static class RequiresRoasterExtensions
                 Name = RoasterFromRequestHeader.Header,
                 In = ParameterLocation.Header,
                 Required = true,
-                Schema = new OpenApiSchema { Type = JsonSchemaType.Integer, Format = "int32" },
+                Schema = new OpenApiSchema { Type = JsonSchemaType.String, Format = "uuid" },
             });
 
             return Task.CompletedTask;

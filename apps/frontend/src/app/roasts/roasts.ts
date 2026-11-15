@@ -10,9 +10,8 @@ export class Roasts {
   protected readonly roasts = signal<Roast[]>([]);
 
   private readonly roastsService = inject(RoastsService);
-  private readonly roasterId = Number(
-    inject(ActivatedRoute).snapshot.paramMap.get('roasterId'),
-  );
+  private readonly roasterId =
+    inject(ActivatedRoute).snapshot.paramMap.get('roasterId') ?? '';
 
   constructor() {
     this.load();

@@ -34,4 +34,4 @@ public static class RoasterEndpoints
 
 public sealed record NewRoaster(string Name);
 
-public sealed record RoasterResponse(int Id, string Name);
+public sealed record RoasterResponse(Guid Id, string Name);

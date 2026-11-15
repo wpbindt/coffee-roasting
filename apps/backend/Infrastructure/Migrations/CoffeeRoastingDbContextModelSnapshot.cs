@@ -36,8 +36,8 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                     b.Property<DateTimeOffset>("RoastedAt")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<int>("RoasterId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("RoasterId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
@@ -48,11 +48,8 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
 
             modelBuilder.Entity("CoffeeRoasting.Backend.Domain.Roaster", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
                         .IsRequired()

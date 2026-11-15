@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace CoffeeRoasting.Backend.Domain.Handlers;
 
 public sealed record AddRoaster(string Name) : IRequest<AddRoasterResponse>;
-public sealed record AddRoasterResponse(int Id, string Name) : IResponse;
+public sealed record AddRoasterResponse(Guid Id, string Name) : IResponse;
 
 
 public sealed class AddRoasterHandler(
@@ -15,7 +15,7 @@ public sealed class AddRoasterHandler(
 {
     public async Task<AddRoasterResponse> Handle(AddRoaster request)
     {
-        var roaster = new Roaster(request.Name);
+        var roaster = new Roaster(Guid.NewGuid(), request.Name);
         data.Roasters.Add(roaster);
         await data.SaveChangesAsync(cancellationToken);
         return new AddRoasterResponse(roaster.Id, roaster.Name);
@@ -23,7 +23,7 @@ public sealed class AddRoasterHandler(
 }
 
 
-public sealed record RoasterDTO(int Id, string Name);
+public sealed record RoasterDTO(Guid Id, string Name);
 public sealed record GetRoastersResponse(List<RoasterDTO> Roasters) : IResponse;
 public sealed record GetRoasters() : IRequest<GetRoastersResponse>;
 

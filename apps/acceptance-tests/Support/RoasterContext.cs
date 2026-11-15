@@ -12,5 +12,5 @@ public sealed class RoasterContext
 
     public string Name { get; }
 
-    public int Id { get; internal set; }
+    public Guid Id { get; internal set; }
 }

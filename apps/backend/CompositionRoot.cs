@@ -37,10 +37,10 @@ public static class CompositionRoot
 
     private static void AddClock(this IServiceCollection services)
     {
-        services.AddSingleton<TenantClockCollection<int>>();
+        services.AddSingleton<TenantClockCollection<Guid>>();
 
         services.AddScoped<IClock>(provider =>
-            provider.GetRequiredService<TenantClockCollection<int>>()
+            provider.GetRequiredService<TenantClockCollection<Guid>>()
                     .GetClock(provider.GetRequiredService<ICurrentRoaster>().Id));
     }
 
