@@ -4,6 +4,14 @@ namespace CoffeeRoasting.Server;
 
 public class InProcessServiceCommunicatorTests
 {
+    [Fact]
+    public async Task ItThrowsOnUnknownRequests()
+    {
+        var communicator = new InProcessServiceCommunicator();
+
+        await Assert.ThrowsAsync<UnknownRequest>(() => communicator.Send(new Greet("Bob")));
+    }
+
     [Fact(Skip = "not yet")]
     public async Task ItSendsARequestToItsHandler()
     {
