@@ -11,12 +11,12 @@ public interface IServiceCommunicator
 
 public sealed class InProcessServiceCommunicator(IServiceProvider services) : IServiceCommunicator
 {
-    private Func<object, CancellationToken, Task<IResponse>>? handle;
+    private readonly Dictionary<Type, Func<object, CancellationToken, Task<IResponse>>> handlers = [];
 
     public async Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken)
         where TResponse : IResponse
     {
-        if (handle is null)
+        if (!handlers.TryGetValue(request.GetType(), out var handle))
         {
             throw new UnknownRequest();
         }
@@ -27,8 +27,12 @@ public sealed class InProcessServiceCommunicator(IServiceProvider services) : IS
     public void Register<TRequest, TResponse, THandler>()
     where THandler : IRequestHandler<TRequest, TResponse>
     where TRequest : IRequest<TResponse>
-    where TResponse : IResponse =>
-        handle = async (object request, CancellationToken cancellationToken) =>
-            (IResponse)await ((THandler)services.GetService(typeof(THandler))!)
-                .Handle((TRequest)request, cancellationToken);
+    where TResponse : IResponse
+    {
+        handlers[typeof(TRequest)] = async (object request, CancellationToken cancellationToken) =>
+        {
+            var handler = (THandler)services.GetService(typeof(THandler))!;
+            return (IResponse)await handler.Handle((TRequest)request, cancellationToken);
+        };
+    }
 }

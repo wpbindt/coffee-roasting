@@ -28,6 +28,24 @@ public class InProcessServiceCommunicatorTests
     }
 
     [Fact]
+    public async Task ItSendsEachRequestToItsOwnHandler()
+    {
+        var services = new ServiceCollection()
+            .AddScoped<GreetHandler>()
+            .AddScoped<SalutationHandler>()
+            .BuildServiceProvider();
+        var communicator = new InProcessServiceCommunicator(services);
+        communicator.Register<Greet, GreetResponse, GreetHandler>();
+        communicator.Register<Salute, SaluteResponse, SalutationHandler>();
+
+        var greeting = await communicator.Send(new Greet("Bob"), TestContext.Current.CancellationToken);
+        var salutation = await communicator.Send(new Salute("Bob"), TestContext.Current.CancellationToken);
+
+        Assert.Equal("Hello Bob", greeting.Greeting);
+        Assert.Equal("Greetings Bob", salutation.Salutation);
+    }
+
+    [Fact]
     public async Task ItInjectsTheHandlerDependencies()
     {
         var expected = "expectedString";
@@ -51,8 +69,22 @@ public sealed record GreetResponse(string Greeting) : IResponse;
 
 public sealed class GreetHandler : IRequestHandler<Greet, GreetResponse>
 {
-    public Task<GreetResponse> Handle(Greet request, CancellationToken cancellationToken) =>
-        Task.FromResult(new GreetResponse($"Hello {request.Name}"));
+    public Task<GreetResponse> Handle(Greet request, CancellationToken cancellationToken)
+    {
+        return Task.FromResult(new GreetResponse($"Hello {request.Name}"));
+    }
+}
+
+public sealed record Salute(string Name) : IRequest<SaluteResponse>;
+
+public sealed record SaluteResponse(string Salutation) : IResponse;
+
+public sealed class SalutationHandler : IRequestHandler<Salute, SaluteResponse>
+{
+    public Task<SaluteResponse> Handle(Salute request, CancellationToken cancellationToken)
+    {
+        return Task.FromResult(new SaluteResponse($"Greetings {request.Name}"));
+    }
 }
 
 public sealed record DependencyIsInjectedCommand() : IRequest<DependencyIsInjectedResponse>;
