@@ -61,6 +61,23 @@ public class InProcessServiceCommunicatorTests
 
         Assert.Equal(expected, response.expected);
     }
+
+    [Fact]
+    public async Task ItInjectsRequestScopedDependencies()
+    {
+        var services = new ServiceCollection()
+            .AddScoped<ScopedDependency>()
+            .AddScoped<ScopedDependencyHandler>()
+            .BuildServiceProvider();
+        var communicator = new InProcessServiceCommunicator(services);
+
+        communicator.Register<ScopedDependencyCommand, ScopedDependencyResponse, ScopedDependencyHandler>();
+
+        var first = await communicator.Send(new ScopedDependencyCommand(), TestContext.Current.CancellationToken);
+        var second = await communicator.Send(new ScopedDependencyCommand(), TestContext.Current.CancellationToken);
+
+        Assert.NotSame(first.Dependency, second.Dependency);
+    }
 }
 
 public sealed record Greet(string Name) : IRequest<GreetResponse>;
@@ -97,5 +114,20 @@ public sealed class DependencyIsInjectedHandler(Dependency dependency) : IReques
     public async Task<DependencyIsInjectedResponse> Handle(DependencyIsInjectedCommand request, CancellationToken cancellationToken)
     {
         return new DependencyIsInjectedResponse(dependency.expected);
+    }
+}
+
+public sealed record ScopedDependencyCommand() : IRequest<ScopedDependencyResponse>;
+public sealed record ScopedDependencyResponse(ScopedDependency Dependency) : IResponse;
+
+public sealed class ScopedDependency
+{
+}
+
+public sealed class ScopedDependencyHandler(ScopedDependency dependency) : IRequestHandler<ScopedDependencyCommand, ScopedDependencyResponse>
+{
+    public Task<ScopedDependencyResponse> Handle(ScopedDependencyCommand request, CancellationToken cancellationToken)
+    {
+        return Task.FromResult(new ScopedDependencyResponse(dependency));
     }
 }
