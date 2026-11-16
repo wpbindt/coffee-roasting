@@ -1,0 +1,27 @@
+using Xunit;
+
+namespace CoffeeRoasting.Server;
+
+public class InProcessServiceCommunicatorTests
+{
+    [Fact(Skip = "not yet")]
+    public async Task ItSendsARequestToItsHandler()
+    {
+        var communicator = new InProcessServiceCommunicator();
+        communicator.Register<Greet, GreetResponse, GreetHandler>();
+
+        var response = await communicator.Send(new Greet("Bob"));
+
+        Assert.Equal("Hello Bob", response.Greeting);
+    }
+}
+
+public sealed record Greet(string Name) : IRequest<GreetResponse>;
+
+public sealed record GreetResponse(string Greeting) : IResponse;
+
+public sealed class GreetHandler : IRequestHandler<Greet, GreetResponse>
+{
+    public Task<GreetResponse> Handle(Greet request, CancellationToken cancellationToken) =>
+        Task.FromResult(new GreetResponse($"Hello {request.Name}"));
+}

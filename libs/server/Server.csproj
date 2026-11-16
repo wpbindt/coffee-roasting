@@ -5,6 +5,13 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>CoffeeRoasting.Server</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PrivateAssets keeps the test framework out of anything referencing this library. -->
+    <PackageReference Include="xunit.v3" Version="4.0.2" PrivateAssets="all" />
+  </ItemGroup>
 
 </Project>
