@@ -6,7 +6,7 @@ public sealed class BackendGuideDriver(BackendApiClient api) : IGuideDriver
 {
     public async Task<int> CountGuidesToCoffeeRoasting()
     {
-        var guide = await api.GetGuideAsync();
-        return string.IsNullOrEmpty(guide.Url) ? 0 : 1;
+        var guide = await api.GetGuideAsync(new GetGuide());
+        return string.IsNullOrEmpty(guide.Guide.Url) ? 0 : 1;
     }
 }
