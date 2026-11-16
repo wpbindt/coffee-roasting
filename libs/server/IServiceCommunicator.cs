@@ -9,7 +9,7 @@ public interface IServiceCommunicator
         where TResponse : IResponse;
 }
 
-public sealed class InProcessServiceCommunicator : IServiceCommunicator
+public sealed class InProcessServiceCommunicator(IServiceProvider services) : IServiceCommunicator
 {
     private Func<object, CancellationToken, Task<IResponse>>? handle;
 
@@ -25,9 +25,10 @@ public sealed class InProcessServiceCommunicator : IServiceCommunicator
     }
 
     public void Register<TRequest, TResponse, THandler>()
-    where THandler : IRequestHandler<TRequest, TResponse>, new()
+    where THandler : IRequestHandler<TRequest, TResponse>
     where TRequest : IRequest<TResponse>
     where TResponse : IResponse =>
         handle = async (object request, CancellationToken cancellationToken) =>
-            (IResponse)await new THandler().Handle((TRequest)request, cancellationToken);
+            (IResponse)await ((THandler)services.GetService(typeof(THandler))!)
+                .Handle((TRequest)request, cancellationToken);
 }

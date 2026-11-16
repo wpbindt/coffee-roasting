@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace CoffeeRoasting.Server;
@@ -7,7 +8,7 @@ public class InProcessServiceCommunicatorTests
     [Fact]
     public async Task ItThrowsOnUnknownRequests()
     {
-        var communicator = new InProcessServiceCommunicator();
+        var communicator = new InProcessServiceCommunicator(new ServiceCollection().BuildServiceProvider());
 
         await Assert.ThrowsAsync<UnknownRequest>(() => communicator.Send(new Greet("Bob"), TestContext.Current.CancellationToken));
     }
@@ -15,12 +16,32 @@ public class InProcessServiceCommunicatorTests
     [Fact]
     public async Task ItSendsARequestToItsHandler()
     {
-        var communicator = new InProcessServiceCommunicator();
+        var services = new ServiceCollection()
+            .AddScoped<GreetHandler>()
+            .BuildServiceProvider();
+        var communicator = new InProcessServiceCommunicator(services);
         communicator.Register<Greet, GreetResponse, GreetHandler>();
 
         var response = await communicator.Send(new Greet("Bob"), TestContext.Current.CancellationToken);
 
         Assert.Equal("Hello Bob", response.Greeting);
+    }
+
+    [Fact]
+    public async Task ItInjectsTheHandlerDependencies()
+    {
+        var expected = "expectedString";
+        var services = new ServiceCollection()
+            .AddSingleton(new Dependency(expected))
+            .AddScoped<DependencyIsInjectedHandler>()
+            .BuildServiceProvider();
+        var communicator = new InProcessServiceCommunicator(services);
+
+        communicator.Register<DependencyIsInjectedCommand, DependencyIsInjectedResponse, DependencyIsInjectedHandler>();
+
+        var response = await communicator.Send(new DependencyIsInjectedCommand(), TestContext.Current.CancellationToken);
+
+        Assert.Equal(expected, response.expected);
     }
 }
 
@@ -32,4 +53,17 @@ public sealed class GreetHandler : IRequestHandler<Greet, GreetResponse>
 {
     public Task<GreetResponse> Handle(Greet request, CancellationToken cancellationToken) =>
         Task.FromResult(new GreetResponse($"Hello {request.Name}"));
+}
+
+public sealed record DependencyIsInjectedCommand() : IRequest<DependencyIsInjectedResponse>;
+public sealed record DependencyIsInjectedResponse(string expected) : IResponse;
+
+public sealed record Dependency(string expected);
+
+public sealed class DependencyIsInjectedHandler(Dependency dependency) : IRequestHandler<DependencyIsInjectedCommand, DependencyIsInjectedResponse>
+{
+    public async Task<DependencyIsInjectedResponse> Handle(DependencyIsInjectedCommand request, CancellationToken cancellationToken)
+    {
+        return new DependencyIsInjectedResponse(dependency.expected);
+    }
 }
