@@ -12,7 +12,7 @@ public class InProcessServiceCommunicatorTests
         await Assert.ThrowsAsync<UnknownRequest>(() => communicator.Send(new Greet("Bob")));
     }
 
-    [Fact(Skip = "not yet")]
+    [Fact]
     public async Task ItSendsARequestToItsHandler()
     {
         var communicator = new InProcessServiceCommunicator();
