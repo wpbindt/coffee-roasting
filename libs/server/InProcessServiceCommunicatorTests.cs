@@ -9,7 +9,7 @@ public class InProcessServiceCommunicatorTests
     {
         var communicator = new InProcessServiceCommunicator();
 
-        await Assert.ThrowsAsync<UnknownRequest>(() => communicator.Send(new Greet("Bob")));
+        await Assert.ThrowsAsync<UnknownRequest>(() => communicator.Send(new Greet("Bob"), TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -18,7 +18,7 @@ public class InProcessServiceCommunicatorTests
         var communicator = new InProcessServiceCommunicator();
         communicator.Register<Greet, GreetResponse, GreetHandler>();
 
-        var response = await communicator.Send(new Greet("Bob"));
+        var response = await communicator.Send(new Greet("Bob"), TestContext.Current.CancellationToken);
 
         Assert.Equal("Hello Bob", response.Greeting);
     }
