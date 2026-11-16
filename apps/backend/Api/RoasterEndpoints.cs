@@ -6,27 +6,16 @@ public static class RoasterEndpoints
 {
     public static void MapRoasters(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/roasters", async (GetRoastersHandler handler, CancellationToken cancellationToken) =>
+        app.MapPost("/GetRoasters", async (GetRoasters request, GetRoastersHandler handler, CancellationToken cancellationToken) =>
             {
-                var response = await handler.Handle(new GetRoasters(), cancellationToken);
-                return response.Roasters;
+                return await handler.Handle(request, cancellationToken);
             }
         ).WithName("GetRoasters");
 
-        app.MapPost("/roasters", async (
-            NewRoaster newRoaster,
-            AddRoasterHandler handler,
-            CancellationToken cancellationToken
-            ) =>
-        {
-            var response = await handler.Handle(new AddRoaster(newRoaster.Name), cancellationToken);
-
-            return TypedResults.Created((string?)null, new RoasterResponse(response.Id, response.Name));
-        })
-        .WithName("AddRoaster");
+        app.MapPost("/AddRoaster", async (AddRoaster request, AddRoasterHandler handler, CancellationToken cancellationToken) =>
+            {
+                return await handler.Handle(request, cancellationToken);
+            }
+        ).WithName("AddRoaster");
     }
 }
-
-public sealed record NewRoaster(string Name);
-
-public sealed record RoasterResponse(Guid Id, string Name);

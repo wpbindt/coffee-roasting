@@ -6,21 +6,18 @@ public static class RoastEndpoints
 {
     public static void MapRoasts(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/roasts", async (GetRoastsHandler handler, CancellationToken cancellationToken) =>
+        app.MapPost("/GetRoasts", async (GetRoasts request, GetRoastsHandler handler, CancellationToken cancellationToken) =>
             {
-                var response = await handler.Handle(new GetRoasts(), cancellationToken);
-                return response.Roasts;
+                return await handler.Handle(request, cancellationToken);
             }
         ).WithName("GetRoasts")
          .RequiresRoaster();
 
-        app.MapPost("/roasts", async (NewRoast newRoast, AddRoastHandler handler, CancellationToken cancellationToken) =>
-        {
-            var response = await handler.Handle(new AddRoast(newRoast.Duration, newRoast.Heat), cancellationToken);
-        })
-        .WithName("AddRoast")
-        .RequiresRoaster();
+        app.MapPost("/AddRoast", async (AddRoast request, AddRoastHandler handler, CancellationToken cancellationToken) =>
+            {
+                return await handler.Handle(request, cancellationToken);
+            }
+        ).WithName("AddRoast")
+         .RequiresRoaster();
     }
 }
-
-public sealed record NewRoast(TimeSpan Duration, int Heat);

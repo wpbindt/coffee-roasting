@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { BackendApiClient, NewRoast } from '../../generated/backend-api';
+import { AddRoast, BackendApiClient, GetRoasts } from '../../generated/backend-api';
 
 export interface Roast {
   id: string;
@@ -17,9 +17,9 @@ export class BackendRoastsService extends RoastsService {
   private readonly api = inject(BackendApiClient);
 
   override async roastsOf(roasterId: string): Promise<Roast[]> {
-    const roasts = await this.api.getRoasts(roasterId);
+    const response = await this.api.getRoasts(roasterId, new GetRoasts());
 
-    return roasts.map((roast) => ({
+    return response.roasts.map((roast) => ({
       id: roast.id,
       duration: fromWireDuration(roast.duration),
       heat: roast.heat,
@@ -27,7 +27,7 @@ export class BackendRoastsService extends RoastsService {
   }
 
   override async record(roasterId: string, duration: string, heat: number): Promise<void> {
-    const roast = new NewRoast();
+    const roast = new AddRoast();
     roast.duration = toWireDuration(duration);
     roast.heat = heat;
 

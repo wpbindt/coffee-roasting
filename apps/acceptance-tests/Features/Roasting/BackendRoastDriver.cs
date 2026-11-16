@@ -9,7 +9,7 @@ public sealed class BackendRoastDriver(BackendApiClient api) : IRoastDriver
     {
         try
         {
-            await api.AddRoastAsync(roaster.Id, new NewRoast { Duration = duration, Heat = heat });
+            await api.AddRoastAsync(roaster.Id, new AddRoast { Duration = duration, Heat = heat });
         }
         catch (ApiException refused) when (refused.StatusCode == 400)
         {
@@ -18,7 +18,7 @@ public sealed class BackendRoastDriver(BackendApiClient api) : IRoastDriver
     }
 
     public async Task<IReadOnlyCollection<RoastDetails>> RoastsOf(RoasterContext roaster) =>
-        (await api.GetRoastsAsync(roaster.Id))
+        (await api.GetRoastsAsync(roaster.Id, new GetRoasts())).Roasts
             .Select(roast => new RoastDetails(roast.Duration, roast.Heat, roast.RoastedAt))
             .ToList();
 }
