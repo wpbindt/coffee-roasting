@@ -11,22 +11,29 @@ public interface IServiceCommunicator
         where TResponse : IResponse;
 }
 
-public sealed class InProcessServiceCommunicator(IServiceProvider services) : IServiceCommunicator
+public sealed class InProcessServiceCommunicator(IServiceScopeFactory scopeFactory, RequestDispatcher dispatcher) : IServiceCommunicator
 {
-    private readonly IServiceScopeFactory scopes =
-        (IServiceScopeFactory)services.GetService(typeof(IServiceScopeFactory))!;
+    public async Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken)
+        where TResponse : IResponse
+    {
+        using var scope = scopeFactory.CreateScope();
 
+        return await dispatcher.Dispatch(scope, request, cancellationToken);
+    }
+}
+
+
+public class RequestDispatcher
+{
     private readonly Dictionary<Type, Func<IServiceProvider, object, CancellationToken, Task<IResponse>>> handlers = [];
 
-    public async Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken)
+    public async Task<TResponse> Dispatch<TResponse>(IServiceScope scope, IRequest<TResponse> request, CancellationToken cancellationToken)
         where TResponse : IResponse
     {
         if (!handlers.TryGetValue(request.GetType(), out var handle))
         {
             throw new UnknownRequest();
         }
-
-        using var scope = scopes.CreateScope();
 
         return (TResponse)await handle(scope.ServiceProvider, request, cancellationToken);
     }

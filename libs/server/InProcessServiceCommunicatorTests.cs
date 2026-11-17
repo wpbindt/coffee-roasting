@@ -8,7 +8,13 @@ public class InProcessServiceCommunicatorTests
     [Fact]
     public async Task ItThrowsOnUnknownRequests()
     {
-        var communicator = new InProcessServiceCommunicator(new ServiceCollection().BuildServiceProvider());
+        var services = new ServiceCollection()
+            .BuildServiceProvider();
+        var dispatcher = new RequestDispatcher();
+        var communicator = new InProcessServiceCommunicator(
+            (IServiceScopeFactory)services.GetService(typeof(IServiceScopeFactory))!, 
+            dispatcher
+        );
 
         await Assert.ThrowsAsync<UnknownRequest>(() => communicator.Send(new Greet("Bob"), TestContext.Current.CancellationToken));
     }
@@ -19,8 +25,12 @@ public class InProcessServiceCommunicatorTests
         var services = new ServiceCollection()
             .AddScoped<GreetHandler>()
             .BuildServiceProvider();
-        var communicator = new InProcessServiceCommunicator(services);
-        communicator.Register<Greet, GreetResponse, GreetHandler>();
+        var dispatcher = new RequestDispatcher();
+        var communicator = new InProcessServiceCommunicator(
+            (IServiceScopeFactory)services.GetService(typeof(IServiceScopeFactory))!, 
+            dispatcher
+        );
+        dispatcher.Register<Greet, GreetResponse, GreetHandler>();
 
         var response = await communicator.Send(new Greet("Bob"), TestContext.Current.CancellationToken);
 
@@ -34,9 +44,13 @@ public class InProcessServiceCommunicatorTests
             .AddScoped<GreetHandler>()
             .AddScoped<SalutationHandler>()
             .BuildServiceProvider();
-        var communicator = new InProcessServiceCommunicator(services);
-        communicator.Register<Greet, GreetResponse, GreetHandler>();
-        communicator.Register<Salute, SaluteResponse, SalutationHandler>();
+        var dispatcher = new RequestDispatcher();
+        var communicator = new InProcessServiceCommunicator(
+            (IServiceScopeFactory)services.GetService(typeof(IServiceScopeFactory))!, 
+            dispatcher
+        );
+        dispatcher.Register<Greet, GreetResponse, GreetHandler>();
+        dispatcher.Register<Salute, SaluteResponse, SalutationHandler>();
 
         var greeting = await communicator.Send(new Greet("Bob"), TestContext.Current.CancellationToken);
         var salutation = await communicator.Send(new Salute("Bob"), TestContext.Current.CancellationToken);
@@ -53,9 +67,13 @@ public class InProcessServiceCommunicatorTests
             .AddSingleton(new Dependency(expected))
             .AddScoped<DependencyIsInjectedHandler>()
             .BuildServiceProvider();
-        var communicator = new InProcessServiceCommunicator(services);
+        var dispatcher = new RequestDispatcher();
+        var communicator = new InProcessServiceCommunicator(
+            (IServiceScopeFactory)services.GetService(typeof(IServiceScopeFactory))!, 
+            dispatcher
+        );
 
-        communicator.Register<DependencyIsInjectedCommand, DependencyIsInjectedResponse, DependencyIsInjectedHandler>();
+        dispatcher.Register<DependencyIsInjectedCommand, DependencyIsInjectedResponse, DependencyIsInjectedHandler>();
 
         var response = await communicator.Send(new DependencyIsInjectedCommand(), TestContext.Current.CancellationToken);
 
@@ -69,9 +87,13 @@ public class InProcessServiceCommunicatorTests
             .AddScoped<ScopedDependency>()
             .AddScoped<ScopedDependencyHandler>()
             .BuildServiceProvider();
-        var communicator = new InProcessServiceCommunicator(services);
+        var dispatcher = new RequestDispatcher();
+        var communicator = new InProcessServiceCommunicator(
+            (IServiceScopeFactory)services.GetService(typeof(IServiceScopeFactory))!, 
+            dispatcher
+        );
 
-        communicator.Register<ScopedDependencyCommand, ScopedDependencyResponse, ScopedDependencyHandler>();
+        dispatcher.Register<ScopedDependencyCommand, ScopedDependencyResponse, ScopedDependencyHandler>();
 
         var first = await communicator.Send(new ScopedDependencyCommand(), TestContext.Current.CancellationToken);
         var second = await communicator.Send(new ScopedDependencyCommand(), TestContext.Current.CancellationToken);
