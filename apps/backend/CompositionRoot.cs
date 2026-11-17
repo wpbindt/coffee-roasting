@@ -54,6 +54,15 @@ public static class CompositionRoot
         services.AddScoped<AddRoasterHandler>();
         services.AddScoped<GetRoastersHandler>();
         services.AddScoped<GetGuideHandler>();
+
+        var dispatcher = new RequestDispatcher();
+        dispatcher.Register<AddRoast, AddRoastResponse, AddRoastHandler>();
+        dispatcher.Register<GetRoasts, GetRoastsResponse, GetRoastsHandler>();
+        dispatcher.Register<AddRoaster, AddRoasterResponse, AddRoasterHandler>();
+        dispatcher.Register<GetRoasters, GetRoastersResponse, GetRoastersHandler>();
+        dispatcher.Register<GetGuide, GetGuideResponse, GetGuideHandler>();
+
+        services.AddSingleton(dispatcher);
     }
 
     private static void AddPersistence(this IServiceCollection services, IConfiguration configuration)
