@@ -130,6 +130,27 @@ public class InProcessServiceCommunicatorTests
         Assert.Equal("one", one.expected);
         Assert.Equal("two", two.expected);
     }
+
+    [Fact]
+    public async Task ItTranslatesInvalidRequestsIntoRejections()
+    {
+        var services = new ServiceCollection()
+            .AddScoped<CurrentTenant<int>>()
+            .AddScoped<RefusingHandler>()
+            .BuildServiceProvider();
+        var dispatcher = new RequestDispatcher();
+        var communicator = new InProcessServiceCommunicator<int>(
+            (IServiceScopeFactory)services.GetService(typeof(IServiceScopeFactory))!, 
+            dispatcher
+        );
+
+        dispatcher.Register<Refuse, RefuseResponse, RefusingHandler>();
+
+        var rejection = await Assert.ThrowsAsync<RequestRejected>(
+            () => communicator.Send(1, new Refuse(), TestContext.Current.CancellationToken));
+
+        Assert.Equal("not allowed", rejection.Message);
+    }
 }
 
 public sealed record Greet(string Name) : IRequest<GreetResponse>;
@@ -181,5 +202,16 @@ public sealed class ScopedDependencyHandler(ScopedDependency dependency) : IRequ
     public Task<ScopedDependencyResponse> Handle(ScopedDependencyCommand request, CancellationToken cancellationToken)
     {
         return Task.FromResult(new ScopedDependencyResponse(dependency));
+    }
+}
+
+public sealed record Refuse() : IRequest<RefuseResponse>;
+public sealed record RefuseResponse() : IResponse;
+
+public sealed class RefusingHandler : IRequestHandler<Refuse, RefuseResponse>
+{
+    public Task<RefuseResponse> Handle(Refuse request, CancellationToken cancellationToken)
+    {
+        throw new ArgumentException("not allowed");
     }
 }

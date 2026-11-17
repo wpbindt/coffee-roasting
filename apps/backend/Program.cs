@@ -9,7 +9,7 @@ builder.Services.AddCoffeeRoasting(builder.Configuration);
 
 var app = builder.Build();
 
-await app.RunMigrations();
+await app.Services.RunMigrations();
 
 app.UseExceptionHandler();
 app.UseCors();

@@ -19,6 +19,13 @@ public sealed class InProcessServiceCommunicator<TTenant>(
         using var scope = scopeFactory.CreateScope();
         scope.ServiceProvider.GetRequiredService<CurrentTenant<TTenant>>().Tenant = tenant;
 
-        return await dispatcher.Dispatch(scope.ServiceProvider, request, cancellationToken);
+        try
+        {
+            return await dispatcher.Dispatch(scope.ServiceProvider, request, cancellationToken);
+        }
+        catch (ArgumentException invalid)
+        {
+            throw new RequestRejected(invalid.Message);
+        }
     }
 }

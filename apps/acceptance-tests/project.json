@@ -31,7 +31,8 @@
         "cwd": "{workspaceRoot}",
         "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj",
         "env": {
-          "ACCEPTANCE_TEST_TARGET": "no-io"
+          "ACCEPTANCE_TEST_TARGET": "no-io",
+          "EXECUTION_ENVIRONMENT": "in_memory"
         }
       }
     }

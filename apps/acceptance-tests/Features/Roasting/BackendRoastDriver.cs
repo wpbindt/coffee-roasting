@@ -1,24 +1,25 @@
-using CoffeeRoasting.AcceptanceTests.Backend;
 using CoffeeRoasting.AcceptanceTests.Support;
+using CoffeeRoasting.Backend.Domain.Handlers;
+using CoffeeRoasting.Server;
 
 namespace CoffeeRoasting.AcceptanceTests.Features.Roasting;
 
-public sealed class BackendRoastDriver(BackendApiClient api) : IRoastDriver
+public sealed class BackendRoastDriver(IServiceCommunicator<Guid> backend) : IRoastDriver
 {
     public async Task AddRoast(RoasterContext roaster, TimeSpan duration, int heat)
     {
         try
         {
-            await api.AddRoastAsync(roaster.Id, new AddRoast { Duration = duration, Heat = heat });
+            await backend.Send(roaster.Id, new AddRoast(duration, heat), CancellationToken.None);
         }
-        catch (ApiException refused) when (refused.StatusCode == 400)
+        catch (RequestRejected refused)
         {
-            throw new RoastRejected(refused.Response);
+            throw new RoastRejected(refused.Message);
         }
     }
 
     public async Task<IReadOnlyCollection<RoastDetails>> RoastsOf(RoasterContext roaster) =>
-        (await api.GetRoastsAsync(roaster.Id, new GetRoasts())).Roasts
+        (await backend.Send(roaster.Id, new GetRoasts(), CancellationToken.None)).Roasts
             .Select(roast => new RoastDetails(roast.Duration, roast.Heat, roast.RoastedAt))
             .ToList();
 }

@@ -1,5 +1,9 @@
-using CoffeeRoasting.AcceptanceTests.Backend;
-using Microsoft.AspNetCore.Mvc.Testing;
+using CoffeeRoasting.Backend;
+using CoffeeRoasting.Backend.Infrastructure;
+using CoffeeRoasting.Clock;
+using CoffeeRoasting.Server;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Reqnroll;
 using Reqnroll.BoDi;
 
@@ -8,48 +12,44 @@ namespace CoffeeRoasting.AcceptanceTests.Support;
 [Binding]
 public sealed class BackendHooks(IObjectContainer container)
 {
-    private static WebApplicationFactory<Program>? _inMemoryBackend;
-    private static HttpClient? _transport;
-    private static BackendApiClient? _api;
-
     private static AcceptanceTestTargetValue Target => AcceptanceTestTarget.Get();
 
+    private static IServiceCommunicator<Guid>? _backend;
+    private static IClockDriver? _clock;
 
     [BeforeTestRun]
-    public static void CreateApiClient()
+    public static async Task CreateBackend()
     {
-        _transport = Target switch
+        if (Target == AcceptanceTestTargetValue.NoIo)
         {
-            AcceptanceTestTargetValue.NoIo => CreateInMemoryTransport(),
-            _ => new HttpClient { BaseAddress = new Uri(BackendUrl.Get()) },
-        };
+            var services = new ServiceCollection();
+            services.AddCoffeeRoasting(new ConfigurationBuilder().Build());
+            var application = services.BuildServiceProvider();
 
-        _api = new BackendApiClient(_transport.BaseAddress!.ToString(), _transport);
-    }
+            await ((IServiceProvider)application).RunMigrations();
 
-    private static HttpClient CreateInMemoryTransport()
-    {
-        _inMemoryBackend = new WebApplicationFactory<Program>();
-        return _inMemoryBackend.CreateClient();
+            _backend = new InProcessServiceCommunicator<Guid>(
+                application.GetRequiredService<IServiceScopeFactory>(),
+                application.GetRequiredService<RequestDispatcher>());
+            _clock = new InProcessClockDriver(application.GetRequiredService<TenantClockCollection<Guid>>());
+
+            return;
+        }
+
+        var transport = new HttpClient { BaseAddress = new Uri(BackendUrl.Get()) };
+        _backend = new HttpServiceCommunicator<Guid>(transport);
+        _clock = new HttpClockDriver(transport);
     }
 
     [BeforeScenario]
-    public void ProvideApiClient()
+    public void ProvideBackend()
     {
-        if (_api is null)
+        if (_backend is null || _clock is null)
         {
-            throw new InvalidOperationException(
-                $"No API client was created for target {Target}.");
+            throw new InvalidOperationException($"No backend was created for target {Target}.");
         }
 
-        container.RegisterInstanceAs(_api);
-        container.RegisterInstanceAs(_transport);
-    }
-
-    [AfterTestRun]
-    public static void DisposeApiClient()
-    {
-        _transport?.Dispose();
-        _inMemoryBackend?.Dispose();
+        container.RegisterInstanceAs(_backend);
+        container.RegisterInstanceAs(_clock);
     }
 }
