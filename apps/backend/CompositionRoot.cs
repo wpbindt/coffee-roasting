@@ -49,20 +49,25 @@ public static class CompositionRoot
 
     private static void AddHandlers(this IServiceCollection services)
     {
-        services.AddScoped<AddRoastHandler>();
-        services.AddScoped<GetRoastsHandler>();
-        services.AddScoped<AddRoasterHandler>();
-        services.AddScoped<GetRoastersHandler>();
-        services.AddScoped<GetGuideHandler>();
-
         var dispatcher = new RequestDispatcher();
-        dispatcher.Register<AddRoast, AddRoastResponse, AddRoastHandler>();
-        dispatcher.Register<GetRoasts, GetRoastsResponse, GetRoastsHandler>();
-        dispatcher.Register<AddRoaster, AddRoasterResponse, AddRoasterHandler>();
-        dispatcher.Register<GetRoasters, GetRoastersResponse, GetRoastersHandler>();
-        dispatcher.Register<GetGuide, GetGuideResponse, GetGuideHandler>();
+
+        services.AddHandler<AddRoast, AddRoastResponse, AddRoastHandler>(dispatcher);
+        services.AddHandler<GetRoasts, GetRoastsResponse, GetRoastsHandler>(dispatcher);
+        services.AddHandler<AddRoaster, AddRoasterResponse, AddRoasterHandler>(dispatcher);
+        services.AddHandler<GetRoasters, GetRoastersResponse, GetRoastersHandler>(dispatcher);
+        services.AddHandler<GetGuide, GetGuideResponse, GetGuideHandler>(dispatcher);
 
         services.AddSingleton(dispatcher);
+    }
+
+    private static void AddHandler<TRequest, TResponse, THandler>(
+        this IServiceCollection services, RequestDispatcher dispatcher)
+        where THandler : class, IRequestHandler<TRequest, TResponse>
+        where TRequest : IRequest<TResponse>
+        where TResponse : IResponse
+    {
+        services.AddScoped<THandler>();
+        dispatcher.Register<TRequest, TResponse, THandler>();
     }
 
     private static void AddPersistence(this IServiceCollection services, IConfiguration configuration)
