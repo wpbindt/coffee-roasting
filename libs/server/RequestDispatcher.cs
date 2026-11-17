@@ -9,7 +9,7 @@ public class RequestDispatcher
 {
     private readonly Dictionary<Type, Func<IServiceProvider, object, CancellationToken, Task<IResponse>>> handlers = [];
 
-    public async Task<TResponse> Dispatch<TResponse>(IServiceScope scope, IRequest<TResponse> request, CancellationToken cancellationToken)
+    public async Task<TResponse> Dispatch<TResponse>(IServiceProvider scope, IRequest<TResponse> request, CancellationToken cancellationToken)
         where TResponse : IResponse
     {
         if (!handlers.TryGetValue(request.GetType(), out var handle))
@@ -17,7 +17,7 @@ public class RequestDispatcher
             throw new UnknownRequest();
         }
 
-        return (TResponse)await handle(scope.ServiceProvider, request, cancellationToken);
+        return (TResponse)await handle(scope, request, cancellationToken);
     }
 
     public void Register<TRequest, TResponse, THandler>()

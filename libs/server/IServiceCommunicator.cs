@@ -19,6 +19,6 @@ public sealed class InProcessServiceCommunicator<TTenant>(
         using var scope = scopeFactory.CreateScope();
         scope.ServiceProvider.GetRequiredService<CurrentTenant<TTenant>>().Tenant = tenant;
 
-        return await dispatcher.Dispatch(scope, request, cancellationToken);
+        return await dispatcher.Dispatch(scope.ServiceProvider, request, cancellationToken);
     }
 }
