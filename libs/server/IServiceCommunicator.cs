@@ -2,18 +2,22 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace CoffeeRoasting.Server;
 
-public interface IServiceCommunicator
+public interface IServiceCommunicator<TTenant> where TTenant : notnull
 {
-    Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken)
+    Task<TResponse> Send<TResponse>(TTenant tenant, IRequest<TResponse> request, CancellationToken cancellationToken)
         where TResponse : IResponse;
 }
 
-public sealed class InProcessServiceCommunicator(IServiceScopeFactory scopeFactory, RequestDispatcher dispatcher) : IServiceCommunicator
+public sealed class InProcessServiceCommunicator<TTenant>(
+    IServiceScopeFactory scopeFactory,
+    RequestDispatcher dispatcher) : IServiceCommunicator<TTenant>
+    where TTenant : notnull
 {
-    public async Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken)
+    public async Task<TResponse> Send<TResponse>(TTenant tenant, IRequest<TResponse> request, CancellationToken cancellationToken)
         where TResponse : IResponse
     {
         using var scope = scopeFactory.CreateScope();
+        scope.ServiceProvider.GetRequiredService<CurrentTenant<TTenant>>().Tenant = tenant;
 
         return await dispatcher.Dispatch(scope, request, cancellationToken);
     }
