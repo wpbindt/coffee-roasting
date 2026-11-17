@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace CoffeeRoasting.Backend.Infrastructure;
+namespace CoffeeRoasting.Repository;
 
 public interface IUnitOfWork
 {

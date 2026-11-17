@@ -11,7 +11,6 @@ public sealed class HttpServiceCommunicator<TTenant>(HttpClient backend) : IServ
     {
         using var message = new HttpRequestMessage(HttpMethod.Post, $"/{request.GetType().Name}")
         {
-            // The runtime type, not IRequest<TResponse> — the declared type serialises to {}.
             Content = JsonContent.Create(request, request.GetType()),
         };
         message.Headers.Add(TenantHeader.Name, tenant.ToString());

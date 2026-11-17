@@ -1,5 +1,6 @@
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Clock;
+using CoffeeRoasting.Repository;
 using CoffeeRoasting.Server;
 using Microsoft.EntityFrameworkCore;
 

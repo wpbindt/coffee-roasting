@@ -2,6 +2,7 @@ using CoffeeRoasting.Backend.Api;
 using CoffeeRoasting.Backend.Domain.Handlers;
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Clock;
+using CoffeeRoasting.Repository;
 using CoffeeRoasting.Server;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
