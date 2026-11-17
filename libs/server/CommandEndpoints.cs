@@ -1,10 +1,11 @@
-using CoffeeRoasting.Server;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Routing;
 
-namespace CoffeeRoasting.Backend.Api;
+namespace CoffeeRoasting.Server;
 
 public static class CommandEndpoints
 {
-    public static IEndpointRouteBuilder MapCommand<TRequest, TResponse>(this IEndpointRouteBuilder app)
+    public static IEndpointRouteBuilder MapCommand<TTenant, TRequest, TResponse>(this IEndpointRouteBuilder app)
         where TRequest : IRequest<TResponse>
         where TResponse : IResponse
     {
@@ -17,7 +18,7 @@ public static class CommandEndpoints
                 return await dispatcher.Dispatch(scope, request, cancellationToken);
             }
         ).WithName(typeof(TRequest).Name)
-         .RequiresRoaster();
+         .RequiresTenant<TTenant>();
 
         return app;
     }

@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using CoffeeRoasting.Server;
 
 namespace CoffeeRoasting.AcceptanceTests.Support;
 
@@ -10,7 +11,7 @@ public sealed class ClockDriver(HttpClient backend)
         {
             Content = JsonContent.Create(new { Time = time }),
         };
-        request.Headers.Add("X-Roaster-Id", roaster.Id.ToString());
+        request.Headers.Add(TenantHeader.Name, roaster.Id.ToString());
 
         var response = await backend.SendAsync(request);
         response.EnsureSuccessStatusCode();
