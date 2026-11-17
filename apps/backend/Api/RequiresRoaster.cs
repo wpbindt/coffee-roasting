@@ -12,7 +12,7 @@ public static class RequiresRoasterExtensions
             operation.Parameters ??= [];
             operation.Parameters.Add(new OpenApiParameter
             {
-                Name = RoasterFromRequestHeader.Header,
+                Name = CurrentRoaster.Header,
                 In = ParameterLocation.Header,
                 Required = true,
                 Schema = new OpenApiSchema { Type = JsonSchemaType.String, Format = "uuid" },

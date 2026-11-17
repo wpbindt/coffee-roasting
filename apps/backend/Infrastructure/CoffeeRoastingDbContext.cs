@@ -1,11 +1,12 @@
 using CoffeeRoasting.Backend.Domain;
+using CoffeeRoasting.Server;
 using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeRoasting.Backend.Infrastructure;
 
 public sealed class CoffeeRoastingDbContext(
     DbContextOptions<CoffeeRoastingDbContext> options,
-    ICurrentRoaster currentRoaster)
+    CurrentTenant<Guid> currentRoaster)
     : DbContext(options), IRoasterData, IRoastData
 {
     public DbSet<Roaster> Roasters => Set<Roaster>();
@@ -16,7 +17,7 @@ public sealed class CoffeeRoastingDbContext(
     {
         foreach (var added in ChangeTracker.Entries<Roast>().Where(entry => entry.State == EntityState.Added))
         {
-            added.Property<Guid>(RoastConfiguration.RoasterId).CurrentValue = currentRoaster.Id;
+            added.Property<Guid>(RoastConfiguration.RoasterId).CurrentValue = currentRoaster.Tenant;
         }
 
         return base.SaveChangesAsync(cancellationToken);
@@ -27,6 +28,6 @@ public sealed class CoffeeRoastingDbContext(
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CoffeeRoastingDbContext).Assembly);
 
         modelBuilder.Entity<Roast>().HasQueryFilter(
-            roast => EF.Property<Guid>(roast, RoastConfiguration.RoasterId) == currentRoaster.Id);
+            roast => EF.Property<Guid>(roast, RoastConfiguration.RoasterId) == currentRoaster.Tenant);
     }
 }

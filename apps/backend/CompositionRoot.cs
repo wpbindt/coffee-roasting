@@ -2,6 +2,7 @@ using CoffeeRoasting.Backend.Api;
 using CoffeeRoasting.Backend.Domain.Handlers;
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Clock;
+using CoffeeRoasting.Server;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,7 +44,7 @@ public static class CompositionRoot
 
         services.AddScoped<IClock>(provider =>
             provider.GetRequiredService<TenantClockCollection<Guid>>()
-                    .GetClock(provider.GetRequiredService<ICurrentRoaster>().Id));
+                    .GetClock(provider.GetRequiredService<CurrentTenant<Guid>>().Tenant));
     }
 
     private static void AddHandlers(this IServiceCollection services)
@@ -72,7 +73,8 @@ public static class CompositionRoot
             provider.GetRequiredService<CoffeeRoastingDbContext>());
 
         services.AddHttpContextAccessor();
-        services.AddScoped<ICurrentRoaster, RoasterFromRequestHeader>();
+        services.AddScoped(provider =>
+            CurrentRoaster.FromRequestHeader(provider.GetRequiredService<IHttpContextAccessor>()));
 
         services.AddScoped<IRoastData>(provider =>
             provider.GetRequiredService<CoffeeRoastingDbContext>());

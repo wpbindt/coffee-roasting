@@ -1,14 +1,16 @@
+using CoffeeRoasting.Server;
+
 namespace CoffeeRoasting.Backend.Infrastructure;
 
-public interface ICurrentRoaster
-{
-    Guid Id { get; }
-}
-
-internal sealed class RoasterFromRequestHeader(IHttpContextAccessor context) : ICurrentRoaster
+public static class CurrentRoaster
 {
     public const string Header = "X-Roaster-Id";
 
-    public Guid Id =>
-        Guid.TryParse(context.HttpContext?.Request.Headers[Header], out var id) ? id : Guid.Empty;
+    public static CurrentTenant<Guid> FromRequestHeader(IHttpContextAccessor context)
+    {
+        return new CurrentTenant<Guid>
+        {
+            Tenant = Guid.TryParse(context.HttpContext?.Request.Headers[Header], out var id) ? id : Guid.Empty,
+        };
+    }
 }
