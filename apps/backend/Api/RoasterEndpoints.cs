@@ -11,12 +11,14 @@ public static class RoasterEndpoints
             {
                 return await dispatcher.Dispatch(scope, request, cancellationToken);
             }
-        ).WithName("GetRoasters");
+        ).WithName("GetRoasters")
+         .RequiresRoaster();
 
         app.MapPost("/AddRoaster", async (AddRoaster request, RequestDispatcher dispatcher, IServiceProvider scope, CancellationToken cancellationToken) =>
             {
                 return await dispatcher.Dispatch(scope, request, cancellationToken);
             }
-        ).WithName("AddRoaster");
+        ).WithName("AddRoaster")
+         .RequiresRoaster();
     }
 }

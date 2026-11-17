@@ -11,6 +11,7 @@ public static class GuideEndpoints
             {
                 return await dispatcher.Dispatch(scope, request, cancellationToken);
             }
-        ).WithName("GetGuide");
+        ).WithName("GetGuide")
+         .RequiresRoaster();
     }
 }
