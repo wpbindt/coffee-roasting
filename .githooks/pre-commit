@@ -3,3 +3,6 @@ set -e
 
 echo "pre-commit: running no-ui acceptance tests"
 pnpm exec nx no-ui acceptance-tests
+
+echo "pre-commit: running unit tests"
+pnpm exec nx run-many --output-style=stream -t test --exclude acceptance-tests
