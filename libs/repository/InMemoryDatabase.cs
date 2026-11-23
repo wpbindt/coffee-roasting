@@ -2,17 +2,19 @@ namespace CoffeeRoasting.Repository;
 
 public sealed class InMemoryDatabase
 {
-    readonly Dictionary<Type, object> tables = new();
+    readonly Dictionary<Partition, object> tables = new();
 
-    internal Dictionary<TEntityId, TEntity> Read<TEntityId, TEntity>()
+    internal Dictionary<TEntityId, TEntity> Read<TEntityId, TEntity>(Partition partition)
     where TEntityId : notnull
     {
-        if (!tables.TryGetValue(typeof(TEntity), out var table)) return new Dictionary<TEntityId, TEntity>();
+        if (!tables.TryGetValue(partition, out var table)) return new Dictionary<TEntityId, TEntity>();
         return new Dictionary<TEntityId, TEntity>((Dictionary<TEntityId, TEntity>)table);
     }
 
-    internal void Write(Type entityType, object table)
+    internal void Write(Partition partition, object table)
     {
-        tables[entityType] = table;
+        tables[partition] = table;
     }
 }
+
+internal readonly record struct Partition(Type EntityType, object? Tenant);

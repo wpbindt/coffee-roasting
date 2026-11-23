@@ -7,7 +7,7 @@ public class InMemoryRepositoryTests
     [Fact]
     public async Task ItThrowsOnUnknownEntity()
     {
-        using var unitOfWork = new InMemoryUoW(new InMemoryDatabase());
+        using var unitOfWork = new InMemoryUoW<string>(new InMemoryDatabase(), "tenant-a");
         var repository = new InMemoryRepository<int, TestEntity>(unitOfWork);
 
         await Assert.ThrowsAsync<UnknownEntity>(() => repository.Get(1));
@@ -16,7 +16,7 @@ public class InMemoryRepositoryTests
     [Fact]
     public async Task ItGivesBackStoredEntity()
     {
-        using var unitOfWork = new InMemoryUoW(new InMemoryDatabase());
+        using var unitOfWork = new InMemoryUoW<string>(new InMemoryDatabase(), "tenant-a");
         var repository = new InMemoryRepository<int, TestEntity>(unitOfWork);
 
         repository.Add(new TestEntity(9));
@@ -30,13 +30,13 @@ public class InMemoryRepositoryTests
     {
         var database = new InMemoryDatabase();
 
-        using (var unitOfWork = new InMemoryUoW(database))
+        using (var unitOfWork = new InMemoryUoW<string>(database, "tenant-a"))
         {
             var repository = new InMemoryRepository<int, TestEntity>(unitOfWork);
             repository.Add(new TestEntity(9));
         }
 
-        using var otherUnitOfWork = new InMemoryUoW(database);
+        using var otherUnitOfWork = new InMemoryUoW<string>(database, "tenant-a");
         var otherRepository = new InMemoryRepository<int, TestEntity>(otherUnitOfWork);
 
         await Assert.ThrowsAsync<UnknownEntity>(() => otherRepository.Get(9));
@@ -47,24 +47,46 @@ public class InMemoryRepositoryTests
     {
         var database = new InMemoryDatabase();
 
-        using (var unitOfWork = new InMemoryUoW(database))
+        using (var unitOfWork = new InMemoryUoW<string>(database, "tenant-a"))
         {
             var repository = new InMemoryRepository<int, TestEntity>(unitOfWork);
             repository.Add(new TestEntity(9));
             await unitOfWork.Commit(CancellationToken.None);
         }
 
-        using var otherUnitOfWork = new InMemoryUoW(database);
+        using var otherUnitOfWork = new InMemoryUoW<string>(database, "tenant-a");
         var otherRepository = new InMemoryRepository<int, TestEntity>(otherUnitOfWork);
 
         var retrievedEntity = await otherRepository.Get(9);
 
         Assert.Equal(9, retrievedEntity.Id);
     }
+
+    [Fact]
+    public async Task ItIsolatesTenantScopedEntitiesBetweenTenants()
+    {
+        using (var unitOfWork = InMemoryUoW<string>.Open("tenant-a"))
+        {
+            var repository = new InMemoryRepository<int, TenantScopedTestEntity>(unitOfWork);
+            repository.Add(new TenantScopedTestEntity(9));
+            await unitOfWork.Commit(CancellationToken.None);
+        }
+
+        using var otherUnitOfWork = InMemoryUoW<string>.Open("tenant-b");
+        var otherRepository = new InMemoryRepository<int, TenantScopedTestEntity>(otherUnitOfWork);
+
+        await Assert.ThrowsAsync<UnknownEntity>(() => otherRepository.Get(9));
+    }
 }
 
 
 class TestEntity(int id) : HasId<int>
+{
+    public int Id { get; } = id;
+}
+
+
+class TenantScopedTestEntity(int id) : HasId<int>, ITenantScoped<string>
 {
     public int Id { get; } = id;
 }

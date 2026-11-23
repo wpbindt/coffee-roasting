@@ -11,7 +11,7 @@ public sealed record AddRoasterResponse(Guid Id, string Name) : IResponse;
 
 public sealed class AddRoasterHandler(
     IRoasterData data,
-    IUnitOfWork uow
+    IUnitOfWork<EFUoWAdapter<Guid>, Guid> uow
 ) : IRequestHandler<AddRoaster, AddRoasterResponse>
 {
     public async Task<AddRoasterResponse> Handle(AddRoaster request, CancellationToken cancellationToken)

@@ -13,7 +13,7 @@ public sealed record AddRoast(TimeSpan Duration, int Heat) : IRequest<AddRoastRe
 public sealed class AddRoastHandler(
     IClock clock, 
     IRoastData roasts, 
-    IUnitOfWork uow
+    IUnitOfWork<EFUoWAdapter<Guid>, Guid> uow
 ) : IRequestHandler<AddRoast, AddRoastResponse>
 {
     public async Task<AddRoastResponse> Handle(AddRoast request, CancellationToken cancellationToken)
