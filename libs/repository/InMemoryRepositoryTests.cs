@@ -77,6 +77,31 @@ public class InMemoryRepositoryTests
 
         await Assert.ThrowsAsync<UnknownEntity>(() => otherRepository.Get(9));
     }
+
+    [Fact]
+    public async Task ItCommitsPlatformAndTenantScopedEntitiesTogether()
+    {
+        using (var unitOfWork = InMemoryUoW<string>.Open("tenant-c"))
+        {
+            var platformRepository = new InMemoryRepository<int, TestEntity>(unitOfWork);
+            var tenantRepository = new InMemoryRepository<int, TenantScopedTestEntity>(unitOfWork);
+
+            platformRepository.Add(new TestEntity(42));
+            tenantRepository.Add(new TenantScopedTestEntity(42));
+
+            await unitOfWork.Commit(CancellationToken.None);
+        }
+
+        using var otherUnitOfWork = InMemoryUoW<string>.Open("tenant-c");
+        var otherPlatformRepository = new InMemoryRepository<int, TestEntity>(otherUnitOfWork);
+        var otherTenantRepository = new InMemoryRepository<int, TenantScopedTestEntity>(otherUnitOfWork);
+
+        var platformEntity = await otherPlatformRepository.Get(42);
+        var tenantEntity = await otherTenantRepository.Get(42);
+
+        Assert.Equal(42, platformEntity.Id);
+        Assert.Equal(42, tenantEntity.Id);
+    }
 }
 
 
