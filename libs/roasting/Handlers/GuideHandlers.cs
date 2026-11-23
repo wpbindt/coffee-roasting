@@ -1,6 +1,6 @@
 using CoffeeRoasting.Server;
 
-namespace CoffeeRoasting.Backend.Domain.Handlers;
+namespace CoffeeRoasting.Roasting.Handlers;
 
 public sealed record GuideDTO(string Url);
 public sealed record GetGuideResponse(GuideDTO Guide) : IResponse;

@@ -22,7 +22,7 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("CoffeeRoasting.Backend.Domain.Roast", b =>
+            modelBuilder.Entity("CoffeeRoasting.Roasting.Roast", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -46,7 +46,7 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                     b.ToTable("Roasts", (string)null);
                 });
 
-            modelBuilder.Entity("CoffeeRoasting.Backend.Domain.Roaster", b =>
+            modelBuilder.Entity("CoffeeRoasting.Roasting.Roaster", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -60,9 +60,9 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                     b.ToTable("Roasters", (string)null);
                 });
 
-            modelBuilder.Entity("CoffeeRoasting.Backend.Domain.Roast", b =>
+            modelBuilder.Entity("CoffeeRoasting.Roasting.Roast", b =>
                 {
-                    b.HasOne("CoffeeRoasting.Backend.Domain.Roaster", null)
+                    b.HasOne("CoffeeRoasting.Roasting.Roaster", null)
                         .WithMany()
                         .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Cascade)

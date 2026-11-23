@@ -1,4 +1,4 @@
-using CoffeeRoasting.Backend.Domain;
+using CoffeeRoasting.Roasting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

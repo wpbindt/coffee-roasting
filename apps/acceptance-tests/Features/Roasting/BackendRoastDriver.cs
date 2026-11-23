@@ -1,5 +1,5 @@
 using CoffeeRoasting.AcceptanceTests.Support;
-using CoffeeRoasting.Backend.Domain.Handlers;
+using CoffeeRoasting.Roasting.Handlers;
 using CoffeeRoasting.Server;
 
 namespace CoffeeRoasting.AcceptanceTests.Features.Roasting;

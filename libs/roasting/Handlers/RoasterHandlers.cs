@@ -1,9 +1,7 @@
-using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Repository;
 using CoffeeRoasting.Server;
-using Microsoft.EntityFrameworkCore;
 
-namespace CoffeeRoasting.Backend.Domain.Handlers;
+namespace CoffeeRoasting.Roasting.Handlers;
 
 public sealed record AddRoaster(string Name) : IRequest<AddRoasterResponse>;
 public sealed record AddRoasterResponse(Guid Id, string Name) : IResponse;

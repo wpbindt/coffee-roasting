@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CoffeeRoasting.Roasting</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PrivateAssets keeps the test framework out of anything referencing this library. -->
+    <PackageReference Include="xunit.v3" Version="4.0.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../clock/Clock.csproj" />
+    <ProjectReference Include="../repository/Repository.csproj" />
+    <ProjectReference Include="../server/Server.csproj" />
+  </ItemGroup>
+
+</Project>

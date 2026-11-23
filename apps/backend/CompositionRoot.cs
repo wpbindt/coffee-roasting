@@ -1,6 +1,6 @@
 using CoffeeRoasting.Backend.Api;
-using CoffeeRoasting.Backend.Domain;
-using CoffeeRoasting.Backend.Domain.Handlers;
+using CoffeeRoasting.Roasting;
+using CoffeeRoasting.Roasting.Handlers;
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Clock;
 using CoffeeRoasting.Repository;

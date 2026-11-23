@@ -1,6 +1,6 @@
 using CoffeeRoasting.Repository;
 
-namespace CoffeeRoasting.Backend.Domain;
+namespace CoffeeRoasting.Roasting;
 
 public sealed class Roaster : HasId<Guid>
 {

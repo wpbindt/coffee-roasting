@@ -1,10 +1,8 @@
-using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Clock;
 using CoffeeRoasting.Repository;
 using CoffeeRoasting.Server;
-using Microsoft.EntityFrameworkCore;
 
-namespace CoffeeRoasting.Backend.Domain.Handlers;
+namespace CoffeeRoasting.Roasting.Handlers;
 
 public sealed record AddRoastResponse() : IResponse;
 public sealed record AddRoast(TimeSpan Duration, int Heat) : IRequest<AddRoastResponse>;

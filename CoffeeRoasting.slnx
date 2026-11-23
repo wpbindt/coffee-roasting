@@ -13,6 +13,9 @@
   <Folder Name="/libs/repository/">
     <Project Path="libs/repository/Repository.csproj" />
   </Folder>
+  <Folder Name="/libs/roasting/">
+    <Project Path="libs/roasting/Roasting.csproj" />
+  </Folder>
   <Folder Name="/libs/server/">
     <Project Path="libs/server/Server.csproj" />
   </Folder>
