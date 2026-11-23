@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CoffeeRoasting.Backend.Infrastructure.Migrations
 {
     [DbContext(typeof(CoffeeRoastingDbContext))]
-    [Migration("20261115103352_InitialCreate")]
+    [Migration("20261123155136_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -39,12 +39,12 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                     b.Property<DateTimeOffset>("RoastedAt")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<Guid>("RoasterId")
+                    b.Property<Guid>("TenantId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("RoasterId");
+                    b.HasIndex("TenantId");
 
                     b.ToTable("Roasts", (string)null);
                 });
@@ -67,7 +67,7 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                 {
                     b.HasOne("CoffeeRoasting.Backend.Domain.Roaster", null)
                         .WithMany()
-                        .HasForeignKey("RoasterId")
+                        .HasForeignKey("TenantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

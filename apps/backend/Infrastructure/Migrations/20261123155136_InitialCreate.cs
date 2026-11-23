@@ -31,23 +31,23 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                     Duration = table.Column<TimeSpan>(type: "time", nullable: false),
                     Heat = table.Column<int>(type: "int", nullable: false),
                     RoastedAt = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
-                    RoasterId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    TenantId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Roasts", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Roasts_Roasters_RoasterId",
-                        column: x => x.RoasterId,
+                        name: "FK_Roasts_Roasters_TenantId",
+                        column: x => x.TenantId,
                         principalTable: "Roasters",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Roasts_RoasterId",
+                name: "IX_Roasts_TenantId",
                 table: "Roasts",
-                column: "RoasterId");
+                column: "TenantId");
         }
 
         /// <inheritdoc />

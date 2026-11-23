@@ -1,20 +1,34 @@
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeRoasting.Repository;
 
-public interface IUnitOfWork<TSelf, TTenantId> : IDisposable
+public interface IUnitOfWork<TTenantId> : IDisposable
+where TTenantId : notnull
+{
+    Task Commit(CancellationToken cancellationToken);
+}
+
+public interface IUnitOfWork<TSelf, TTenantId> : IUnitOfWork<TTenantId>
 where TSelf : IUnitOfWork<TSelf, TTenantId>
 where TTenantId : notnull
 {
     static abstract TSelf Open(TTenantId tenant);
-    Task Commit(CancellationToken cancellationToken);
 }
 
 public interface IEntityStore
 {
-    Dictionary<TEntityId, TEntity> Entities<TEntityId, TEntity>()
+    TEntity? Find<TEntityId, TEntity>(TEntityId id)
     where TEntityId : notnull
-    where TEntity : HasId<TEntityId>;
+    where TEntity : class, HasId<TEntityId>;
+
+    IReadOnlyList<TEntity> All<TEntityId, TEntity>()
+    where TEntityId : notnull
+    where TEntity : class, HasId<TEntityId>;
+
+    void Track<TEntityId, TEntity>(TEntity entity)
+    where TEntityId : notnull
+    where TEntity : class, HasId<TEntityId>;
 }
 
 public sealed class InMemoryUoW<TTenantId> : IUnitOfWork<InMemoryUoW<TTenantId>, TTenantId>, IEntityStore
@@ -24,7 +38,8 @@ where TTenantId : notnull
 
     readonly InMemoryDatabase database;
     readonly TTenantId tenant;
-    readonly Dictionary<Partition, object> pendingEntities = new();
+    readonly Dictionary<Partition, object> addedEntities = new();
+    readonly List<Action> merges = new();
 
     public InMemoryUoW(InMemoryDatabase database, TTenantId tenant)
     {
@@ -37,13 +52,40 @@ where TTenantId : notnull
         return new InMemoryUoW<TTenantId>(SharedDatabase, tenant);
     }
 
-    Dictionary<TEntityId, TEntity> IEntityStore.Entities<TEntityId, TEntity>()
+    TEntity? IEntityStore.Find<TEntityId, TEntity>(TEntityId id)
+    where TEntity : class
+    {
+        if (Added<TEntityId, TEntity>().TryGetValue(id, out var added)) return added;
+
+        var committed = database.Read<TEntityId, TEntity>(PartitionFor<TEntity>());
+        return committed.TryGetValue(id, out var stored) ? stored : null;
+    }
+
+    IReadOnlyList<TEntity> IEntityStore.All<TEntityId, TEntity>()
+    where TEntity : class
+    {
+        var entities = database.Read<TEntityId, TEntity>(PartitionFor<TEntity>());
+        foreach (var (id, added) in Added<TEntityId, TEntity>()) entities[id] = added;
+
+        return entities.Values.ToList();
+    }
+
+    void IEntityStore.Track<TEntityId, TEntity>(TEntity entity)
+    where TEntity : class
+    {
+        Added<TEntityId, TEntity>().Add(entity.Id, entity);
+    }
+
+    Dictionary<TEntityId, TEntity> Added<TEntityId, TEntity>()
+    where TEntityId : notnull
     {
         var partition = PartitionFor<TEntity>();
-        if (!pendingEntities.TryGetValue(partition, out var entities))
+        if (!addedEntities.TryGetValue(partition, out var entities))
         {
-            entities = database.Read<TEntityId, TEntity>(partition);
-            pendingEntities.Add(partition, entities);
+            var added = new Dictionary<TEntityId, TEntity>();
+            addedEntities.Add(partition, added);
+            merges.Add(() => database.Merge(partition, added));
+            entities = added;
         }
         return (Dictionary<TEntityId, TEntity>)entities;
     }
@@ -56,28 +98,24 @@ where TTenantId : notnull
 
     public Task Commit(CancellationToken cancellationToken)
     {
-        foreach (var (partition, entities) in pendingEntities) database.Write(partition, entities);
-        pendingEntities.Clear();
+        foreach (var merge in merges) merge();
+        merges.Clear();
+        addedEntities.Clear();
         return Task.CompletedTask;
     }
 
     public void Dispose()
     {
-        pendingEntities.Clear();
+        merges.Clear();
+        addedEntities.Clear();
     }
 }
 
 public class EFUoWAdapter<TTenantId>(DbContext context, TTenantId tenant)
-    : IUnitOfWork<EFUoWAdapter<TTenantId>, TTenantId>, IEntitySource
+    : IUnitOfWork<TTenantId>, IEntitySource
 where TTenantId : notnull
 {
     public const string TenantProperty = "TenantId";
-
-    public static EFUoWAdapter<TTenantId> Open(TTenantId tenant)
-    {
-        throw new NotSupportedException(
-            $"{nameof(EFUoWAdapter<TTenantId>)} cannot be opened from a tenant alone; it requires a DbContext.");
-    }
 
     async Task<TEntity?> IEntitySource.Find<TEntityId, TEntity>(TEntityId id)
     where TEntity : class
@@ -85,6 +123,30 @@ where TTenantId : notnull
         var entity = await context.Set<TEntity>().FindAsync(id);
         if (entity is null) return null;
         return BelongsToTenant(entity) ? entity : null;
+    }
+
+    async Task<IReadOnlyList<TEntity>> IEntitySource.All<TEntity>()
+    {
+        var query = context.Set<TEntity>().AsQueryable();
+        if (IsTenantScoped<TEntity>()) query = query.Where(OwnedByTenant<TEntity>());
+
+        var persisted = await query.ToListAsync();
+        var pending = context.ChangeTracker.Entries<TEntity>()
+            .Where(entry => entry.State == EntityState.Added)
+            .Select(entry => entry.Entity)
+            .Where(BelongsToTenant);
+
+        return persisted.Concat(pending).ToList();
+    }
+
+    Expression<Func<TEntity, bool>> OwnedByTenant<TEntity>() where TEntity : class
+    {
+        var entity = Expression.Parameter(typeof(TEntity), "entity");
+        var owner = Expression.Call(
+            typeof(EF), nameof(EF.Property), [typeof(TTenantId)], entity, Expression.Constant(TenantProperty));
+
+        return Expression.Lambda<Func<TEntity, bool>>(
+            Expression.Equal(owner, Expression.Constant(tenant, typeof(TTenantId))), entity);
     }
 
     void IEntitySource.Track<TEntity>(TEntity entity)

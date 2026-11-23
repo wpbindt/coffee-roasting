@@ -2,18 +2,33 @@ namespace CoffeeRoasting.Repository;
 
 public sealed class InMemoryDatabase
 {
+    readonly object gate = new();
     readonly Dictionary<Partition, object> tables = new();
 
     internal Dictionary<TEntityId, TEntity> Read<TEntityId, TEntity>(Partition partition)
     where TEntityId : notnull
     {
-        if (!tables.TryGetValue(partition, out var table)) return new Dictionary<TEntityId, TEntity>();
-        return new Dictionary<TEntityId, TEntity>((Dictionary<TEntityId, TEntity>)table);
+        lock (gate)
+        {
+            if (!tables.TryGetValue(partition, out var table)) return new Dictionary<TEntityId, TEntity>();
+            return new Dictionary<TEntityId, TEntity>((Dictionary<TEntityId, TEntity>)table);
+        }
     }
 
-    internal void Write(Partition partition, object table)
+    internal void Merge<TEntityId, TEntity>(Partition partition, Dictionary<TEntityId, TEntity> entities)
+    where TEntityId : notnull
     {
-        tables[partition] = table;
+        lock (gate)
+        {
+            if (!tables.TryGetValue(partition, out var table))
+            {
+                table = new Dictionary<TEntityId, TEntity>();
+                tables.Add(partition, table);
+            }
+
+            var stored = (Dictionary<TEntityId, TEntity>)table;
+            foreach (var (id, entity) in entities) stored[id] = entity;
+        }
     }
 }
 

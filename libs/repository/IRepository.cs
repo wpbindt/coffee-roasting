@@ -11,5 +11,6 @@ public interface IRepository<TEntityId, TEntity>
 where TEntity : HasId<TEntityId>
 {
     Task<TEntity> Get(TEntityId id);
+    Task<IReadOnlyList<TEntity>> All();
     void Add(TEntity entity);
 }

@@ -3,7 +3,7 @@ using Xunit;
 namespace CoffeeRoasting.Repository;
 
 public abstract class RepositoryTests<TUnitOfWork, TTenantId, TPlatformEntity, TTenantScopedEntity>
-where TUnitOfWork : IUnitOfWork<TUnitOfWork, TTenantId>
+where TUnitOfWork : IUnitOfWork<TTenantId>
 where TTenantId : notnull
 where TPlatformEntity : class, HasId<int>
 where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
@@ -69,6 +69,39 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
         var retrievedEntity = await otherRepository.Get(9);
 
         Assert.Equal(9, retrievedEntity.Id);
+    }
+
+    [Fact]
+    public async Task ItListsEntitiesAddedInTheSameUnitOfWork()
+    {
+        using var unitOfWork = Open(TenantA);
+        var repository = RepositoryFor<TPlatformEntity>(unitOfWork);
+
+        repository.Add(PlatformEntity(1));
+        repository.Add(PlatformEntity(2));
+
+        var entities = await repository.All();
+
+        Assert.Equal([1, 2], entities.Select(entity => entity.Id).Order());
+    }
+
+    [Fact]
+    public async Task ItDoesNotListOtherTenantsEntities()
+    {
+        using (var unitOfWork = Open(TenantA))
+        {
+            RepositoryFor<TTenantScopedEntity>(unitOfWork).Add(TenantScopedEntity(9));
+            await unitOfWork.Commit(CancellationToken.None);
+        }
+
+        using var tenantAUnitOfWork = Open(TenantA);
+        using var tenantBUnitOfWork = Open(TenantB);
+
+        var tenantAEntities = await RepositoryFor<TTenantScopedEntity>(tenantAUnitOfWork).All();
+        var tenantBEntities = await RepositoryFor<TTenantScopedEntity>(tenantBUnitOfWork).All();
+
+        Assert.Equal([9], tenantAEntities.Select(entity => entity.Id));
+        Assert.Empty(tenantBEntities);
     }
 
     [Fact]

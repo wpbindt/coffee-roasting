@@ -6,6 +6,8 @@ public interface IEntitySource
     where TEntityId : notnull
     where TEntity : class, HasId<TEntityId>;
 
+    Task<IReadOnlyList<TEntity>> All<TEntity>() where TEntity : class;
+
     void Track<TEntity>(TEntity entity) where TEntity : class;
 }
 
@@ -18,6 +20,11 @@ where TEntityId : notnull
         var entity = await entities.Find<TEntityId, TEntity>(id);
         if (entity is null) throw new UnknownEntity();
         return entity;
+    }
+
+    public Task<IReadOnlyList<TEntity>> All()
+    {
+        return entities.All<TEntity>();
     }
 
     public void Add(TEntity entity)

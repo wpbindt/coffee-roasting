@@ -1,6 +1,8 @@
+using CoffeeRoasting.Repository;
+
 namespace CoffeeRoasting.Backend.Domain;
 
-public sealed class Roast
+public sealed class Roast : HasId<Guid>, ITenantScoped<Guid>
 {
     public const int MinimumHeat = 1;
     public const int MaximumHeat = 10;

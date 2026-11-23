@@ -1,10 +1,10 @@
 using CoffeeRoasting.Backend.Api;
+using CoffeeRoasting.Backend.Domain;
 using CoffeeRoasting.Backend.Domain.Handlers;
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Clock;
 using CoffeeRoasting.Repository;
 using CoffeeRoasting.Server;
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeRoasting.Backend;
@@ -73,42 +73,51 @@ public static class CompositionRoot
 
     private static void AddPersistence(this IServiceCollection services, IConfiguration configuration)
     {
-        switch (ExecutionEnvironment.Get())
-        {
-            case ExecutionEnvironmentValue.InMemory:
-                services.AddInMemoryDatabase();
-                break;
-            case ExecutionEnvironmentValue.Local:
-                services.AddDbContext<CoffeeRoastingDbContext>(options =>
-                    options.UseSqlServer(configuration.GetConnectionString("CoffeeRoasting")));
-                break;
-        }
-
-        services.AddScoped<IRoasterData>(provider =>
-            provider.GetRequiredService<CoffeeRoastingDbContext>());
-
         services.AddHttpContextAccessor();
         services.AddScoped(provider =>
             CurrentRoaster.FromRequestHeader(provider.GetRequiredService<IHttpContextAccessor>()));
 
-        services.AddScoped<IRoastData>(provider =>
-            provider.GetRequiredService<CoffeeRoastingDbContext>());
-        services.AddScoped(typeof(IUnitOfWork<EFUoWAdapter<Guid>, Guid>),
-            provider => new EFUoWAdapter<Guid>(
-                provider.GetRequiredService<CoffeeRoastingDbContext>(),
-                provider.GetRequiredService<CurrentTenant<Guid>>().Tenant));
+        switch (ExecutionEnvironment.Get())
+        {
+            case ExecutionEnvironmentValue.InMemory:
+                services.AddInMemoryPersistence();
+                break;
+            case ExecutionEnvironmentValue.Local:
+                services.AddSqlServerPersistence(configuration);
+                break;
+        }
     }
 
-    private static void AddInMemoryDatabase(this IServiceCollection services)
+    private static void AddInMemoryPersistence(this IServiceCollection services)
     {
-        services.AddSingleton(_ =>
-        {
-            var connection = new SqliteConnection("DataSource=:memory:");
-            connection.Open();
-            return connection;
-        });
+        services.AddSingleton<InMemoryDatabase>();
 
-        services.AddDbContext<CoffeeRoastingDbContext>((provider, options) =>
-            options.UseSqlite(provider.GetRequiredService<SqliteConnection>()));
+        services.AddScoped(provider => new InMemoryUoW<Guid>(
+            provider.GetRequiredService<InMemoryDatabase>(),
+            provider.GetRequiredService<CurrentTenant<Guid>>().Tenant));
+        services.AddScoped<IUnitOfWork<Guid>>(provider =>
+            provider.GetRequiredService<InMemoryUoW<Guid>>());
+
+        services.AddScoped<IRepository<Guid, Roaster>>(provider =>
+            new InMemoryRepository<Guid, Roaster>(provider.GetRequiredService<InMemoryUoW<Guid>>()));
+        services.AddScoped<IRepository<Guid, Roast>>(provider =>
+            new InMemoryRepository<Guid, Roast>(provider.GetRequiredService<InMemoryUoW<Guid>>()));
+    }
+
+    private static void AddSqlServerPersistence(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddDbContext<CoffeeRoastingDbContext>(options =>
+            options.UseSqlServer(configuration.GetConnectionString("CoffeeRoasting")));
+
+        services.AddScoped(provider => new EFUoWAdapter<Guid>(
+            provider.GetRequiredService<CoffeeRoastingDbContext>(),
+            provider.GetRequiredService<CurrentTenant<Guid>>().Tenant));
+        services.AddScoped<IUnitOfWork<Guid>>(provider =>
+            provider.GetRequiredService<EFUoWAdapter<Guid>>());
+
+        services.AddScoped<IRepository<Guid, Roaster>>(provider =>
+            new EFRepository<Guid, Roaster>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
+        services.AddScoped<IRepository<Guid, Roast>>(provider =>
+            new EFRepository<Guid, Roast>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
     }
 }

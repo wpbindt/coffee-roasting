@@ -1,4 +1,5 @@
 using CoffeeRoasting.Backend.Domain;
+using CoffeeRoasting.Repository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -6,8 +7,6 @@ namespace CoffeeRoasting.Backend.Infrastructure;
 
 internal sealed class RoastConfiguration : IEntityTypeConfiguration<Roast>
 {
-    public const string RoasterId = "RoasterId";
-
     public void Configure(EntityTypeBuilder<Roast> roast)
     {
         roast.ToTable("Roasts");
@@ -17,7 +16,7 @@ internal sealed class RoastConfiguration : IEntityTypeConfiguration<Roast>
         roast.Property(r => r.Heat).IsRequired();
         roast.Property(r => r.RoastedAt).IsRequired();
 
-        roast.Property<Guid>(RoasterId);
-        roast.HasOne<Roaster>().WithMany().HasForeignKey(RoasterId).IsRequired();
+        roast.Property<Guid>(EFUoWAdapter<Guid>.TenantProperty);
+        roast.HasOne<Roaster>().WithMany().HasForeignKey(EFUoWAdapter<Guid>.TenantProperty).IsRequired();
     }
 }

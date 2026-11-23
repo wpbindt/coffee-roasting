@@ -12,14 +12,14 @@ public sealed record AddRoast(TimeSpan Duration, int Heat) : IRequest<AddRoastRe
 
 public sealed class AddRoastHandler(
     IClock clock, 
-    IRoastData roasts, 
-    IUnitOfWork<EFUoWAdapter<Guid>, Guid> uow
+    IRepository<Guid, Roast> roasts, 
+    IUnitOfWork<Guid> uow
 ) : IRequestHandler<AddRoast, AddRoastResponse>
 {
     public async Task<AddRoastResponse> Handle(AddRoast request, CancellationToken cancellationToken)
     {
             var roastedAt = await clock.Now();
-            roasts.Roasts.Add(new Roast(Guid.NewGuid(), request.Duration, request.Heat, roastedAt));
+            roasts.Add(new Roast(Guid.NewGuid(), request.Duration, request.Heat, roastedAt));
             await uow.Commit(cancellationToken);
             return new AddRoastResponse();
     }
@@ -30,13 +30,12 @@ public sealed record RoastDTO(Guid Id, TimeSpan Duration, int Heat, DateTimeOffs
 public sealed record GetRoastsResponse(List<RoastDTO> Roasts) : IResponse;
 public sealed record GetRoasts() : IRequest<GetRoastsResponse>;
 
-public sealed class GetRoastsHandler(IRoastData roasts) : IRequestHandler<GetRoasts, GetRoastsResponse>
+public sealed class GetRoastsHandler(IRepository<Guid, Roast> roasts) : IRequestHandler<GetRoasts, GetRoastsResponse>
 {
     public async Task<GetRoastsResponse> Handle(GetRoasts request, CancellationToken cancellationToken)
     {
-            var rawRoasts = await roasts.Roasts
-                .Select(roast => new RoastDTO(roast.Id, roast.Duration, roast.Heat, roast.RoastedAt))
-                .ToListAsync();
-            return new GetRoastsResponse(rawRoasts);
+            var rawRoasts = await roasts.All();
+            return new GetRoastsResponse(
+                rawRoasts.Select(roast => new RoastDTO(roast.Id, roast.Duration, roast.Heat, roast.RoastedAt)).ToList());
     }
 }
