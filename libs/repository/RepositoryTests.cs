@@ -1,0 +1,108 @@
+using Xunit;
+
+namespace CoffeeRoasting.Repository;
+
+public abstract class RepositoryTests<TUnitOfWork, TTenantId, TPlatformEntity, TTenantScopedEntity>
+where TUnitOfWork : IUnitOfWork<TUnitOfWork, TTenantId>
+where TTenantId : notnull
+where TPlatformEntity : HasId<int>
+where TTenantScopedEntity : HasId<int>, ITenantScoped<TTenantId>
+{
+    protected abstract TTenantId TenantA { get; }
+    protected abstract TTenantId TenantB { get; }
+
+    protected abstract TUnitOfWork Open(TTenantId tenant);
+
+    protected abstract IRepository<int, TEntity> RepositoryFor<TEntity>(TUnitOfWork unitOfWork)
+    where TEntity : HasId<int>;
+
+    protected abstract TPlatformEntity PlatformEntity(int id);
+    protected abstract TTenantScopedEntity TenantScopedEntity(int id);
+
+    [Fact]
+    public async Task ItThrowsOnUnknownEntity()
+    {
+        using var unitOfWork = Open(TenantA);
+        var repository = RepositoryFor<TPlatformEntity>(unitOfWork);
+
+        await Assert.ThrowsAsync<UnknownEntity>(() => repository.Get(1));
+    }
+
+    [Fact]
+    public async Task ItGivesBackStoredEntity()
+    {
+        using var unitOfWork = Open(TenantA);
+        var repository = RepositoryFor<TPlatformEntity>(unitOfWork);
+
+        repository.Add(PlatformEntity(9));
+        var retrievedEntity = await repository.Get(9);
+
+        Assert.Equal(9, retrievedEntity.Id);
+    }
+
+    [Fact]
+    public async Task ItDoesNotShareUncommittedEntitiesWithOtherUnitsOfWork()
+    {
+        using (var unitOfWork = Open(TenantA))
+        {
+            RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(9));
+        }
+
+        using var otherUnitOfWork = Open(TenantA);
+        var otherRepository = RepositoryFor<TPlatformEntity>(otherUnitOfWork);
+
+        await Assert.ThrowsAsync<UnknownEntity>(() => otherRepository.Get(9));
+    }
+
+    [Fact]
+    public async Task ItSharesCommittedEntitiesWithOtherUnitsOfWork()
+    {
+        using (var unitOfWork = Open(TenantA))
+        {
+            RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(9));
+            await unitOfWork.Commit(CancellationToken.None);
+        }
+
+        using var otherUnitOfWork = Open(TenantA);
+        var otherRepository = RepositoryFor<TPlatformEntity>(otherUnitOfWork);
+
+        var retrievedEntity = await otherRepository.Get(9);
+
+        Assert.Equal(9, retrievedEntity.Id);
+    }
+
+    [Fact]
+    public async Task ItIsolatesTenantScopedEntitiesBetweenTenants()
+    {
+        using (var unitOfWork = Open(TenantA))
+        {
+            RepositoryFor<TTenantScopedEntity>(unitOfWork).Add(TenantScopedEntity(9));
+            await unitOfWork.Commit(CancellationToken.None);
+        }
+
+        using var otherUnitOfWork = Open(TenantB);
+        var otherRepository = RepositoryFor<TTenantScopedEntity>(otherUnitOfWork);
+
+        await Assert.ThrowsAsync<UnknownEntity>(() => otherRepository.Get(9));
+    }
+
+    [Fact]
+    public async Task ItCommitsPlatformAndTenantScopedEntitiesTogether()
+    {
+        using (var unitOfWork = Open(TenantA))
+        {
+            RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(42));
+            RepositoryFor<TTenantScopedEntity>(unitOfWork).Add(TenantScopedEntity(42));
+
+            await unitOfWork.Commit(CancellationToken.None);
+        }
+
+        using var otherUnitOfWork = Open(TenantA);
+
+        var platformEntity = await RepositoryFor<TPlatformEntity>(otherUnitOfWork).Get(42);
+        var tenantScopedEntity = await RepositoryFor<TTenantScopedEntity>(otherUnitOfWork).Get(42);
+
+        Assert.Equal(42, platformEntity.Id);
+        Assert.Equal(42, tenantScopedEntity.Id);
+    }
+}
