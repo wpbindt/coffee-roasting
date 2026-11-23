@@ -6,7 +6,7 @@ where TEntityId : notnull
 {
     Dictionary<TEntityId, TEntity> Entities;
 
-    public InMemoryRepository() {
+    public InMemoryRepository(InMemoryUoW unitOfWork) {
         Entities = new Dictionary<TEntityId, TEntity>();
     }
 
