@@ -67,13 +67,42 @@ where TTenantId : notnull
     }
 }
 
-public class EFUoWAdapter<TTenantId>(DbContext context) : IUnitOfWork<EFUoWAdapter<TTenantId>, TTenantId>
+public class EFUoWAdapter<TTenantId>(DbContext context, TTenantId tenant)
+    : IUnitOfWork<EFUoWAdapter<TTenantId>, TTenantId>, IEntitySource
 where TTenantId : notnull
 {
+    public const string TenantProperty = "TenantId";
+
     public static EFUoWAdapter<TTenantId> Open(TTenantId tenant)
     {
         throw new NotSupportedException(
             $"{nameof(EFUoWAdapter<TTenantId>)} cannot be opened from a tenant alone; it requires a DbContext.");
+    }
+
+    async Task<TEntity?> IEntitySource.Find<TEntityId, TEntity>(TEntityId id)
+    where TEntity : class
+    {
+        var entity = await context.Set<TEntity>().FindAsync(id);
+        if (entity is null) return null;
+        return BelongsToTenant(entity) ? entity : null;
+    }
+
+    void IEntitySource.Track<TEntity>(TEntity entity)
+    {
+        var entry = context.Add(entity);
+        if (IsTenantScoped<TEntity>()) entry.Property<TTenantId>(TenantProperty).CurrentValue = tenant;
+    }
+
+    bool BelongsToTenant<TEntity>(TEntity entity) where TEntity : class
+    {
+        if (!IsTenantScoped<TEntity>()) return true;
+        var owner = context.Entry(entity).Property<TTenantId>(TenantProperty).CurrentValue;
+        return EqualityComparer<TTenantId>.Default.Equals(owner, tenant);
+    }
+
+    static bool IsTenantScoped<TEntity>()
+    {
+        return typeof(ITenantScoped<TTenantId>).IsAssignableFrom(typeof(TEntity));
     }
 
     public async Task Commit(CancellationToken cancellationToken)

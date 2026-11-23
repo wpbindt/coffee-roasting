@@ -5,8 +5,8 @@ namespace CoffeeRoasting.Repository;
 public abstract class RepositoryTests<TUnitOfWork, TTenantId, TPlatformEntity, TTenantScopedEntity>
 where TUnitOfWork : IUnitOfWork<TUnitOfWork, TTenantId>
 where TTenantId : notnull
-where TPlatformEntity : HasId<int>
-where TTenantScopedEntity : HasId<int>, ITenantScoped<TTenantId>
+where TPlatformEntity : class, HasId<int>
+where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
 {
     protected abstract TTenantId TenantA { get; }
     protected abstract TTenantId TenantB { get; }
@@ -14,7 +14,7 @@ where TTenantScopedEntity : HasId<int>, ITenantScoped<TTenantId>
     protected abstract TUnitOfWork Open(TTenantId tenant);
 
     protected abstract IRepository<int, TEntity> RepositoryFor<TEntity>(TUnitOfWork unitOfWork)
-    where TEntity : HasId<int>;
+    where TEntity : class, HasId<int>;
 
     protected abstract TPlatformEntity PlatformEntity(int id);
     protected abstract TTenantScopedEntity TenantScopedEntity(int id);

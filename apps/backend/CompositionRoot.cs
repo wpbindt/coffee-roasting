@@ -94,7 +94,9 @@ public static class CompositionRoot
         services.AddScoped<IRoastData>(provider =>
             provider.GetRequiredService<CoffeeRoastingDbContext>());
         services.AddScoped(typeof(IUnitOfWork<EFUoWAdapter<Guid>, Guid>),
-            provider => new EFUoWAdapter<Guid>(provider.GetRequiredService<CoffeeRoastingDbContext>()));
+            provider => new EFUoWAdapter<Guid>(
+                provider.GetRequiredService<CoffeeRoastingDbContext>(),
+                provider.GetRequiredService<CurrentTenant<Guid>>().Tenant));
     }
 
     private static void AddInMemoryDatabase(this IServiceCollection services)
