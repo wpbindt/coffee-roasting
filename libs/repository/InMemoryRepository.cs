@@ -1,14 +1,10 @@
 using CoffeeRoasting.Repository;
 
-public sealed class InMemoryRepository<TEntityId, TEntity> : IRepository<TEntityId, TEntity>
+public sealed class InMemoryRepository<TEntityId, TEntity>(InMemoryUoW unitOfWork) : IRepository<TEntityId, TEntity>
 where TEntity : HasId<TEntityId>
 where TEntityId : notnull
 {
-    Dictionary<TEntityId, TEntity> Entities;
-
-    public InMemoryRepository(InMemoryUoW unitOfWork) {
-        Entities = new Dictionary<TEntityId, TEntity>();
-    }
+    Dictionary<TEntityId, TEntity> Entities => unitOfWork.Pending<TEntityId, TEntity>();
 
     public async Task<TEntity> Get(TEntityId id)
     {

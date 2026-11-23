@@ -7,21 +7,31 @@ public interface IUnitOfWork
     Task Commit(CancellationToken cancellationToken);
 }
 
-public class InMemoryUoW : IUnitOfWork, IDisposable
+public class InMemoryUoW(InMemoryDatabase database) : IUnitOfWork, IDisposable
 {
+    readonly Dictionary<Type, object> pendingEntities = new();
+
     internal Dictionary<TEntityId, TEntity> Pending<TEntityId, TEntity>()
     where TEntityId : notnull
     {
-        return new Dictionary<TEntityId, TEntity>();
+        if (!pendingEntities.TryGetValue(typeof(TEntity), out var entities))
+        {
+            entities = database.Read<TEntityId, TEntity>();
+            pendingEntities.Add(typeof(TEntity), entities);
+        }
+        return (Dictionary<TEntityId, TEntity>)entities;
     }
 
-    public async Task Commit(CancellationToken cancellationToken)
+    public Task Commit(CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        foreach (var (entityType, entities) in pendingEntities) database.Write(entityType, entities);
+        pendingEntities.Clear();
+        return Task.CompletedTask;
     }
 
     public void Dispose()
     {
+        pendingEntities.Clear();
     }
 }
 
