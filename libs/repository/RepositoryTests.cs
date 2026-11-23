@@ -72,6 +72,23 @@ where TTenantScopedEntity : HasId<int>, ITenantScoped<TTenantId>
     }
 
     [Fact]
+    public async Task ItSharesPlatformEntitiesBetweenTenants()
+    {
+        using (var unitOfWork = Open(TenantA))
+        {
+            RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(9));
+            await unitOfWork.Commit(CancellationToken.None);
+        }
+
+        using var otherUnitOfWork = Open(TenantB);
+        var otherRepository = RepositoryFor<TPlatformEntity>(otherUnitOfWork);
+
+        var retrievedEntity = await otherRepository.Get(9);
+
+        Assert.Equal(9, retrievedEntity.Id);
+    }
+
+    [Fact]
     public async Task ItIsolatesTenantScopedEntitiesBetweenTenants()
     {
         using (var unitOfWork = Open(TenantA))
