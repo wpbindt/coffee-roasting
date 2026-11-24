@@ -79,6 +79,15 @@
         "spa": true
       }
     },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "buildTarget": "frontend:build:development",
+        "tsConfig": "apps/frontend/tsconfig.spec.json",
+        "watch": false
+      },
+      "dependsOn": ["generate-api-client"]
+    },
     "generate-api-client": {
       "executor": "nx:run-commands",
       "dependsOn": [
