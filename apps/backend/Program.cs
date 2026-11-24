@@ -20,6 +20,8 @@ app.MapCommand<Guid, AddRoaster, AddRoasterResponse>();
 app.MapCommand<Guid, GetRoasters, GetRoastersResponse>();
 app.MapCommand<Guid, AddRoast, AddRoastResponse>();
 app.MapCommand<Guid, GetRoasts, GetRoastsResponse>();
+app.MapCommand<Guid, AddBean, AddBeanResponse>();
+app.MapCommand<Guid, GetBeans, GetBeansResponse>();
 app.MapClock();
 
 app.Run();

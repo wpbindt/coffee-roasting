@@ -22,6 +22,25 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("CoffeeRoasting.Roasting.Bean", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Beans", (string)null);
+                });
+
             modelBuilder.Entity("CoffeeRoasting.Roasting.Roast", b =>
                 {
                     b.Property<Guid>("Id")
@@ -58,6 +77,15 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Roasters", (string)null);
+                });
+
+            modelBuilder.Entity("CoffeeRoasting.Roasting.Bean", b =>
+                {
+                    b.HasOne("CoffeeRoasting.Roasting.Roaster", null)
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("CoffeeRoasting.Roasting.Roast", b =>

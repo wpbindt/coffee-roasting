@@ -104,6 +104,8 @@ public static class CompositionRoot
             new InMemoryRepository<Guid, Roaster>(provider.GetRequiredService<InMemoryUoW<Guid>>()));
         services.AddScoped<IRepository<Guid, Roast>>(provider =>
             new InMemoryRepository<Guid, Roast>(provider.GetRequiredService<InMemoryUoW<Guid>>()));
+        services.AddScoped<IRepository<Guid, Bean>>(provider =>
+            new InMemoryRepository<Guid, Bean>(provider.GetRequiredService<InMemoryUoW<Guid>>()));
     }
 
     private static void AddSqlServerPersistence(this IServiceCollection services, IConfiguration configuration)
@@ -121,5 +123,7 @@ public static class CompositionRoot
             new EFRepository<Guid, Roaster>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
         services.AddScoped<IRepository<Guid, Roast>>(provider =>
             new EFRepository<Guid, Roast>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
+        services.AddScoped<IRepository<Guid, Bean>>(provider =>
+            new EFRepository<Guid, Bean>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
     }
 }
