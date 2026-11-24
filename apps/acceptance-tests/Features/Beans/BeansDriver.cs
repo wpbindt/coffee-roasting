@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using Azure;
 using CoffeeRoasting.AcceptanceTests.Support;
 using CoffeeRoasting.Roasting.Handlers;
 using CoffeeRoasting.Server;
@@ -12,4 +11,7 @@ public sealed class BeansDriver(IServiceCommunicator<Guid> backend)
     {
         return (await backend.Send(roaster.Id, new GetBeans(), CancellationToken.None)).Beans;
     }
+
+    public async Task AddBean(RoasterContext roaster, string beanName)
+    { }
 }
