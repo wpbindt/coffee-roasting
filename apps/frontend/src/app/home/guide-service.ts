@@ -3,7 +3,7 @@ import { BackendApiClient, GetGuide } from '../../generated/backend-api';
 
 const EMPTY_ROASTER = '00000000-0000-0000-0000-000000000000';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class GuideService {
   constructor(private readonly api: BackendApiClient) { }
 

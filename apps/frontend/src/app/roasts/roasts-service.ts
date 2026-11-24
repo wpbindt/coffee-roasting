@@ -7,7 +7,7 @@ export interface Roast {
   heat: number;
 }
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class RoastsService {
   constructor(private readonly api: BackendApiClient) {}
 
