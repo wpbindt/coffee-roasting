@@ -4,13 +4,12 @@ import { beforeEach } from 'node:test';
 import { BackendApiClient } from '../../generated/backend-api';
 
 describe('BeansService', () => {
-  var backend: BackendApiClient;
+  let backend: BackendApiClient;
 
-  beforeEach(
-    () => {
+  beforeEach(() => {
         backend = new BackendApiClient();
-    }
-  );
+  });
+
   it('can be instantiated', () => {
     expect(new BeansService(backend)).toBeInstanceOf(BeansService);
   });
