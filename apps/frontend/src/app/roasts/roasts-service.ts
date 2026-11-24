@@ -1,4 +1,4 @@
-import { inject } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { AddRoast, BackendApiClient, GetRoasts } from '../../generated/backend-api';
 
 export interface Roast {
@@ -7,8 +7,9 @@ export interface Roast {
   heat: number;
 }
 
+@Injectable()
 export class RoastsService {
-  private readonly api = inject(BackendApiClient);
+  constructor(private readonly api: BackendApiClient) {}
 
   async roastsOf(roasterId: string): Promise<Roast[]> {
     const response = await this.api.getRoasts(roasterId, new GetRoasts());
