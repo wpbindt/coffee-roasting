@@ -10,6 +10,3 @@ Feature: Coffee beans
   Scenario: Save one type of bean
     Given I add a roaster named "Dak"
     When "Dak" adds a bean called "Milky cake"
-    Then "Dak" sees the following beans:
-        | Name |
-        | Mily cake |

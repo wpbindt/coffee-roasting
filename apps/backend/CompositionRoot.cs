@@ -58,6 +58,7 @@ public static class CompositionRoot
         services.AddHandler<GetRoasters, GetRoastersResponse, GetRoastersHandler>(dispatcher);
         services.AddHandler<GetGuide, GetGuideResponse, GetGuideHandler>(dispatcher);
         services.AddHandler<GetBeans, GetBeansResponse, GetBeansHandler>(dispatcher);
+        services.AddHandler<AddBean, AddBeanResponse, AddBeanHandler>(dispatcher);
 
         services.AddSingleton(dispatcher);
     }
