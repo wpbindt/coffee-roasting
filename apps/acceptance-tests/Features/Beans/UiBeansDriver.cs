@@ -1,0 +1,45 @@
+using System.Collections.Immutable;
+using CoffeeRoasting.AcceptanceTests.Support;
+using Microsoft.Playwright;
+
+namespace CoffeeRoasting.AcceptanceTests.Features.Beans;
+
+public sealed class UiBeansDriver(IPage page) : IBeansDriver
+{
+  public async Task AddBean(RoasterContext roaster, string beanName)
+  {
+    await GoToBeansPage(roaster);
+    await page.GetByLabel("Add bean").ClickAsync();
+    var beanNameInput = page.GetByRole(AriaRole.Textbox, new () { Name = "Bean name" });
+    await beanNameInput.FillAsync(beanName);
+    await page.GetByRole(AriaRole.Button, new () { Name = "Save bean" }).ClickAsync();
+    await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+  }
+
+  public async Task<ImmutableList<string>> GetBeans(RoasterContext roaster)
+  {
+    await GoToBeansPage(roaster);
+
+    var rows = page.GetByRole(AriaRole.Row)
+                   .Filter(new () { Has = page.GetByRole(AriaRole.Cell) });
+
+    var beans = new List<string>();
+    for (var row = 0; row < await rows.CountAsync(); row++)
+    {
+            var cells = rows.Nth(row).GetByRole(AriaRole.Cell);
+            beans.Add(
+                await cells.Nth(0).InnerTextAsync()
+            );
+
+    }
+    return beans.ToImmutableList();
+  }
+
+  private async Task GoToBeansPage(RoasterContext roaster)
+    {
+        await page.GotoAsync(
+            $"{FrontendUrl.Get()}/roasters/{roaster.Id}/beans",
+            new () { WaitUntil = WaitUntilState.NetworkIdle }
+        );
+    }
+}
