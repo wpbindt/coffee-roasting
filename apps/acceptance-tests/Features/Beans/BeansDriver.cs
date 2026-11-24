@@ -5,7 +5,7 @@ using CoffeeRoasting.Server;
 
 namespace CoffeeRoasting.AcceptanceTests.Features.Beans;
 
-public sealed class BeansDriver(IServiceCommunicator<Guid> backend)
+public sealed class BeansDriver(IServiceCommunicator<Guid> backend) : IBeansDriver
 {
     public async Task<ImmutableList<string>> GetBeans(RoasterContext roaster)
     {
