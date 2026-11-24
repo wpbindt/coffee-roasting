@@ -5,7 +5,8 @@ Feature: Coffee beans
 
   Scenario: No saved beans
     Given I add a roaster named "Dak"
-    Then "Dak" sees no beans
+    Then "Dak" sees the following beans:
+        | Name |
 
   Scenario: Save one type of bean
     Given I add a roaster named "Dak"

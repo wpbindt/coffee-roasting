@@ -20,11 +20,4 @@ public sealed class BeansStepDefinitions(BeansDriver beans)
         var expectedBeanNames = expectedBeans.Rows.Select(row => row["Name"]).ToList();
         Assert.Equal(response!, expectedBeanNames);
     }
-
-    [Then("{string} sees no beans")]
-    public async Task RoasterSeesNoBeans(RoasterContext roaster)
-    {
-        var response = await beans.GetBeans(roaster);
-        Assert.Equal(response, []);
-    }
 }
