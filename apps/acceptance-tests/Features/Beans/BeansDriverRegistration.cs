@@ -10,6 +10,6 @@ public sealed class BeansDriverRegistration(IObjectContainer container)
     [BeforeScenario]
     public void RegisterDriver()
     {
-        container.RegisterDriverForTarget<IBeansDriver, BackendBeansDriver, BackendBeansDriver>();
+        container.RegisterDriverForTarget<IBeansDriver, UiBeansDriver, BackendBeansDriver>();
     }
 }
