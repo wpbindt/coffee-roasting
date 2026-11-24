@@ -5,7 +5,7 @@ using Xunit;
 namespace CoffeeRoasting.AcceptanceTests.Features.Beans;
 
 [Binding]
-public sealed class BeansStepDefinitions(BeansDriver beans)
+public sealed class BeansStepDefinitions(BackendBeansDriver beans)
 {
     [When("{string} adds a bean called {string}")]
     public async Task RoasterAddsABeanCalled(RoasterContext roaster, string beanName)
