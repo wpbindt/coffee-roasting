@@ -6,7 +6,7 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { getBackendUrl } from './backend-url';
 import { BackendApiClient } from '../generated/backend-api';
-import { BackendGuideService, GuideService } from './home/guide-service';
+import { GuideService } from './home/guide-service';
 import { RoastsService } from './roasts/roasts-service';
 
 export const appConfig: ApplicationConfig = {
@@ -14,7 +14,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     { provide: BackendApiClient, useFactory: () => new BackendApiClient(getBackendUrl()) },
-    { provide: GuideService, useClass: BackendGuideService },
+    { provide: GuideService, useClass: GuideService },
     { provide: RoastsService, useClass: RoastsService },
   ],
 };
