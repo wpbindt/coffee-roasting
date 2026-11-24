@@ -14,3 +14,12 @@ Feature: Coffee beans
     Then "Dak" sees the following beans:
         | Name |
         | Milky cake |
+
+  Scenario: Save two types of beans
+    Given I add a roaster named "Dak"
+    When "Dak" adds a bean called "Milky cake"
+    When "Dak" adds a bean called "Lemongrass"
+    Then "Dak" sees the following beans:
+        | Name |
+        | Milky cake |
+        | Lemongrass |
