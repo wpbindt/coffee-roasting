@@ -8,9 +8,7 @@
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": [
-        "{options.outputPath}"
-      ],
+      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/frontend",
@@ -22,9 +20,7 @@
             "input": "apps/frontend/public"
           }
         ],
-        "styles": [
-          "apps/frontend/src/styles.css"
-        ]
+        "styles": ["apps/frontend/src/styles.css"]
       },
       "configurations": {
         "production": {
@@ -48,9 +44,7 @@
           "sourceMap": true
         }
       },
-      "dependsOn": [
-        "generate-api-client"
-      ]
+      "dependsOn": ["generate-api-client"]
     },
     "serve": {
       "continuous": true,
@@ -70,18 +64,14 @@
       "options": {
         "port": 4200
       },
-      "dependsOn": [
-        "generate-api-client"
-      ]
+      "dependsOn": ["generate-api-client"]
     },
     "serve-static": {
       "continuous": true,
       "readyWhen": {
         "signal": true
       },
-      "dependsOn": [
-        "build"
-      ],
+      "dependsOn": ["build"],
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "frontend:build",
@@ -93,15 +83,11 @@
       "executor": "nx:run-commands",
       "dependsOn": [
         {
-          "projects": [
-            "backend"
-          ],
+          "projects": ["backend"],
           "target": "build"
         }
       ],
-      "outputs": [
-        "{workspaceRoot}/apps/frontend/src/generated/backend-api.ts"
-      ],
+      "outputs": ["{workspaceRoot}/apps/frontend/src/generated/backend-api.ts"],
       "cache": true,
       "options": {
         "cwd": "{workspaceRoot}",
@@ -110,11 +96,6 @@
       "inputs": [
         "{workspaceRoot}/apps/backend/**/*.cs",
         "{workspaceRoot}/apps/backend/**/*.csproj"
-      ]
-    },
-    "test": {
-      "dependsOn": [
-        "generate-api-client"
       ]
     },
     "watch": {

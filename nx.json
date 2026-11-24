@@ -5,11 +5,6 @@
     "default": ["{projectRoot}/**/*", "sharedGlobals"],
     "production": [
       "default",
-      "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
-      "!{projectRoot}/tsconfig.spec.json",
-      "!{projectRoot}/jest.config.{cjs,mjs,js,cts,mts,ts}",
-      "!{projectRoot}/src/test-setup.[jt]s",
-      "!{projectRoot}/test-setup.[jt]s",
       "!{projectRoot}/**/*.Tests/**/*",
       "!{projectRoot}/**/bin/**/*",
       "!{projectRoot}/**/obj/**/*"
@@ -23,20 +18,12 @@
       "inputs": ["production", "^production"]
     }
   },
-  "plugins": [
-    {
-      "plugin": "@nx/jest/plugin",
-      "options": {
-        "targetName": "test"
-      }
-    },
-    "@nx/dotnet"
-  ],
+  "plugins": ["@nx/dotnet"],
   "generators": {
     "@nx/angular:application": {
       "e2eTestRunner": "none",
       "style": "css",
-      "unitTestRunner": "jest"
+      "unitTestRunner": "none"
     }
   }
 }
