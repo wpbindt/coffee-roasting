@@ -7,16 +7,10 @@ export interface Roast {
   heat: number;
 }
 
-export abstract class RoastsService {
-  abstract roastsOf(roasterId: string): Promise<Roast[]>;
-
-  abstract record(roasterId: string, duration: string, heat: number): Promise<void>;
-}
-
-export class BackendRoastsService extends RoastsService {
+export class RoastsService {
   private readonly api = inject(BackendApiClient);
 
-  override async roastsOf(roasterId: string): Promise<Roast[]> {
+  async roastsOf(roasterId: string): Promise<Roast[]> {
     const response = await this.api.getRoasts(roasterId, new GetRoasts());
 
     return response.roasts.map((roast) => ({
@@ -26,7 +20,7 @@ export class BackendRoastsService extends RoastsService {
     }));
   }
 
-  override async record(roasterId: string, duration: string, heat: number): Promise<void> {
+  async record(roasterId: string, duration: string, heat: number): Promise<void> {
     const roast = new AddRoast();
     roast.duration = toWireDuration(duration);
     roast.heat = heat;
