@@ -33,8 +33,8 @@ where TTenantId : notnull
     IReadOnlyList<TEntity> IEntityStore.All<TEntityId, TEntity>()
     where TEntity : class
     {
-        var entities = database.Read<TEntityId, TEntity>(PartitionFor<TEntity>());
-        foreach (var (id, added) in Added<TEntityId, TEntity>()) entities[id] = added;
+        var entities = database.Read<TEntityId, TEntity>(PartitionFor<TEntity>())
+            .SetItems(Added<TEntityId, TEntity>());
 
         return entities.Values.ToList();
     }

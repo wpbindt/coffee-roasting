@@ -86,6 +86,24 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     }
 
     [Fact]
+    public async Task ItPromisesNoParticularOrder()
+    {
+        var insertionOrder = Enumerable.Range(1, 20).Reverse().ToList();
+
+        using (var unitOfWork = Open(TenantA))
+        {
+            var repository = RepositoryFor<TPlatformEntity>(unitOfWork);
+            foreach (var id in insertionOrder) repository.Add(PlatformEntity(id));
+            await unitOfWork.Commit(CancellationToken.None);
+        }
+
+        using var otherUnitOfWork = Open(TenantA);
+        var entities = await RepositoryFor<TPlatformEntity>(otherUnitOfWork).All();
+
+        Assert.NotEqual(insertionOrder, entities.Select(entity => entity.Id));
+    }
+
+    [Fact]
     public async Task ItDoesNotListOtherTenantsEntities()
     {
         using (var unitOfWork = Open(TenantA))

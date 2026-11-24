@@ -16,8 +16,8 @@ public sealed class BeansStepDefinitions(IBeansDriver beans)
     [Then("{string} sees the following beans:")]
     public async Task RoasterSeesTheFollowingBeans(RoasterContext roaster, DataTable expectedBeans)
     {
-        var response = await beans.GetBeans(roaster);
-        var expectedBeanNames = expectedBeans.Rows.Select(row => row["Name"]).ToList();
-        Assert.Equal(response!, expectedBeanNames);
+        var expectedBeanNames = expectedBeans.Rows.Select(row => row["Name"]).Order();
+        var actualBeanNames = (await beans.GetBeans(roaster)).Order();
+        Assert.Equal(expectedBeanNames, actualBeanNames);
     }
 }

@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace CoffeeRoasting.Repository;
 
 public sealed class InMemoryDatabase
@@ -5,13 +7,17 @@ public sealed class InMemoryDatabase
     readonly object gate = new();
     readonly Dictionary<Partition, object> tables = new();
 
-    internal Dictionary<TEntityId, TEntity> Read<TEntityId, TEntity>(Partition partition)
+    internal ImmutableDictionary<TEntityId, TEntity> Read<TEntityId, TEntity>(Partition partition)
     where TEntityId : notnull
     {
         lock (gate)
         {
-            if (!tables.TryGetValue(partition, out var table)) return new Dictionary<TEntityId, TEntity>();
-            return new Dictionary<TEntityId, TEntity>((Dictionary<TEntityId, TEntity>)table);
+            if (!tables.TryGetValue(partition, out var table))
+            {
+                return ImmutableDictionary<TEntityId, TEntity>.Empty;
+            }
+
+            return (ImmutableDictionary<TEntityId, TEntity>)table;
         }
     }
 
@@ -20,14 +26,11 @@ public sealed class InMemoryDatabase
     {
         lock (gate)
         {
-            if (!tables.TryGetValue(partition, out var table))
-            {
-                table = new Dictionary<TEntityId, TEntity>();
-                tables.Add(partition, table);
-            }
+            var stored = tables.TryGetValue(partition, out var table)
+                ? (ImmutableDictionary<TEntityId, TEntity>)table
+                : ImmutableDictionary<TEntityId, TEntity>.Empty;
 
-            var stored = (Dictionary<TEntityId, TEntity>)table;
-            foreach (var (id, entity) in entities) stored[id] = entity;
+            tables[partition] = stored.SetItems(entities);
         }
     }
 }
