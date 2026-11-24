@@ -84,6 +84,7 @@
       "options": {
         "buildTarget": "frontend:build:development",
         "tsConfig": "apps/frontend/tsconfig.spec.json",
+        "runnerConfig": "apps/frontend/vitest.config.mts",
         "watch": false
       },
       "dependsOn": ["generate-api-client"]
