@@ -57,7 +57,7 @@ than the values below, fails the run with a message listing what is supported.
 | --- | --- |
 | `ui` | Drive a real browser against the frontend. |
 | `backend` | Drive the backend's HTTP API over a real socket, no browser. |
-| `no-io` | Host the backend in memory and drive the same HTTP API. No socket, nothing to start. |
+| `no-io` | Call the backend's request handlers in-process, against in-memory repositories. No socket, no database, nothing to start. |
 
 There is one Nx target per value, each setting the variable itself, so no shell
 ceremony is needed:
@@ -68,16 +68,36 @@ ceremony is needed:
 | `npx nx no-ui acceptance-tests` | `backend` | backend |
 | `npx nx no-io acceptance-tests` | `no-io` | **nothing** |
 
-`no-io` hosts the backend with `WebApplicationFactory`, so the full request
-pipeline — routing, serialisation, status codes — still runs, but over an
-in-memory transport instead of a socket. It verifies exactly what `no-ui`
-verifies; it is just faster and needs no terminal of its own.
-
 Each sets the variable through `options.env`, which wins over anything exported
 in your shell — so `ACCEPTANCE_TEST_TARGET=backend npx nx ui ...` will still
 run the UI target. Use the matching Nx target, or invoke `dotnet test` directly.
 `BACKEND_URL` and `FRONTEND_URL` are not set by any target, so those still work
 from the shell (and `BACKEND_URL` is simply unused by `no-io`).
+
+`no-io` does not host the backend over HTTP at all. `BackendHooks` builds the
+composition root into a plain `ServiceCollection` and drives it through
+`InProcessServiceCommunicator`, which hands each request straight to the
+`RequestDispatcher`. The Nx target also sets `EXECUTION_ENVIRONMENT=in_memory`,
+so the repositories are the in-memory ones rather than EF Core against SQL
+Server.
+
+It is the fastest target and the only one that needs no terminal of its own,
+but it verifies **less** than `no-ui` does. Two layers are missing:
+
+- **The HTTP pipeline** — routing, model binding, JSON serialisation, status
+  codes, the tenant header, the exception handler that turns a rejected request
+  into a 400. `HttpServiceCommunicator` goes through all of it; the in-process
+  communicator goes through none of it.
+- **SQL Server** — anything the real database does differently from a
+  dictionary. Row ordering is the live example: `GetBeans` has no `ORDER BY`, so
+  SQL Server may return beans in any order, while the in-memory repository
+  always preserves insertion order. `Save two types of beans` asserts on order,
+  and so fails intermittently under `no-ui` and never under `no-io`.
+
+So run `no-io` while you work and `no-ui` before you push. On a suite grown to
+1600 scenarios, `no-io` costs about 0.33 ms per scenario against `no-ui`'s
+1.32 ms — roughly half of that gap is the HTTP round trip and half is SQL
+Server.
 
 The feature files are the same either way; only the driver behind the steps
 changes. Be aware that the two drivers currently verify slightly different
