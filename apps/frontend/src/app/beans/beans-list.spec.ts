@@ -21,7 +21,7 @@ describe('beans-list', () => {
             },
         );
 
-        const beansTitle = await screen.getByText('Beans');
+        const beansTitle = screen.getByText('Beans');
         expect(beansTitle).toBeTruthy();
     });
 
@@ -41,8 +41,8 @@ describe('beans-list', () => {
             },
         )
 
-        const bean1Title = await screen.getByText('Milky cake');
-        const bean2Title = await screen.getByText('Colombian express');
+        const bean1Title = screen.getByText('Milky cake');
+        const bean2Title = screen.getByText('Colombian express');
         expect(bean1Title).toBeTruthy();
         expect(bean2Title).toBeTruthy();
     });
