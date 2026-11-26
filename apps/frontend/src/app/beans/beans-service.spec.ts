@@ -36,7 +36,7 @@ describe('BeansService', () => {
     expect(response).toEqual([]);
   });
 
-  it('returns 0 beans', async () => {
+  it('returns 1 beans', async () => {
     const service = new BeansService(backend);
     const roasterId = '9f01a248-39e2-44dd-ad0f-5972bfcd1dfd';
 
