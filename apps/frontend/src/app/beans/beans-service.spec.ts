@@ -1,16 +1,17 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, beforeEach } from 'vitest';
 import { BeansService } from './beans-service';
-import { beforeEach } from 'node:test';
-import { AddBean, BackendApiClient, GetBeans, GetBeansResponse } from '../../generated/backend-api';
+import { BackendApiClient, GetBeans, GetBeansResponse } from '../../generated/backend-api';
 
 describe('BeansService', () => {
   let backend: BackendApiClient;
+  let expectedBeans: string[];
 
   beforeEach(() => {
         backend = new BackendApiClient();
+        expectedBeans = [];
 
         async function getBeans(x_Tenant_Id: string, body: GetBeans): Promise<GetBeansResponse> {
-            return new GetBeansResponse({ beans: [] });
+            return new GetBeansResponse({ beans: expectedBeans });
         }
 
         backend.getBeans = getBeans
@@ -23,7 +24,19 @@ describe('BeansService', () => {
   it('returns 0 beans', async () => {
     const service = new BeansService(backend);
     const roasterId = '9f01a248-39e2-44dd-ad0f-5972bfcd1dfd';
-    const response = service.getBeans(roasterId);
-    expect(new BeansService(backend)).toBeInstanceOf(BeansService);
+
+    const response = await service.getBeans(roasterId);
+
+    expect(response).toEqual([]);
+  });
+
+  it('returns 0 beans', async () => {
+    const service = new BeansService(backend);
+    expectedBeans.push('Milky cake')
+    const roasterId = '9f01a248-39e2-44dd-ad0f-5972bfcd1dfd';
+
+    const response = await service.getBeans(roasterId);
+
+    expect(response).toEqual(['Milky cake']);
   });
 });
