@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { BackendApiClient, GetBeans } from "../../generated/backend-api";
+import { AddBean, BackendApiClient, GetBeans } from "../../generated/backend-api";
 
 @Injectable({ providedIn: 'root' })
 export class BeansService {
@@ -7,5 +7,9 @@ export class BeansService {
 
     public async getBeans(roasterId: string): Promise<string[]> {
         return (await this.backendAPI.getBeans(roasterId, new GetBeans())).beans;
+    }
+
+    public async addBean(roasterId: string, beanName: string): Promise<void> {
+        await this.backendAPI.addBean(roasterId, new AddBean({ beanName }));
     }
 }
