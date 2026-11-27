@@ -52,7 +52,7 @@ describe('beans-list', () => {
         await screen.findByText('Colombian express');
     });
 
-    it.skip('renders the right beans for the right roaster', async () => {
+    it('renders the right beans for the right roaster', async () => {
         const roaster1 = '322b5fed-932d-4fdc-982c-6f1b4355da78';
         const roaster2 = 'cebfc7c5-dfca-4359-b266-2e2f4d6ad172';
         mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
@@ -62,7 +62,7 @@ describe('beans-list', () => {
             return ['Milky cake', 'Colombian express'];
         });
 
-        await renderComponent(roaster2);
+        await renderComponent(roaster1);
 
         await screen.findByText('Kenya');
         expect(screen.queryByText('Milky cake')).toBeNull();
