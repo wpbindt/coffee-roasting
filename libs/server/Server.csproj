@@ -17,7 +17,6 @@
     <!-- PrivateAssets keeps the test framework out of anything referencing this library. -->
     <PackageReference Include="xunit.v3" Version="4.0.2" PrivateAssets="all" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" PrivateAssets="all" />
   </ItemGroup>
 
 </Project>

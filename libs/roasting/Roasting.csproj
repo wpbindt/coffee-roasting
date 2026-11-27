@@ -5,14 +5,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>CoffeeRoasting.Roasting</RootNamespace>
-    <OutputType>Exe</OutputType>
-    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!-- PrivateAssets keeps the test framework out of anything referencing this library. -->
-    <PackageReference Include="xunit.v3" Version="4.0.2" PrivateAssets="all" />
-  </ItemGroup>
+  <!-- No test scaffolding here, unlike the sibling libraries: this one has no
+       tests yet, and the test platform fails any run that discovers none. Add
+       OutputType/TestingPlatformDotnetTestSupport and xunit.v3 back together
+       with the first test. -->
 
   <ItemGroup>
     <ProjectReference Include="../clock/Clock.csproj" />
