@@ -8,7 +8,7 @@ import { ActivatedRoute } from "@angular/router";
 export class BeansList { 
     public readonly beans = signal<string[]>([]);
 
-    beansService = inject(BeansService);
+    private readonly beansService = inject(BeansService);
     private readonly roasterId = inject(ActivatedRoute).snapshot.paramMap.get('roasterId') ?? '';
 
     constructor() {
