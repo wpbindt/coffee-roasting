@@ -5,4 +5,4 @@ echo "pre-commit: running no-io acceptance tests"
 pnpm exec nx no-io acceptance-tests
 
 echo "pre-commit: running unit tests"
-pnpm exec nx run-many --output-style=stream -t test --exclude acceptance-tests
+pnpm exec nx affected --output-style=stream -t test --exclude acceptance-tests
