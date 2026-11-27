@@ -4,6 +4,7 @@ import { createMock } from '@testing-library/angular/vitest-utils';
 
 import { BeansList } from './beans-list';
 import { BeansService } from './beans-service';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
 
 describe('beans-list', () => {
     let mockBeansService: BeansService;
@@ -12,14 +13,23 @@ describe('beans-list', () => {
         mockBeansService = createMock(BeansService);
     });
 
-    async function renderComponent(): Promise<void> {
+    async function renderComponent(roasterId?: string): Promise<void> {
+        if (!roasterId) roasterId = '65ef9064-384e-47a3-869c-9485f8d00b17';
         await render(BeansList,
             { 
                 componentProviders: [
                     {
                         provide: BeansService,
                         useValue: mockBeansService,
-                    }
+                    },
+                    {
+                        provide: ActivatedRoute,
+                        useValue: {
+                            snapshot: {
+                                paramMap: convertToParamMap({ roasterId }),
+                            },
+                        },
+                    },
                 ]
             },
         );
@@ -42,7 +52,7 @@ describe('beans-list', () => {
         await screen.findByText('Colombian express');
     });
 
-    it.skip('renders the right beans for the right roaster', async () => {
+    it('renders the right beans for the right roaster', async () => {
         const roaster1 = '322b5fed-932d-4fdc-982c-6f1b4355da78';
         const roaster2 = 'cebfc7c5-dfca-4359-b266-2e2f4d6ad172';
         mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
@@ -52,7 +62,7 @@ describe('beans-list', () => {
             return ['Kenya'];
         });
 
-        await renderComponent();
+        await renderComponent(roaster2);
 
         await screen.findByText('Kenya');
         expect(screen.queryByText('Milky cake')).toBeNull();
