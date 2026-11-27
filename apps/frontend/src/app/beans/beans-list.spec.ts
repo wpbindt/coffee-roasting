@@ -26,7 +26,7 @@ describe('beans-list', () => {
     }
 
     it('renders "Beans"', async () => {
-        mockBeansService.getBeans = vi.fn(async () => ['Milky cake', 'Colombian express'])
+        mockBeansService.getBeans = vi.fn(async () => ['Milky cake', 'Colombian express']);
 
         await renderComponent();
 
@@ -35,7 +35,7 @@ describe('beans-list', () => {
     });
 
     it('renders Beans', async () => {
-        mockBeansService.getBeans = vi.fn(async () => ['Milky cake', 'Colombian express'])
+        mockBeansService.getBeans = vi.fn(async () => ['Milky cake', 'Colombian express']);
 
         await renderComponent();
 
@@ -43,5 +43,21 @@ describe('beans-list', () => {
         const bean2Title = screen.getByText('Colombian express');
         expect(bean1Title).toBeTruthy();
         expect(bean2Title).toBeTruthy();
+    });
+
+    it.skip('renders the right beans for the right roaster', async () => {
+        const roaster1 = '322b5fed-932d-4fdc-982c-6f1b4355da78';
+        const roaster2 = 'cebfc7c5-dfca-4359-b266-2e2f4d6ad172';
+        mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
+            if (roasterId === roaster1) {
+                return ['Milky cake', 'Colombian express'];
+            }
+            return ['Kenya'];
+        });
+
+        await renderComponent();
+
+        await screen.findByText('Kenya');
+        expect(screen.queryByText('Milky cake')).toBeNull();
     });
 });
