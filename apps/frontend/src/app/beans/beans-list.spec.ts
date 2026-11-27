@@ -30,8 +30,7 @@ describe('beans-list', () => {
 
         await renderComponent();
 
-        const beansTitle = screen.getByText('Beans');
-        expect(beansTitle).toBeTruthy();
+        await screen.findByText('Beans');
     });
 
     it('renders Beans', async () => {
@@ -39,10 +38,8 @@ describe('beans-list', () => {
 
         await renderComponent();
 
-        const bean1Title = screen.getByText('Milky cake');
-        const bean2Title = screen.getByText('Colombian express');
-        expect(bean1Title).toBeTruthy();
-        expect(bean2Title).toBeTruthy();
+        await screen.findByText('Milky cake');
+        await screen.findByText('Colombian express');
     });
 
     it.skip('renders the right beans for the right roaster', async () => {
