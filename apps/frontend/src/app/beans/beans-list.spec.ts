@@ -14,6 +14,15 @@ describe('beans-list', () => {
         mockBeansService = createMock(BeansService);
     });
 
+    async function addBean(beanName: string) {
+        const addBeanButton = await screen.findByRole('button', { name: 'Add bean' });
+        userEvent.click(addBeanButton);
+        const beanNameField = await screen.findByRole('textbox', { name: 'Bean name' });
+        userEvent.type(beanNameField, beanName)
+        const saveButton = await screen.findByRole('button', { name: 'Save bean' });
+        await userEvent.click(saveButton)
+    }
+
     async function renderComponent(roasterId?: string): Promise<void> {
         if (!roasterId) roasterId = '65ef9064-384e-47a3-869c-9485f8d00b17';
         await render(BeansList,
@@ -78,12 +87,7 @@ describe('beans-list', () => {
         });
 
         await renderComponent();
-        const addBeanButton = await screen.findByRole('button', { name: 'Add bean' });
-        userEvent.click(addBeanButton);
-        const beanNameField = await screen.findByRole('textbox', { name: 'Bean name' });
-        userEvent.type(beanNameField, 'Milky cake')
-        const saveButton = await screen.findByRole('button', { name: 'Save bean' });
-        await userEvent.click(saveButton)
+        await addBean('Milky cake');
 
         await screen.findByText('Milky cake');
         expect(await screen.queryAllByRole('button', { name: 'Save bean' })).toEqual([]);
