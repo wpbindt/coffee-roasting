@@ -68,7 +68,7 @@ describe('beans-list', () => {
         expect(screen.queryByText('Milky cake')).toBeNull();
     });
 
-    it.skip('has an add bean button', async () => {
+    it('has an add bean button', async () => {
         const savedBeans: string[] = [];
         mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
             return savedBeans;
