@@ -7,6 +7,7 @@ import { ActivatedRoute } from "@angular/router";
 })
 export class BeansList { 
     public readonly beans = signal<string[]>([]);
+    private adding = signal<boolean>(false);
 
     private readonly beansService = inject(BeansService);
     private readonly roasterId = inject(ActivatedRoute).snapshot.paramMap.get('roasterId') ?? '';
@@ -17,5 +18,9 @@ export class BeansList {
 
     async load() {
         this.beans.set(await this.beansService.getBeans(this.roasterId));
+    }
+
+    startAdding() {
+        this.adding.set(true);
     }
 }

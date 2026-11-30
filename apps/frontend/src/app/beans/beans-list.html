@@ -4,4 +4,9 @@ Beans
     <h3>{{ bean }}</h3>
 }
 
-<button aria-label="Add bean">Add bean</button>
+<button aria-label="Add bean" (click)="startAdding()">Add bean</button>
+
+@if (adding()) {
+    <label for="bean-name">Bean name</label>
+    <input id="bean-name">
+}
