@@ -16,9 +16,9 @@ describe('beans-list', () => {
 
     async function addBean(beanName: string) {
         const addBeanButton = await screen.findByRole('button', { name: 'Add bean' });
-        userEvent.click(addBeanButton);
+        await userEvent.click(addBeanButton);
         const beanNameField = await screen.findByRole('textbox', { name: 'Bean name' });
-        userEvent.type(beanNameField, beanName)
+        await userEvent.type(beanNameField, beanName)
         const saveButton = await screen.findByRole('button', { name: 'Save bean' });
         await userEvent.click(saveButton)
     }
@@ -93,7 +93,7 @@ describe('beans-list', () => {
         expect(await screen.queryAllByRole('button', { name: 'Save bean' })).toEqual([]);
     });
 
-    it.skip('is able to save two beans', async () => {
+    it('is able to save two beans', async () => {
         const savedBeans: string[] = [];
         mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
             return savedBeans;

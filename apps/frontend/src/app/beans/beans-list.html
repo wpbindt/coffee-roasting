@@ -8,7 +8,7 @@ Beans
 
 @if (adding()) {
     <label for="bean-name">Bean name</label>
-    <input id="bean-name">
+    <input id="bean-name" #beanNameInput>
 
-    <button aria-label="Save bean" (click)="saveBean()">Save bean</button>
+    <button aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
 }
