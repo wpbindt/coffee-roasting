@@ -92,4 +92,21 @@ describe('beans-list', () => {
         await screen.findByText('Milky cake');
         expect(await screen.queryAllByRole('button', { name: 'Save bean' })).toEqual([]);
     });
+
+    it.skip('is able to save two beans', async () => {
+        const savedBeans: string[] = [];
+        mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
+            return savedBeans;
+        });
+        mockBeansService.addBean = vi.fn(async (roasterId: string, beanName: string) => {
+            savedBeans.push(beanName);
+        });
+
+        await renderComponent();
+        await addBean('Milky cake');
+        await addBean('Caturai');
+
+        await screen.findByText('Milky cake');
+        await screen.findByText('Caturai');
+    });
 });
