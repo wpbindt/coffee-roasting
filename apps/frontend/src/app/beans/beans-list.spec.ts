@@ -66,4 +66,14 @@ describe('beans-list', () => {
         await screen.findByText('Kenya');
         expect(screen.queryByText('Milky cake')).toBeNull();
     });
+
+    it.skip('has an add bean button', async () => {
+        mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
+            return ['Milky cake', 'Colombian express'];
+        });
+
+        await renderComponent();
+
+        await screen.findByRole('button', { name: 'Add bean' });
+    });
 });
