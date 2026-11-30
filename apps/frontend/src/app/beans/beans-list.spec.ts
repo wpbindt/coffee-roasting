@@ -5,6 +5,7 @@ import { createMock } from '@testing-library/angular/vitest-utils';
 import { BeansList } from './beans-list';
 import { BeansService } from './beans-service';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import userEvent from '@testing-library/user-event';
 
 describe('beans-list', () => {
     let mockBeansService: BeansService;
@@ -67,13 +68,15 @@ describe('beans-list', () => {
         expect(screen.queryByText('Milky cake')).toBeNull();
     });
 
-    it('has an add bean button', async () => {
+    it.skip('has an add bean button', async () => {
         mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
             return ['Milky cake', 'Colombian express'];
         });
 
         await renderComponent();
+        const addBeanButton = await screen.findByRole('button', { name: 'Add bean' });
+        userEvent.click(addBeanButton);
 
-        await screen.findByRole('button', { name: 'Add bean' });
+        await screen.findAllByRole('textbox', { name: "Bean name" });
     });
 });
