@@ -26,6 +26,7 @@ export class BeansList {
     
     async saveBean() {
         await this.beansService.addBean(this.roasterId, 'Milky cake');
+        this.adding.set(false);
         await this.load();
     }
 }

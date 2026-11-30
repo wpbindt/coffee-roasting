@@ -86,5 +86,6 @@ describe('beans-list', () => {
         await userEvent.click(saveButton)
 
         await screen.findByText('Milky cake');
+        expect(await screen.queryAllByRole('button', { name: 'Save bean' })).toEqual([]);
     });
 });
