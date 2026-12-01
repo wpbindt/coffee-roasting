@@ -1,6 +1,6 @@
 using CoffeeRoasting.AcceptanceTests.Support;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Roasting;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Roasting;
 
 public interface IRoastDriver
 {

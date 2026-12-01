@@ -2,7 +2,7 @@ using CoffeeRoasting.AcceptanceTests.Support;
 using CoffeeRoasting.Roasting.Handlers;
 using CoffeeRoasting.Server;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Roasting;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Roasting;
 
 public sealed class BackendRoastDriver(IServiceCommunicator<Guid> backend) : IRoastDriver
 {

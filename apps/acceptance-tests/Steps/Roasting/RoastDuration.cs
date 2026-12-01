@@ -1,6 +1,6 @@
 using Reqnroll;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Roasting;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Roasting;
 
 public sealed record RoastDuration(TimeSpan Value);
 

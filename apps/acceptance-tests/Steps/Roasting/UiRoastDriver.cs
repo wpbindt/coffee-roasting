@@ -1,7 +1,7 @@
 using CoffeeRoasting.AcceptanceTests.Support;
 using Microsoft.Playwright;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Roasting;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Roasting;
 
 public sealed class UiRoastDriver(IPage page) : IRoastDriver
 {
