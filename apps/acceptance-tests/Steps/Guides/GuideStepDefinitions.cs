@@ -1,7 +1,7 @@
 using Reqnroll;
 using Xunit;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Guides;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Guides;
 
 [Binding]
 public sealed class GuideStepDefinitions(IGuideDriver guides)

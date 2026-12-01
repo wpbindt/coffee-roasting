@@ -2,7 +2,7 @@ using CoffeeRoasting.AcceptanceTests.Support;
 using Reqnroll;
 using Reqnroll.BoDi;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Guides;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Guides;
 
 [Binding]
 public sealed class GuideDriverRegistration(IObjectContainer container)

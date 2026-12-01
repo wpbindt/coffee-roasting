@@ -1,7 +1,7 @@
 using CoffeeRoasting.AcceptanceTests.Support;
 using Microsoft.Playwright;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Guides;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Guides;
 
 public sealed class UiGuideDriver(IPage page) : IGuideDriver
 {

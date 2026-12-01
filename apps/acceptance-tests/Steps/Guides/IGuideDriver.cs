@@ -1,4 +1,4 @@
-namespace CoffeeRoasting.AcceptanceTests.Features.Guides;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Guides;
 
 public interface IGuideDriver
 {
