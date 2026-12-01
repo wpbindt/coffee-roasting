@@ -14,3 +14,4 @@ Feature: Creating roasters
     Given I add a roaster named "Bob"
     Given I add a roaster named "Alice"
     Then I see exactly 1 roasters named "Bob"
+    Then I see exactly 1 roasters named "Alice"
