@@ -2,7 +2,7 @@ using CoffeeRoasting.AcceptanceTests.Support;
 using Reqnroll;
 using Xunit;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Roasters;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Roasters;
 
 [Binding]
 public sealed class RoasterStepDefinitions(RoasterDriver roasters)
