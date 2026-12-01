@@ -2,7 +2,7 @@ using CoffeeRoasting.AcceptanceTests.Support;
 using Reqnroll;
 using Xunit;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Beans;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 
 [Binding]
 public sealed class BeansStepDefinitions(IBeansDriver beans)

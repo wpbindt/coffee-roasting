@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using CoffeeRoasting.AcceptanceTests.Support;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Beans;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 
 public interface IBeansDriver
 {

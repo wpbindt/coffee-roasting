@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 using CoffeeRoasting.AcceptanceTests.Support;
 using Microsoft.Playwright;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Beans;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 
 public sealed class UiBeansDriver(IPage page) : IBeansDriver
 {

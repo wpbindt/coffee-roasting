@@ -3,7 +3,7 @@ using CoffeeRoasting.AcceptanceTests.Support;
 using CoffeeRoasting.Roasting.Handlers;
 using CoffeeRoasting.Server;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Beans;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 
 public sealed class BackendBeansDriver(IServiceCommunicator<Guid> backend) : IBeansDriver
 {

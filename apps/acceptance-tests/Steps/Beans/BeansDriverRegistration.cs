@@ -2,7 +2,7 @@ using CoffeeRoasting.AcceptanceTests.Support;
 using Reqnroll;
 using Reqnroll.BoDi;
 
-namespace CoffeeRoasting.AcceptanceTests.Features.Beans;
+namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 
 [Binding]
 public sealed class BeansDriverRegistration(IObjectContainer container)
