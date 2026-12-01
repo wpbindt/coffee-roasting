@@ -12,8 +12,10 @@ public sealed class UiBeansDriver(IPage page) : IBeansDriver
     await page.GetByLabel("Add bean").ClickAsync();
     var beanNameInput = page.GetByRole(AriaRole.Textbox, new () { Name = "Bean name" });
     await beanNameInput.FillAsync(beanName);
-    await page.GetByRole(AriaRole.Button, new () { Name = "Save bean" }).ClickAsync();
+    var saveButton = page.GetByRole(AriaRole.Button, new () { Name = "Save bean" });
+    await saveButton.ClickAsync();
     await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+    await page.GetByRole(AriaRole.Cell, new () { Name = beanName }).First.WaitForAsync();
   }
 
   public async Task<ImmutableList<string>> GetBeans(RoasterContext roaster)

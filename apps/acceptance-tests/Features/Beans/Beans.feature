@@ -15,6 +15,7 @@ Feature: Coffee beans
         | Name |
         | Milky cake |
 
+  @ui
   Scenario: Save two types of beans
     Given I add a roaster named "Dak"
     When "Dak" adds a bean called "Milky cake"
