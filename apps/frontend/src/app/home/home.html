@@ -1,8 +1,8 @@
-<section class="card">
+<section class="bg-surface border border-border rounded-card p-7">
   <h1>Welcome</h1>
-  <p class="lede">New to roasting? Start with the manufacturer's guide.</p>
+  <p class="text-muted mb-5">New to roasting? Start with the manufacturer's guide.</p>
 
   @if (guideUrl(); as url) {
-    <a class="button" [href]="url">Guide to coffee roasting</a>
+    <a class="inline-block bg-accent text-accent-ink px-4 py-2 rounded-card no-underline" [href]="url">Guide to coffee roasting</a>
   }
 </section>
