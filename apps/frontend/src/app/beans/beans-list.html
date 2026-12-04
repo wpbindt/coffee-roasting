@@ -1,15 +1,23 @@
-<table>
-    <thead>Beans</thead>
-        @for (bean of beans(); track bean) {
-            <tr><td>{{ bean }}</td></tr>
-        }
-</table>
+<section class="bg-surface border border-border rounded-card p-7">
+    <table class="w-full text-left border-collapse">
+        <caption class="mb-3 text-left text-2xl font-bold">Beans</caption>
+        <tbody>
+            @for (bean of beans(); track bean) {
+                <tr><td class="border-b border-border py-2">{{ bean }}</td></tr>
+            }
+        </tbody>
+    </table>
 
-<button aria-label="Add bean" (click)="startAdding()">Add bean</button>
+    <button class="mt-5 rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Add bean" (click)="startAdding()">Add bean</button>
 
-@if (adding()) {
-    <label for="bean-name">Bean name</label>
-    <input id="bean-name" #beanNameInput>
+    @if (adding()) {
+        <div class="mt-4 flex flex-wrap items-end gap-4">
+            <div class="flex flex-col gap-1">
+                <label for="bean-name" class="text-muted">Bean name</label>
+                <input id="bean-name" #beanNameInput class="rounded border border-border bg-surface px-2 py-1 text-ink">
+            </div>
 
-    <button aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
-}
+            <button class="rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
+        </div>
+    }
+</section>
