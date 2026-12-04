@@ -2,9 +2,10 @@ import { Component, inject, signal } from "@angular/core";
 import { BeansService } from "./beans-service";
 import { ActivatedRoute } from "@angular/router";
 import { Card } from "../card/card";
+import { TextField } from "../text-field/text-field";
 
 @Component({ 
-    imports: [Card],
+    imports: [Card, TextField],
     templateUrl: './beans-list.html'
 })
 export class BeansList { 

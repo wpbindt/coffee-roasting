@@ -2,10 +2,7 @@
   <p class="text-muted mb-5">Record what you roasted and how hot you ran it.</p>
 
   <form class="flex flex-wrap items-end gap-4 mb-6" (submit)="add($event, durationInput.value, heatInput.value)">
-    <div class="flex flex-col gap-1">
-      <label for="duration">Duration</label>
-      <input id="duration" #durationInput placeholder="10:00" />
-    </div>
+    <text-field #durationInput inputId="duration" label="Duration" placeholder="10:00" />
 
     <div class="flex flex-col gap-1">
       <label for="heat">Heat</label>

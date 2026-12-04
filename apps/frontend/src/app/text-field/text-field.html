@@ -1,0 +1,9 @@
+<label [for]="inputId()" class="text-muted">{{ label() }}</label>
+
+<input
+  #inputEl
+  type="text"
+  [id]="inputId()"
+  [attr.placeholder]="placeholder()"
+  class="rounded border border-border bg-surface px-2 py-1 text-ink"
+/>

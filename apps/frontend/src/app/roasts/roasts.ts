@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Roast, RoastsService } from './roasts-service';
 import { Card } from '../card/card';
+import { TextField } from '../text-field/text-field';
 
 @Component({
   selector: 'app-roasts',
-  imports: [Card],
+  imports: [Card, TextField],
   templateUrl: './roasts.html',
 })
 export class Roasts {
