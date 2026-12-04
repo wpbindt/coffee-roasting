@@ -1,8 +1,7 @@
 import { Component, inject, signal } from "@angular/core";
 import { BeansService } from "./beans-service";
 import { ActivatedRoute } from "@angular/router";
-import { Card } from "../card/card";
-import { TextField } from "../text-field/text-field";
+import { Card, TextField } from "@coffee-roasting/generic-components";
 
 @Component({ 
     imports: [Card, TextField],

@@ -1,9 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Roast, RoastsService } from './roasts-service';
-import { Card } from '../card/card';
-import { TextField } from '../text-field/text-field';
-import { NumberField } from '../number-field/number-field';
+import { Card, NumberField, TextField } from '@coffee-roasting/generic-components';
 
 @Component({
   selector: 'app-roasts',

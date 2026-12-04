@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { GuideService } from './guide-service';
-import { Card } from '../card/card';
+import { Card } from '@coffee-roasting/generic-components';
 
 @Component({
   selector: 'app-home',
