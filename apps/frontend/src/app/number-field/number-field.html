@@ -1,0 +1,10 @@
+<label [for]="inputId()" class="text-muted">{{ label() }}</label>
+
+<input
+  #inputEl
+  type="number"
+  [id]="inputId()"
+  [attr.min]="min()"
+  [attr.max]="max()"
+  class="rounded border border-border bg-surface px-2 py-1 text-ink"
+/>

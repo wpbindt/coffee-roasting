@@ -3,10 +3,11 @@ import { ActivatedRoute } from '@angular/router';
 import { Roast, RoastsService } from './roasts-service';
 import { Card } from '../card/card';
 import { TextField } from '../text-field/text-field';
+import { NumberField } from '../number-field/number-field';
 
 @Component({
   selector: 'app-roasts',
-  imports: [Card, TextField],
+  imports: [Card, TextField, NumberField],
   templateUrl: './roasts.html',
 })
 export class Roasts {
@@ -20,10 +21,10 @@ export class Roasts {
     this.load();
   }
 
-  protected async add(event: Event, duration: string, heat: string) {
+  protected async add(event: Event, duration: string, heat: number) {
     event.preventDefault();
 
-    await this.roastsService.record(this.roasterId, duration, Number(heat));
+    await this.roastsService.record(this.roasterId, duration, heat);
     await this.load();
   }
 
