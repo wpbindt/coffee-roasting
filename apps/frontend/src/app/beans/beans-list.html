@@ -1,9 +1,8 @@
-Beans
-
 <table>
-    @for (bean of beans(); track bean) {
-        <tr><td>{{ bean }}</td></tr>
-    }
+    <thead>Beans</thead>
+        @for (bean of beans(); track bean) {
+            <tr><td>{{ bean }}</td></tr>
+        }
 </table>
 
 <button aria-label="Add bean" (click)="startAdding()">Add bean</button>
