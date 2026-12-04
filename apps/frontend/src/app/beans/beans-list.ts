@@ -1,8 +1,10 @@
 import { Component, inject, signal } from "@angular/core";
 import { BeansService } from "./beans-service";
 import { ActivatedRoute } from "@angular/router";
+import { Card } from "../card/card";
 
 @Component({ 
+    imports: [Card],
     templateUrl: './beans-list.html'
 })
 export class BeansList { 

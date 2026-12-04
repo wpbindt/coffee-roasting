@@ -1,6 +1,5 @@
-<section class="bg-surface border border-border rounded-card p-7">
+<card heading="Beans">
     <table class="w-full text-left border-collapse">
-        <caption class="mb-3 text-left text-2xl font-bold">Beans</caption>
         <tbody>
             @for (bean of beans(); track bean) {
                 <tr><td class="border-b border-border py-2">{{ bean }}</td></tr>
@@ -20,4 +19,4 @@
             <button class="rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
         </div>
     }
-</section>
+</card>
