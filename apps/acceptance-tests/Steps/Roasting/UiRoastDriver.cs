@@ -10,12 +10,13 @@ public sealed class UiRoastDriver(IPage page) : IRoastDriver
     {
         await OpenRoastsOf(roaster);
 
+        await page.GetByLabel("Add roast").ClickAsync();
         await page.GetByLabel("Duration").FillAsync(RoastDurationFormat.Format(duration));
         await page.GetByLabel("Heat").FillAsync(heat.ToString());
-
         await page.GetByLabel("Bean").SelectOptionAsync(new SelectOptionValue { Label = bean.Name });
-        await page.GetByRole(AriaRole.Button, new() { Name = "Add roast" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Save roast" }).ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await page.GetByRole(AriaRole.Cell, new() { Name = bean.Name }).First.WaitForAsync();
     }
 
     public async Task<IReadOnlyCollection<RoastDetails>> RoastsOf(RoasterContext roaster)

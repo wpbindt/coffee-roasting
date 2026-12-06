@@ -1,12 +1,12 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Roast, RoastsService } from './roasts-service';
 import { Bean, BeansService } from '../beans/beans-service';
-import { Card, NumberField, SelectField, SelectFieldOption, TextField } from '@coffee-roasting/generic-components';
+import { Card, Modal, NumberField, SelectField, SelectFieldOption, TextField } from '@coffee-roasting/generic-components';
 
 @Component({
   selector: 'app-roasts',
-  imports: [Card, TextField, NumberField, SelectField],
+  imports: [Card, Modal, TextField, NumberField, SelectField],
   templateUrl: './roasts.html',
 })
 export class Roasts {
@@ -14,6 +14,8 @@ export class Roasts {
   protected readonly beans = signal<Bean[]>([]);
   protected readonly beanOptions = computed<SelectFieldOption[]>(() =>
     this.beans().map((bean) => ({ value: bean.id, label: bean.name })));
+
+  private readonly modal = viewChild.required(Modal);
 
   private readonly roastsService = inject(RoastsService);
   private readonly beansService = inject(BeansService);
@@ -25,10 +27,17 @@ export class Roasts {
     this.loadBeans();
   }
 
-  protected async add(event: Event, duration: string, heat: number, beanId: string) {
-    event.preventDefault();
+  protected startAdding() {
+    this.modal().open();
+  }
 
+  protected cancelAdding() {
+    this.modal().close();
+  }
+
+  protected async saveRoast(duration: string, heat: number, beanId: string) {
     await this.roastsService.record(this.roasterId, duration, heat, beanId);
+    this.modal().close();
     await this.load();
   }
 

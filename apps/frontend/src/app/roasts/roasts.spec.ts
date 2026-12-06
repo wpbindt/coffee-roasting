@@ -38,13 +38,22 @@ describe('roasts', () => {
         return { id: `bean-${nextBeanId}`, name };
     }
 
-    async function recordRoast(duration: string, heat: string, beanName: string) {
+    async function startAddingRoast() {
+        await userEvent.click(await screen.findByRole('button', { name: 'Add roast' }));
+    }
+
+    async function fillInRoast(duration: string, heat: string, beanName: string) {
         await userEvent.type(await screen.findByRole('textbox', { name: 'Duration' }), duration);
         await userEvent.type(await screen.findByRole('spinbutton', { name: 'Heat' }), heat);
         await userEvent.selectOptions(
             await screen.findByRole('combobox', { name: 'Bean' }),
             await screen.findByRole('option', { name: beanName }));
-        await userEvent.click(await screen.findByRole('button', { name: 'Add roast' }));
+    }
+
+    async function recordRoast(duration: string, heat: string, beanName: string) {
+        await startAddingRoast();
+        await fillInRoast(duration, heat, beanName);
+        await userEvent.click(await screen.findByRole('button', { name: 'Save roast' }));
     }
 
     async function renderComponent(roasterId?: string): Promise<void> {
@@ -77,6 +86,7 @@ describe('roasts', () => {
         mockBeansService.getBeans = vi.fn(async () => [bean('Milky cake'), bean('Lemongrass')]);
 
         await renderComponent();
+        await startAddingRoast();
 
         const picker = await screen.findByRole('combobox', { name: 'Bean' });
         const options = within(picker).getAllByRole('option').map((option) => option.textContent?.trim());
@@ -93,5 +103,19 @@ describe('roasts', () => {
         expect(mockRoastsService.record).toHaveBeenCalledWith(
             '65ef9064-384e-47a3-869c-9485f8d00b17', '10:00', 5, milkyCake.id);
         await screen.findByRole('cell', { name: 'Milky cake' });
+        expect(screen.queryAllByRole('button', { name: 'Save roast' })).toEqual([]);
+    });
+
+    it('is able to cancel adding a roast', async () => {
+        mockBeansService.getBeans = vi.fn(async () => [bean('Milky cake')]);
+
+        await renderComponent();
+        await startAddingRoast();
+        await fillInRoast('10:00', '5', 'Milky cake');
+        await userEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
+
+        expect(mockRoastsService.record).not.toHaveBeenCalled();
+        expect(screen.queryAllByRole('button', { name: 'Save roast' })).toEqual([]);
+        expect(screen.queryAllByRole('cell', { name: 'Milky cake' })).toEqual([]);
     });
 });
