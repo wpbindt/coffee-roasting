@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { GuideService } from './guide-service';
-import { Card } from '@coffee-roasting/generic-components';
+import { Button, Card } from '@coffee-roasting/generic-components';
 
 @Component({
   selector: 'app-home',
-  imports: [Card],
+  imports: [Button, Card],
   templateUrl: './home.html',
 })
 export class Home {
@@ -14,5 +14,9 @@ export class Home {
     inject(GuideService)
       .guideUrl()
       .then((url) => this.guideUrl.set(url));
+  }
+
+  protected openGuide(url: string) {
+    window.location.href = url;
   }
 }

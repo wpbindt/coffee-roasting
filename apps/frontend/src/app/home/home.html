@@ -2,6 +2,6 @@
   <p class="text-muted mb-5">New to roasting? Start with the manufacturer's guide.</p>
 
   @if (guideUrl(); as url) {
-    <a class="inline-block bg-accent text-accent-ink px-4 py-2 rounded-card no-underline" [href]="url">Guide to coffee roasting</a>
+    <button kind="primary" (click)="openGuide(url)">Guide to coffee roasting</button>
   }
 </card>

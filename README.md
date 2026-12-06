@@ -101,7 +101,7 @@ Server.
 
 The feature files are the same either way; only the driver behind the steps
 changes. Be aware that the two drivers currently verify slightly different
-things: the UI driver checks for a link whose accessible name is "Guide to
+things: the UI driver checks for a button whose accessible name is "Guide to
 coffee roasting", while the backend driver can only check that `/guide` returns
 a URL, because the payload carries no name.
 

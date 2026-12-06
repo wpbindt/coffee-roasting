@@ -11,7 +11,7 @@ public sealed class UiGuideDriver(IPage page) : IGuideDriver
         await page.GotoAsync(FrontendUrl.Get(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
         return await page
-            .GetByRole(AriaRole.Link, new() { Name = "Guide to coffee roasting" })
+            .GetByRole(AriaRole.Button, new() { Name = "Guide to coffee roasting" })
             .CountAsync();
     }
 }
