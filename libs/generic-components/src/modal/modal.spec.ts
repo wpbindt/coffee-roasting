@@ -46,4 +46,26 @@ describe('modal', () => {
     const content = screen.queryByText('hi')
     expect(content).toBe(null);
   });
+
+  it.skip('destroys contents when closed', async () => {
+    await render(
+      `<modal #m="modal"><input type="text"/></modal>
+      <button (click)="m.open()">open modal</button>
+      <button (click)="m.close()">close modal</button>
+      `,
+      { imports: [ Modal ] },
+    );
+    const openButton = await screen.findByText('open modal');
+    await userEvent.click(openButton);
+
+    await userEvent.type(await screen.findByRole('textbox'), 'hi');
+
+    const closeButton = await screen.findByText('close modal');
+    await userEvent.click(closeButton);
+
+    await userEvent.click(openButton);
+
+    const input = await screen.findByRole('textbox') as HTMLInputElement;
+    expect(input.value).toBe('');
+  });
 });
