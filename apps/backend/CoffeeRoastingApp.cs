@@ -1,7 +1,7 @@
 using CoffeeRoasting.Backend.Api;
 using CoffeeRoasting.Roasting.Handlers;
 using CoffeeRoasting.Backend.Infrastructure;
-using CoffeeRoasting.Server;
+using CoffeeRoasting.Server.Communication.Http;
 
 namespace CoffeeRoasting.Backend.App;
 

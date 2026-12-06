@@ -1,4 +1,5 @@
-using CoffeeRoasting.Server;
+using CoffeeRoasting.Server.Communication.Http;
+using CoffeeRoasting.Server.Tenancy;
 
 namespace CoffeeRoasting.Backend.Infrastructure;
 

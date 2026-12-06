@@ -1,6 +1,7 @@
-namespace CoffeeRoasting.Server;
+namespace CoffeeRoasting.Server.Messaging;
 
 public interface IResponse {}
+
 public interface IRequest<TResponse> where TResponse : IResponse {}
 
 public interface IRequestHandler<TRequest, TResponse>

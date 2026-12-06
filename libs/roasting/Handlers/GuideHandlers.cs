@@ -1,4 +1,4 @@
-using CoffeeRoasting.Server;
+using CoffeeRoasting.Server.Messaging;
 
 namespace CoffeeRoasting.Roasting.Handlers;
 

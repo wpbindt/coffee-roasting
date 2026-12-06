@@ -1,9 +1,4 @@
-namespace CoffeeRoasting.Server;
-
-public static class TenantHeader
-{
-    public const string Name = "X-Tenant-Id";
-}
+namespace CoffeeRoasting.Server.Tenancy;
 
 public sealed class CurrentTenant<TTenant> where TTenant : notnull
 {

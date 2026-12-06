@@ -1,12 +1,8 @@
+using CoffeeRoasting.Server.Messaging;
+using CoffeeRoasting.Server.Tenancy;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace CoffeeRoasting.Server;
-
-public interface IServiceCommunicator<TTenant> where TTenant : notnull
-{
-    Task<TResponse> Send<TResponse>(TTenant tenant, IRequest<TResponse> request, CancellationToken cancellationToken)
-        where TResponse : IResponse;
-}
+namespace CoffeeRoasting.Server.Communication.InProcess;
 
 public sealed class InProcessServiceCommunicator<TTenant>(
     IServiceScopeFactory scopeFactory,

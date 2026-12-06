@@ -1,5 +1,5 @@
 using System.Net.Http.Json;
-using CoffeeRoasting.Server;
+using CoffeeRoasting.Server.Communication.Http;
 
 namespace CoffeeRoasting.AcceptanceTests.Support;
 

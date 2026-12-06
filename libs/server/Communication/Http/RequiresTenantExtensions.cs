@@ -1,10 +1,9 @@
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 
-namespace CoffeeRoasting.Server;
+namespace CoffeeRoasting.Server.Communication.Http;
 
-public static class RequiresTenantExtensions
+internal static class RequiresTenantExtensions
 {
     public static RouteHandlerBuilder RequiresTenant<TTenant>(this RouteHandlerBuilder builder)
     {

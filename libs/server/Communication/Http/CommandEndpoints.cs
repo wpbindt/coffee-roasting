@@ -1,7 +1,8 @@
+using CoffeeRoasting.Server.Messaging;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 
-namespace CoffeeRoasting.Server;
+namespace CoffeeRoasting.Server.Communication.Http;
 
 public static class CommandEndpoints
 {

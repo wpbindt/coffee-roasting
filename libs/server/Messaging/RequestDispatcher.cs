@@ -1,9 +1,4 @@
-using Microsoft.Extensions.DependencyInjection;
-
-namespace CoffeeRoasting.Server;
-
-public sealed class UnknownRequest()
-    : Exception("Unknown request");
+namespace CoffeeRoasting.Server.Messaging;
 
 public class RequestDispatcher
 {

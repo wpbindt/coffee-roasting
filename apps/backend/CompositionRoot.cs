@@ -4,7 +4,8 @@ using CoffeeRoasting.Roasting.Handlers;
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Clock;
 using CoffeeRoasting.Repository;
-using CoffeeRoasting.Server;
+using CoffeeRoasting.Server.Messaging;
+using CoffeeRoasting.Server.Tenancy;
 using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeRoasting.Backend;

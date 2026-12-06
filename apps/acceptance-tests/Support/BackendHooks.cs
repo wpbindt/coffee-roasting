@@ -1,7 +1,10 @@
 using CoffeeRoasting.Backend;
 using CoffeeRoasting.Backend.Infrastructure;
 using CoffeeRoasting.Clock;
-using CoffeeRoasting.Server;
+using CoffeeRoasting.Server.Communication;
+using CoffeeRoasting.Server.Communication.Http;
+using CoffeeRoasting.Server.Communication.InProcess;
+using CoffeeRoasting.Server.Messaging;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Reqnroll;

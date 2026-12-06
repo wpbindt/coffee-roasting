@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using CoffeeRoasting.AcceptanceTests.Support;
 using CoffeeRoasting.Roasting.Handlers;
-using CoffeeRoasting.Server;
+using CoffeeRoasting.Server.Communication;
 
 namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 

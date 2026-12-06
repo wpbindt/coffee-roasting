@@ -1,7 +1,9 @@
+using CoffeeRoasting.Server.Messaging;
+using CoffeeRoasting.Server.Tenancy;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
-namespace CoffeeRoasting.Server;
+namespace CoffeeRoasting.Server.Communication.InProcess;
 
 public class InProcessServiceCommunicatorTests
 {
@@ -150,68 +152,5 @@ public class InProcessServiceCommunicatorTests
             () => communicator.Send(1, new Refuse(), TestContext.Current.CancellationToken));
 
         Assert.Equal("not allowed", rejection.Message);
-    }
-}
-
-public sealed record Greet(string Name) : IRequest<GreetResponse>;
-
-public sealed record GreetResponse(string Greeting) : IResponse;
-
-public sealed class GreetHandler : IRequestHandler<Greet, GreetResponse>
-{
-    public Task<GreetResponse> Handle(Greet request, CancellationToken cancellationToken)
-    {
-        return Task.FromResult(new GreetResponse($"Hello {request.Name}"));
-    }
-}
-
-public sealed record Salute(string Name) : IRequest<SaluteResponse>;
-
-public sealed record SaluteResponse(string Salutation) : IResponse;
-
-public sealed class SalutationHandler : IRequestHandler<Salute, SaluteResponse>
-{
-    public Task<SaluteResponse> Handle(Salute request, CancellationToken cancellationToken)
-    {
-        return Task.FromResult(new SaluteResponse($"Greetings {request.Name}"));
-    }
-}
-
-public sealed record DependencyIsInjectedCommand() : IRequest<DependencyIsInjectedResponse>;
-public sealed record DependencyIsInjectedResponse(string expected) : IResponse;
-
-public sealed record Dependency(string expected);
-
-public sealed class DependencyIsInjectedHandler(Dependency dependency) : IRequestHandler<DependencyIsInjectedCommand, DependencyIsInjectedResponse>
-{
-    public async Task<DependencyIsInjectedResponse> Handle(DependencyIsInjectedCommand request, CancellationToken cancellationToken)
-    {
-        return new DependencyIsInjectedResponse(dependency.expected);
-    }
-}
-
-public sealed record ScopedDependencyCommand() : IRequest<ScopedDependencyResponse>;
-public sealed record ScopedDependencyResponse(ScopedDependency Dependency) : IResponse;
-
-public sealed class ScopedDependency
-{
-}
-
-public sealed class ScopedDependencyHandler(ScopedDependency dependency) : IRequestHandler<ScopedDependencyCommand, ScopedDependencyResponse>
-{
-    public Task<ScopedDependencyResponse> Handle(ScopedDependencyCommand request, CancellationToken cancellationToken)
-    {
-        return Task.FromResult(new ScopedDependencyResponse(dependency));
-    }
-}
-
-public sealed record Refuse() : IRequest<RefuseResponse>;
-public sealed record RefuseResponse() : IResponse;
-
-public sealed class RefusingHandler : IRequestHandler<Refuse, RefuseResponse>
-{
-    public Task<RefuseResponse> Handle(Refuse request, CancellationToken cancellationToken)
-    {
-        throw new ArgumentException("not allowed");
     }
 }

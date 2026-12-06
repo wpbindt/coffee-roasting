@@ -1,7 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
+using CoffeeRoasting.Server.Messaging;
 
-namespace CoffeeRoasting.Server;
+namespace CoffeeRoasting.Server.Communication.Http;
 
 public sealed class HttpServiceCommunicator<TTenant>(HttpClient backend) : IServiceCommunicator<TTenant>
     where TTenant : notnull
