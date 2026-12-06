@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/angular';
 
 import { Modal } from './modal';
@@ -20,5 +20,11 @@ describe('modal', () => {
     await screen.findByText('hi')
   });
 
-  it('does not render when closed')
+  it('does not render when closed', async () => {
+    await renderModal({ open: false, content: 'hi' });
+
+    const content = screen.queryByText('hi')
+
+    expect(content).toBe(null);
+  });
 });
