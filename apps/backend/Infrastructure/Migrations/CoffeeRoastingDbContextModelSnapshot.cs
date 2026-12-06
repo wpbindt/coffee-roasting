@@ -46,7 +46,7 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("BeanId")
+                    b.Property<Guid>("BeanId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<TimeSpan>("Duration")
@@ -97,7 +97,9 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                 {
                     b.HasOne("CoffeeRoasting.Roasting.Bean", null)
                         .WithMany()
-                        .HasForeignKey("BeanId");
+                        .HasForeignKey("BeanId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.HasOne("CoffeeRoasting.Roasting.Roaster", null)
                         .WithMany()

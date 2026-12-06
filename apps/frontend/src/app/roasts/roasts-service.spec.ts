@@ -40,13 +40,4 @@ describe('RoastsService', () => {
     const roasts = await service.roastsOf(roasterId);
     expect(roasts).toEqual([{ id: 'roast-1', duration: '10:00', heat: 5, beanId }]);
   });
-
-  it('records a roast without a bean', async () => {
-    const service = new RoastsService(backend);
-
-    await service.record(roasterId, '10:00', 5, '');
-
-    const roasts = await service.roastsOf(roasterId);
-    expect(roasts).toEqual([{ id: 'roast-1', duration: '10:00', heat: 5, beanId: undefined }]);
-  });
 });

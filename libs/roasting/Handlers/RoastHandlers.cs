@@ -5,7 +5,7 @@ using CoffeeRoasting.Server;
 namespace CoffeeRoasting.Roasting.Handlers;
 
 public sealed record AddRoastResponse() : IResponse;
-public sealed record AddRoast(TimeSpan Duration, int Heat, Guid? BeanId) : IRequest<AddRoastResponse>;
+public sealed record AddRoast(TimeSpan Duration, int Heat, Guid BeanId) : IRequest<AddRoastResponse>;
 
 
 public sealed class AddRoastHandler(
@@ -25,13 +25,11 @@ public sealed class AddRoastHandler(
     }
 
     // The repository is scoped to the roaster, so another roaster's bean is simply unknown.
-    private async Task EnsureBeanIsKnown(Guid? beanId)
+    private async Task EnsureBeanIsKnown(Guid beanId)
     {
-        if (beanId is null) return;
-
         try
         {
-            await beans.Get(beanId.Value);
+            await beans.Get(beanId);
         }
         catch (UnknownEntity)
         {
@@ -42,7 +40,7 @@ public sealed class AddRoastHandler(
 }
 
 
-public sealed record RoastDTO(Guid Id, TimeSpan Duration, int Heat, DateTimeOffset RoastedAt, Guid? BeanId);
+public sealed record RoastDTO(Guid Id, TimeSpan Duration, int Heat, DateTimeOffset RoastedAt, Guid BeanId);
 public sealed record GetRoastsResponse(List<RoastDTO> Roasts) : IResponse;
 public sealed record GetRoasts() : IRequest<GetRoastsResponse>;
 

@@ -5,7 +5,7 @@ export interface Roast {
   id: string;
   duration: string;
   heat: number;
-  beanId: string | undefined;
+  beanId: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -27,7 +27,7 @@ export class RoastsService {
     const roast = new AddRoast();
     roast.duration = toWireDuration(duration);
     roast.heat = heat;
-    roast.beanId = beanId === '' ? undefined : beanId;
+    roast.beanId = beanId;
 
     await this.api.addRoast(roasterId, roast);
   }

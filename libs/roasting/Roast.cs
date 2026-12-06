@@ -7,7 +7,7 @@ public sealed class Roast : HasId<Guid>, ITenantScoped<Guid>
     public const int MinimumHeat = 1;
     public const int MaximumHeat = 10;
 
-    public Roast(Guid id, TimeSpan duration, int heat, DateTimeOffset roastedAt, Guid? beanId)
+    public Roast(Guid id, TimeSpan duration, int heat, DateTimeOffset roastedAt, Guid beanId)
     {
         if (duration <= TimeSpan.Zero)
         {
@@ -34,5 +34,5 @@ public sealed class Roast : HasId<Guid>, ITenantScoped<Guid>
     public int Heat { get; private set; }
     public DateTimeOffset RoastedAt { get; private set; }
 
-    public Guid? BeanId { get; private set; }
+    public Guid BeanId { get; private set; }
 }

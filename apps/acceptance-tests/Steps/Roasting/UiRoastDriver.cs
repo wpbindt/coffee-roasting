@@ -6,18 +6,14 @@ namespace CoffeeRoasting.AcceptanceTests.Steps.Roasting;
 public sealed class UiRoastDriver(IPage page) : IRoastDriver
 {
 
-    public async Task AddRoast(RoasterContext roaster, TimeSpan duration, int heat, string? beanName)
+    public async Task AddRoast(RoasterContext roaster, TimeSpan duration, int heat, string beanName)
     {
         await OpenRoastsOf(roaster);
 
         await page.GetByLabel("Duration").FillAsync(RoastDurationFormat.Format(duration));
         await page.GetByLabel("Heat").FillAsync(heat.ToString());
 
-        if (beanName is not null)
-        {
-            await page.GetByLabel("Bean").SelectOptionAsync(new SelectOptionValue { Label = beanName });
-        }
-
+        await page.GetByLabel("Bean").SelectOptionAsync(new SelectOptionValue { Label = beanName });
         await page.GetByRole(AriaRole.Button, new() { Name = "Add roast" }).ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
     }
@@ -33,12 +29,11 @@ public sealed class UiRoastDriver(IPage page) : IRoastDriver
         for (var row = 0; row < await rows.CountAsync(); row++)
         {
             var cells = rows.Nth(row).GetByRole(AriaRole.Cell);
-            var beanName = await cells.Nth(2).InnerTextAsync();
             roasts.Add(new RoastDetails(
                 RoastDurationFormat.Parse(await cells.Nth(0).InnerTextAsync()),
                 int.Parse(await cells.Nth(1).InnerTextAsync()),
                 RoastedAt: null,
-                BeanName: string.IsNullOrEmpty(beanName) ? null : beanName));
+                BeanName: await cells.Nth(2).InnerTextAsync()));
         }
 
         return roasts;

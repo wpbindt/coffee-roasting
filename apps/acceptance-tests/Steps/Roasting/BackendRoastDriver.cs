@@ -6,9 +6,9 @@ namespace CoffeeRoasting.AcceptanceTests.Steps.Roasting;
 
 public sealed class BackendRoastDriver(IServiceCommunicator<Guid> backend) : IRoastDriver
 {
-    public async Task AddRoast(RoasterContext roaster, TimeSpan duration, int heat, string? beanName)
+    public async Task AddRoast(RoasterContext roaster, TimeSpan duration, int heat, string beanName)
     {
-        Guid? beanId = beanName is null ? null : await BeanIdOf(roaster, beanName);
+        var beanId = await BeanIdOf(roaster, beanName);
 
         try
         {
@@ -29,7 +29,7 @@ public sealed class BackendRoastDriver(IServiceCommunicator<Guid> backend) : IRo
                 roast.Duration,
                 roast.Heat,
                 roast.RoastedAt,
-                roast.BeanId is null ? null : beanNames[roast.BeanId.Value]))
+                beanNames[roast.BeanId]))
             .ToList();
     }
 

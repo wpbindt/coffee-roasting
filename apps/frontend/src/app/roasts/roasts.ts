@@ -12,10 +12,8 @@ import { Card, NumberField, SelectField, SelectFieldOption, TextField } from '@c
 export class Roasts {
   protected readonly roasts = signal<Roast[]>([]);
   protected readonly beans = signal<Bean[]>([]);
-  protected readonly beanOptions = computed<SelectFieldOption[]>(() => [
-    { value: '', label: 'No bean' },
-    ...this.beans().map((bean) => ({ value: bean.id, label: bean.name })),
-  ]);
+  protected readonly beanOptions = computed<SelectFieldOption[]>(() =>
+    this.beans().map((bean) => ({ value: bean.id, label: bean.name })));
 
   private readonly roastsService = inject(RoastsService);
   private readonly beansService = inject(BeansService);
