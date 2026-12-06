@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { Roast, RoastsService } from './roasts-service';
 import { Bean, BeansService } from '../beans/beans-service';
+import { CURRENT_ROASTER } from '../current-roaster';
 import { Button, Card, Modal, NumberField, SelectField, SelectFieldOption, TextField } from '@coffee-roasting/generic-components';
 
 @Component({
@@ -19,8 +19,7 @@ export class Roasts {
 
   private readonly roastsService = inject(RoastsService);
   private readonly beansService = inject(BeansService);
-  private readonly roasterId =
-    inject(ActivatedRoute).snapshot.paramMap.get('roasterId') ?? '';
+  private readonly roasterId = inject(CURRENT_ROASTER);
 
   constructor() {
     this.load();
@@ -35,7 +34,7 @@ export class Roasts {
   }
 
   protected async saveRoast(duration: string, heat: number, beanId: string) {
-    await this.roastsService.record(this.roasterId, duration, heat, beanId);
+    await this.roastsService.record(this.roasterId(), duration, heat, beanId);
     this.modal().close();
     await this.load();
   }
@@ -46,8 +45,8 @@ export class Roasts {
 
   private async load() {
     const [roasts, beans] = await Promise.all([
-      this.roastsService.roastsOf(this.roasterId),
-      this.beansService.getBeans(this.roasterId),
+      this.roastsService.roastsOf(this.roasterId()),
+      this.beansService.getBeans(this.roasterId()),
     ]);
     this.roasts.set(roasts);
     this.beans.set(beans);

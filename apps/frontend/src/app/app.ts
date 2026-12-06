@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Roaster, RoastersService } from './roasters/roasters-service';
+import { CurrentRoasterFromRoute } from './current-roaster-from-route';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterOutlet, CurrentRoasterFromRoute],
   templateUrl: './app.html',
 })
 export class App {

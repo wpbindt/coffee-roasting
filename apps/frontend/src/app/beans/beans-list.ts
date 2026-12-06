@@ -1,6 +1,6 @@
 import { Component, inject, signal, viewChild } from "@angular/core";
 import { Bean, BeansService } from "./beans-service";
-import { ActivatedRoute } from "@angular/router";
+import { CURRENT_ROASTER } from "../current-roaster";
 import { Button, Card, Modal, TextField } from "@coffee-roasting/generic-components";
 
 @Component({ 
@@ -12,14 +12,14 @@ export class BeansList {
     private readonly modal = viewChild.required(Modal);
 
     private readonly beansService = inject(BeansService);
-    private readonly roasterId = inject(ActivatedRoute).snapshot.paramMap.get('roasterId') ?? '';
+    private readonly roasterId = inject(CURRENT_ROASTER);
 
     constructor() {
         this.load();
     }
 
     async load() {
-        this.beans.set(await this.beansService.getBeans(this.roasterId));
+        this.beans.set(await this.beansService.getBeans(this.roasterId()));
     }
 
     startAdding() {
@@ -31,7 +31,7 @@ export class BeansList {
     }
     
     async saveBean(beanName: string) {
-        await this.beansService.addBean(this.roasterId, beanName);
+        await this.beansService.addBean(this.roasterId(), beanName);
         this.modal().close();
         await this.load();
     }

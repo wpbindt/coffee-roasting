@@ -1,12 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { signal } from '@angular/core';
 import { render, screen, within } from '@testing-library/angular';
 import { createMock } from '@testing-library/angular/vitest-utils';
 
 import { Roasts } from './roasts';
 import { Roast, RoastsService } from './roasts-service';
 import { Bean, BeansService } from '../beans/beans-service';
-import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import userEvent from '@testing-library/user-event';
+import { CURRENT_ROASTER } from '../current-roaster';
 
 describe('roasts', () => {
     let mockRoastsService: RoastsService;
@@ -70,12 +71,8 @@ describe('roasts', () => {
                         useValue: mockBeansService,
                     },
                     {
-                        provide: ActivatedRoute,
-                        useValue: {
-                            snapshot: {
-                                paramMap: convertToParamMap({ roasterId }),
-                            },
-                        },
+                        provide: CURRENT_ROASTER,
+                        useValue: signal(roasterId),
                     },
                 ]
             },
