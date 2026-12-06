@@ -5,7 +5,7 @@ import {
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { getBackendUrl } from './backend-url';
-import { BackendApiClient } from '@coffee-roasting/backend-api';
+import { BackendApiClient } from '@coffee-roasting/roasting-api';
 
 export const appConfig: ApplicationConfig = {
   providers: [

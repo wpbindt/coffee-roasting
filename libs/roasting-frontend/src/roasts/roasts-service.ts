@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AddRoast, BackendApiClient, GetRoasts } from '@coffee-roasting/backend-api';
+import { AddRoast, BackendApiClient, GetRoasts } from '@coffee-roasting/roasting-api';
 
 export interface Roast {
   id: string;

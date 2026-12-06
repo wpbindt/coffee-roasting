@@ -1,8 +1,8 @@
 {
-  "name": "backend-api",
+  "name": "roasting-api",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
-  "sourceRoot": "libs/backend-api/src",
+  "sourceRoot": "libs/roasting-api/src",
   "tags": [],
   "targets": {
     "generate-client": {
@@ -16,7 +16,7 @@
         }
       ],
       "outputs": [
-        "{workspaceRoot}/libs/backend-api/src/backend-api.ts"
+        "{workspaceRoot}/libs/roasting-api/src/roasting-api.ts"
       ],
       "cache": true,
       "options": {

@@ -51,7 +51,7 @@
       "dependsOn": [
         {
           "projects": [
-            "backend-api"
+            "roasting-api"
           ],
           "target": "generate-client"
         }
@@ -78,7 +78,7 @@
       "dependsOn": [
         {
           "projects": [
-            "backend-api"
+            "roasting-api"
           ],
           "target": "generate-client"
         }

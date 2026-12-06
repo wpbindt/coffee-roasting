@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BackendApiClient, GetGuide } from '@coffee-roasting/backend-api';
+import { BackendApiClient, GetGuide } from '@coffee-roasting/roasting-api';
 
 const EMPTY_ROASTER = '00000000-0000-0000-0000-000000000000';
 

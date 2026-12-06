@@ -60,4 +60,4 @@ obj/
 apps/backend/Backend.json
 
 # The typed backend client, generated from that document
-libs/backend-api/src/backend-api.ts
+libs/roasting-api/src/roasting-api.ts

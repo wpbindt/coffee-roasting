@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { AddBean, BackendApiClient, GetBeans } from "@coffee-roasting/backend-api";
+import { AddBean, BackendApiClient, GetBeans } from "@coffee-roasting/roasting-api";
 
 export interface Bean {
     id: string;

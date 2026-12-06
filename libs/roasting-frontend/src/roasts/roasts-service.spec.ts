@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import { RoastsService } from './roasts-service';
-import { AddRoast, AddRoastResponse, BackendApiClient, GetRoasts, GetRoastsResponse, RoastDTO } from '@coffee-roasting/backend-api';
+import { AddRoast, AddRoastResponse, BackendApiClient, GetRoasts, GetRoastsResponse, RoastDTO } from '@coffee-roasting/roasting-api';
 
 describe('RoastsService', () => {
   let backend: BackendApiClient;

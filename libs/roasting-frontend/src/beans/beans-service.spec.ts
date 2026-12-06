@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import { BeansService } from './beans-service';
-import { AddBean, AddBeanResponse, BackendApiClient, BeanDTO, GetBeans, GetBeansResponse } from '@coffee-roasting/backend-api';
+import { AddBean, AddBeanResponse, BackendApiClient, BeanDTO, GetBeans, GetBeansResponse } from '@coffee-roasting/roasting-api';
 
 describe('BeansService', () => {
   let backend: BackendApiClient;

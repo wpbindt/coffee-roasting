@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "generate:api-client": "nswag openapi2tsclient /input:apps/backend/Backend.json /output:libs/backend-api/src/backend-api.ts /template:Fetch /className:BackendApiClient /typeScriptVersion:5.0",
+    "generate:api-client": "nswag openapi2tsclient /input:apps/backend/Backend.json /output:libs/roasting-api/src/roasting-api.ts /template:Fetch /className:BackendApiClient /typeScriptVersion:5.0",
     "prepare": "git config core.hooksPath .githooks"
   },
   "private": true,
