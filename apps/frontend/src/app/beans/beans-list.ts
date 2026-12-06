@@ -1,15 +1,15 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, signal, viewChild } from "@angular/core";
 import { BeansService } from "./beans-service";
 import { ActivatedRoute } from "@angular/router";
-import { Card, TextField } from "@coffee-roasting/generic-components";
+import { Card, Modal, TextField } from "@coffee-roasting/generic-components";
 
 @Component({ 
-    imports: [Card, TextField],
+    imports: [Card, Modal, TextField],
     templateUrl: './beans-list.html'
 })
 export class BeansList { 
     public readonly beans = signal<string[]>([]);
-    private adding = signal<boolean>(false);
+    private readonly modal = viewChild.required(Modal);
 
     private readonly beansService = inject(BeansService);
     private readonly roasterId = inject(ActivatedRoute).snapshot.paramMap.get('roasterId') ?? '';
@@ -23,12 +23,12 @@ export class BeansList {
     }
 
     startAdding() {
-        this.adding.set(true);
+        this.modal().open();
     }
     
     async saveBean(beanName: string) {
         await this.beansService.addBean(this.roasterId, beanName);
-        this.adding.set(false);
+        this.modal().close();
         await this.load();
     }
 }

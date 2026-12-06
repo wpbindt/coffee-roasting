@@ -9,11 +9,13 @@
 
     <button class="mt-5 rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Add bean" (click)="startAdding()">Add bean</button>
 
-    @if (adding()) {
-        <div class="mt-4 flex flex-wrap items-end gap-4">
-            <text-field #beanNameInput inputId="bean-name" label="Bean name" />
+    <modal>
+        <ng-template>
+            <div class="mt-4 flex flex-wrap items-end gap-4">
+                <text-field #beanNameInput inputId="bean-name" label="Bean name" />
 
-            <button class="rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
-        </div>
-    }
+                <button class="rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
+            </div>
+        </ng-template>
+    </modal>
 </card>
