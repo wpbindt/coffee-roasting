@@ -109,4 +109,26 @@ describe('beans-list', () => {
         await screen.findByText('Milky cake');
         await screen.findByText('Caturai');
     });
+
+    it('is able to cancel adding a bean', async () => {
+        const savedBeans: string[] = [];
+        mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
+            return savedBeans;
+        });
+        mockBeansService.addBean = vi.fn(async (roasterId: string, beanName: string) => {
+            savedBeans.push(beanName);
+        });
+
+        await renderComponent();
+
+        const addBeanButton = await screen.findByRole('button', { name: 'Add bean' });
+        await userEvent.click(addBeanButton);
+        const beanNameField = await screen.findByRole('textbox', { name: 'Bean name' });
+        await userEvent.type(beanNameField, 'Milky cake');
+        const cancelButton = await screen.findByRole('button', { name: 'Cancel' });
+        await userEvent.click(cancelButton);
+
+        expect(screen.queryAllByRole('button', { name: 'Save bean' })).toEqual([]);
+        expect(screen.queryByText('Milky cake')).toBeNull();
+    });
 });

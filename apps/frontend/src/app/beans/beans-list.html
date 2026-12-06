@@ -11,11 +11,15 @@
 
     <modal>
         <ng-template>
-            <card heading="Add bean">
-                <div class="mt-4 flex flex-wrap items-end gap-4">
+            <card heading="Add bean" class="w-112 max-w-[calc(100vw_-_2rem)]">
+                <div class="mt-4 flex flex-col gap-4">
                     <text-field #beanNameInput inputId="bean-name" label="Bean name" />
 
-                    <button class="rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
+                    <div class="flex flex-wrap items-center justify-end gap-4">
+                        <button class="rounded-card border border-border px-4 py-2 font-medium" aria-label="Cancel" (click)="cancelAdding()">Cancel</button>
+
+                        <button class="rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
+                    </div>
                 </div>
             </card>
         </ng-template>

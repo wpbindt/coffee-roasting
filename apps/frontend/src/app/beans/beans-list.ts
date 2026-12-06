@@ -25,6 +25,10 @@ export class BeansList {
     startAdding() {
         this.modal().open();
     }
+
+    cancelAdding() {
+        this.modal().close();
+    }
     
     async saveBean(beanName: string) {
         await this.beansService.addBean(this.roasterId, beanName);
