@@ -1,3 +1,3 @@
 @if (!closed()) {
-    <ng-content />
+    <ng-container [ngTemplateOutlet]="content()" />
 }

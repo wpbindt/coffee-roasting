@@ -8,7 +8,7 @@ import { Modal } from './modal';
 describe('modal', () => {
   it('gets rendered closed', async () => {
     await render(
-      `<modal>hi</modal>`,
+      `<modal><ng-template>hi</ng-template></modal>`,
       { imports: [ Modal ] },
     );
 
@@ -19,7 +19,7 @@ describe('modal', () => {
 
   it('is able to be opened by clients', async () => {
     await render(
-      `<modal #m="modal">hi</modal><button (click)="m.open()">open modal</button>`,
+      `<modal #m="modal"><ng-template>hi</ng-template></modal><button (click)="m.open()">open modal</button>`,
       { imports: [ Modal ] },
     );
 
@@ -31,7 +31,7 @@ describe('modal', () => {
 
   it('is able to be closed by clients', async () => {
     await render(
-      `<modal #m="modal">hi</modal>
+      `<modal #m="modal"><ng-template>hi</ng-template></modal>
       <button (click)="m.open()">open modal</button>
       <button (click)="m.close()">close modal</button>
       `,
@@ -47,9 +47,9 @@ describe('modal', () => {
     expect(content).toBe(null);
   });
 
-  it.skip('destroys contents when closed', async () => {
+  it('destroys contents when closed', async () => {
     await render(
-      `<modal #m="modal"><input type="text"/></modal>
+      `<modal #m="modal"><ng-template><input type="text"/></ng-template></modal>
       <button (click)="m.open()">open modal</button>
       <button (click)="m.close()">close modal</button>
       `,
