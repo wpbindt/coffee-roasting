@@ -26,6 +26,24 @@ describe('modal', () => {
     const button = await screen.findByText('open modal');
     await userEvent.click(button);
 
-    const content = screen.findByText('hi');
+    screen.findByText('hi');
+  });
+
+  it('is able to be closed by clients', async () => {
+    await render(
+      `<modal #m="modal">hi</modal>
+      <button (click)="m.open()">open modal</button>
+      <button (click)="m.close()">close modal</button>
+      `,
+      { imports: [ Modal ] },
+    );
+    const openButton = await screen.findByText('open modal');
+    await userEvent.click(openButton);
+
+    const closeButton = await screen.findByText('close modal');
+    await userEvent.click(closeButton);
+
+    const content = screen.queryByText('hi')
+    expect(content).toBe(null);
   });
 });

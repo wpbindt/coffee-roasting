@@ -11,4 +11,8 @@ export class Modal {
     public open() {
         this.closed.set(false);
     }
+
+    public close() {
+        this.closed.set(true);
+    }
 }
