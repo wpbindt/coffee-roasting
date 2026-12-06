@@ -6,8 +6,10 @@
   --color-ink: #f3ece6;
   --color-muted: #a99a8e;
   --color-accent: #d9955f;
+  --color-accent-hover: #e8ad7f;
   --color-accent-ink: #191512;
   --color-border: #382f28;
+  --color-border-hover: #574a3f;
   --radius-card: 12px;
 }
 
