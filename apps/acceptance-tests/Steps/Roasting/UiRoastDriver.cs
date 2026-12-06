@@ -40,8 +40,16 @@ public sealed class UiRoastDriver(IPage page) : IRoastDriver
         return roasts;
     }
 
-    private async Task OpenRoastsOf(RoasterContext roaster) =>
+    private async Task OpenRoastsOf(RoasterContext roaster)
+    {
         await page.GotoAsync(
-            $"{FrontendUrl.Get()}/roasters/{roaster.Id}/roasts",
+            $"{FrontendUrl.Get()}",
             new() { WaitUntil = WaitUntilState.NetworkIdle });
+
+        var roasterSelector = page.GetByRole(AriaRole.Combobox, new() { Name = "Roaster" });
+        await roasterSelector.SelectOptionAsync(roaster.Id.ToString());
+        var roastsLink = page.GetByRole(AriaRole.Link, new() { Name = "Roasts page" });
+        await roastsLink.ClickAsync();
+        await page.GetByLabel("Add roast").WaitForAsync();
+    }
 }

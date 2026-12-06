@@ -15,6 +15,11 @@
   @if (selectedRoasterId(); as roasterId) {
     <a
       class="text-ink no-underline hover:text-accent"
+      [routerLink]="['/roasters', roasterId, 'roasts']"
+      >Roasts page</a
+    >
+    <a
+      class="text-ink no-underline hover:text-accent"
       [routerLink]="['/roasters', roasterId, 'beans']"
       >Beans page</a
     >

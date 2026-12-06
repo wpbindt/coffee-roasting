@@ -7,6 +7,7 @@ import { Roast, RoastsService } from './roasts-service';
 import { Bean, BeansService } from '../beans/beans-service';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import userEvent from '@testing-library/user-event';
+import { of } from 'rxjs';
 
 describe('roasts', () => {
     let mockRoastsService: RoastsService;
@@ -72,9 +73,7 @@ describe('roasts', () => {
                     {
                         provide: ActivatedRoute,
                         useValue: {
-                            snapshot: {
-                                paramMap: convertToParamMap({ roasterId }),
-                            },
+                            paramMap: of(convertToParamMap({ roasterId })),
                         },
                     },
                 ]

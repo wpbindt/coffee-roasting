@@ -1,49 +1,51 @@
 <card heading="Roasts">
   <p class="text-muted mb-5">Record what you roasted and how hot you ran it.</p>
 
-  <table class="w-full text-left border-collapse">
-    <caption>Recorded roasts</caption>
-    <thead>
-      <tr>
-        <th class="border-b border-border py-2" scope="col">Duration</th>
-        <th class="border-b border-border py-2" scope="col">Heat</th>
-        <th class="border-b border-border py-2" scope="col">Bean</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (roast of roasts(); track roast.id) {
+  @if (loaded()) {
+    <table class="w-full text-left border-collapse">
+      <caption>Recorded roasts</caption>
+      <thead>
         <tr>
-          <td class="border-b border-border py-2">{{ roast.duration }}</td>
-          <td class="border-b border-border py-2">{{ roast.heat }}</td>
-          <td class="border-b border-border py-2">{{ beanNameOf(roast) }}</td>
+          <th class="border-b border-border py-2" scope="col">Duration</th>
+          <th class="border-b border-border py-2" scope="col">Heat</th>
+          <th class="border-b border-border py-2" scope="col">Bean</th>
         </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        @for (roast of roasts(); track roast.id) {
+          <tr>
+            <td class="border-b border-border py-2">{{ roast.duration }}</td>
+            <td class="border-b border-border py-2">{{ roast.heat }}</td>
+            <td class="border-b border-border py-2">{{ beanNameOf(roast) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
 
-  @if (roasts().length === 0) {
-    <p class="text-muted italic">No roasts recorded yet.</p>
-  }
+    @if (roasts().length === 0) {
+      <p class="text-muted italic">No roasts recorded yet.</p>
+    }
 
-  <button kind="primary" class="mt-5" aria-label="Add roast" (click)="startAdding()">Add roast</button>
+    <button kind="primary" class="mt-5" aria-label="Add roast" (click)="startAdding()">Add roast</button>
 
-  <modal>
-    <ng-template>
-      <card heading="Add roast" class="w-112 max-w-[calc(100vw_-_2rem)]">
-        <div class="mt-4 flex flex-col gap-4">
-          <text-field #durationInput inputId="duration" label="Duration" placeholder="10:00" />
+    <modal>
+      <ng-template>
+        <card heading="Add roast" class="w-112 max-w-[calc(100vw_-_2rem)]">
+          <div class="mt-4 flex flex-col gap-4">
+            <text-field #durationInput inputId="duration" label="Duration" placeholder="10:00" />
 
-          <number-field #heatInput inputId="heat" label="Heat" [min]="1" [max]="10" />
+            <number-field #heatInput inputId="heat" label="Heat" [min]="1" [max]="10" />
 
-          <select-field #beanInput inputId="bean" label="Bean" [options]="beanOptions()" />
+            <select-field #beanInput inputId="bean" label="Bean" [options]="beanOptions()" />
 
-          <div class="flex flex-wrap items-center justify-end gap-4">
-            <button kind="secondary" aria-label="Cancel" (click)="cancelAdding()">Cancel</button>
+            <div class="flex flex-wrap items-center justify-end gap-4">
+              <button kind="secondary" aria-label="Cancel" (click)="cancelAdding()">Cancel</button>
 
-            <button kind="primary" aria-label="Save roast" (click)="saveRoast(durationInput.value, heatInput.value, beanInput.value)">Save roast</button>
+              <button kind="primary" aria-label="Save roast" (click)="saveRoast(durationInput.value, heatInput.value, beanInput.value)">Save roast</button>
+            </div>
           </div>
-        </div>
-      </card>
-    </ng-template>
-  </modal>
+        </card>
+      </ng-template>
+    </modal>
+  }
 </card>
