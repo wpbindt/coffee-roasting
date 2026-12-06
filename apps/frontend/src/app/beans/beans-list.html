@@ -7,7 +7,7 @@
         </tbody>
     </table>
 
-    <button class="mt-5 rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Add bean" (click)="startAdding()">Add bean</button>
+    <button kind="primary" class="mt-5" aria-label="Add bean" (click)="startAdding()">Add bean</button>
 
     <modal>
         <ng-template>
@@ -16,9 +16,9 @@
                     <text-field #beanNameInput inputId="bean-name" label="Bean name" />
 
                     <div class="flex flex-wrap items-center justify-end gap-4">
-                        <button class="rounded-card border border-border px-4 py-2 font-medium" aria-label="Cancel" (click)="cancelAdding()">Cancel</button>
+                        <button kind="secondary" aria-label="Cancel" (click)="cancelAdding()">Cancel</button>
 
-                        <button class="rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
+                        <button kind="primary" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
                     </div>
                 </div>
             </card>

@@ -2,11 +2,11 @@ import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Roast, RoastsService } from './roasts-service';
 import { Bean, BeansService } from '../beans/beans-service';
-import { Card, Modal, NumberField, SelectField, SelectFieldOption, TextField } from '@coffee-roasting/generic-components';
+import { Button, Card, Modal, NumberField, SelectField, SelectFieldOption, TextField } from '@coffee-roasting/generic-components';
 
 @Component({
   selector: 'app-roasts',
-  imports: [Card, Modal, TextField, NumberField, SelectField],
+  imports: [Button, Card, Modal, TextField, NumberField, SelectField],
   templateUrl: './roasts.html',
 })
 export class Roasts {

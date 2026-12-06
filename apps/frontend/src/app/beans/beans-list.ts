@@ -1,10 +1,10 @@
 import { Component, inject, signal, viewChild } from "@angular/core";
 import { Bean, BeansService } from "./beans-service";
 import { ActivatedRoute } from "@angular/router";
-import { Card, Modal, TextField } from "@coffee-roasting/generic-components";
+import { Button, Card, Modal, TextField } from "@coffee-roasting/generic-components";
 
 @Component({ 
-    imports: [Card, Modal, TextField],
+    imports: [Button, Card, Modal, TextField],
     templateUrl: './beans-list.html'
 })
 export class BeansList { 

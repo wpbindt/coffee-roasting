@@ -1,3 +1,5 @@
+export { Button } from './button/button';
+export type { ButtonKind } from './button/button';
 export { Card } from './card/card';
 export { Modal } from './modal/modal';
 export { NumberField } from './number-field/number-field';
