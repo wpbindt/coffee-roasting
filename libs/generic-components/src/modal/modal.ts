@@ -5,5 +5,4 @@ import { Component, input, signal } from "@angular/core";
     templateUrl: './modal.html',
 })
 export class Modal {
-    public readonly open = input.required<string>()
 }
