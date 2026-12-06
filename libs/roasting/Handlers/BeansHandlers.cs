@@ -5,7 +5,8 @@ using CoffeeRoasting.Server;
 namespace CoffeeRoasting.Roasting.Handlers;
 
 
-public sealed record GetBeansResponse(ImmutableList<string> Beans) : IResponse;
+public sealed record BeanDTO(Guid Id, string Name);
+public sealed record GetBeansResponse(ImmutableList<BeanDTO> Beans) : IResponse;
 public sealed record GetBeans() : IRequest<GetBeansResponse>;
 
 public sealed class GetBeansHandler(
@@ -17,7 +18,7 @@ public sealed class GetBeansHandler(
     var beans = await repository.All()!;
     return new GetBeansResponse(
       beans
-        .Select(bean => bean.Name)
+        .Select(bean => new BeanDTO(bean.Id, bean.Name))
         .ToImmutableList()
     );
   }

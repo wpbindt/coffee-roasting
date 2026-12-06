@@ -1,10 +1,12 @@
 <card heading="Roasts">
   <p class="text-muted mb-5">Record what you roasted and how hot you ran it.</p>
 
-  <form class="flex flex-wrap items-end gap-4 mb-6" (submit)="add($event, durationInput.value, heatInput.value)">
+  <form class="flex flex-wrap items-end gap-4 mb-6" (submit)="add($event, durationInput.value, heatInput.value, beanInput.value)">
     <text-field #durationInput inputId="duration" label="Duration" placeholder="10:00" />
 
     <number-field #heatInput inputId="heat" label="Heat" [min]="1" [max]="10" />
+
+    <select-field #beanInput inputId="bean" label="Bean" [options]="beanOptions()" />
 
     <button class="inline-block bg-accent text-accent-ink px-4 py-2 rounded-card no-underline" type="submit">Add roast</button>
   </form>
@@ -15,6 +17,7 @@
       <tr>
         <th class="border-b border-border py-2" scope="col">Duration</th>
         <th class="border-b border-border py-2" scope="col">Heat</th>
+        <th class="border-b border-border py-2" scope="col">Bean</th>
       </tr>
     </thead>
     <tbody>
@@ -22,6 +25,7 @@
         <tr>
           <td class="border-b border-border py-2">{{ roast.duration }}</td>
           <td class="border-b border-border py-2">{{ roast.heat }}</td>
+          <td class="border-b border-border py-2">{{ beanNameOf(roast) }}</td>
         </tr>
       }
     </tbody>

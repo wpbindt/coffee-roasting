@@ -1,17 +1,17 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import { BeansService } from './beans-service';
-import { AddBean, AddBeanResponse, BackendApiClient, GetBeans, GetBeansResponse } from '../../generated/backend-api';
+import { AddBean, AddBeanResponse, BackendApiClient, BeanDTO, GetBeans, GetBeansResponse } from '../../generated/backend-api';
 
 describe('BeansService', () => {
   let backend: BackendApiClient;
-  let expectedBeans: string[];
+  let expectedBeans: BeanDTO[];
 
   beforeEach(() => {
         backend = new BackendApiClient();
         expectedBeans = [];
 
         async function addBean(x_Tenant_Id: string, body: AddBean): Promise<AddBeanResponse> {
-            expectedBeans.push(body.beanName);
+            expectedBeans.push(new BeanDTO({ id: `bean-${expectedBeans.length + 1}`, name: body.beanName }));
             return new AddBeanResponse();
         }
 
@@ -43,6 +43,6 @@ describe('BeansService', () => {
     await service.addBean(roasterId, 'Milky cake');
 
     const response = await service.getBeans(roasterId);
-    expect(response).toEqual(['Milky cake']);
+    expect(response).toEqual([{ id: 'bean-1', name: 'Milky cake' }]);
   });
 });

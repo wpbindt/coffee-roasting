@@ -1,5 +1,5 @@
 import { Component, inject, signal, viewChild } from "@angular/core";
-import { BeansService } from "./beans-service";
+import { Bean, BeansService } from "./beans-service";
 import { ActivatedRoute } from "@angular/router";
 import { Card, Modal, TextField } from "@coffee-roasting/generic-components";
 
@@ -8,7 +8,7 @@ import { Card, Modal, TextField } from "@coffee-roasting/generic-components";
     templateUrl: './beans-list.html'
 })
 export class BeansList { 
-    public readonly beans = signal<string[]>([]);
+    public readonly beans = signal<Bean[]>([]);
     private readonly modal = viewChild.required(Modal);
 
     private readonly beansService = inject(BeansService);

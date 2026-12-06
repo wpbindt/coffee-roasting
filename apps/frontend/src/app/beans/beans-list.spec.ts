@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/angular';
 import { createMock } from '@testing-library/angular/vitest-utils';
 
 import { BeansList } from './beans-list';
-import { BeansService } from './beans-service';
+import { Bean, BeansService } from './beans-service';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import userEvent from '@testing-library/user-event';
 
@@ -13,6 +13,13 @@ describe('beans-list', () => {
     beforeEach(async () => {
         mockBeansService = createMock(BeansService);
     });
+
+    let nextBeanId = 0;
+
+    function bean(name: string): Bean {
+        nextBeanId += 1;
+        return { id: `bean-${nextBeanId}`, name };
+    }
 
     async function addBean(beanName: string) {
         const addBeanButton = await screen.findByRole('button', { name: 'Add bean' });
@@ -46,7 +53,7 @@ describe('beans-list', () => {
     }
 
     it('renders "Beans"', async () => {
-        mockBeansService.getBeans = vi.fn(async () => ['Milky cake', 'Colombian express']);
+        mockBeansService.getBeans = vi.fn(async () => [bean('Milky cake'), bean('Colombian express')]);
 
         await renderComponent();
 
@@ -54,7 +61,7 @@ describe('beans-list', () => {
     });
 
     it('renders Beans', async () => {
-        mockBeansService.getBeans = vi.fn(async () => ['Milky cake', 'Colombian express']);
+        mockBeansService.getBeans = vi.fn(async () => [bean('Milky cake'), bean('Colombian express')]);
 
         await renderComponent();
 
@@ -66,9 +73,9 @@ describe('beans-list', () => {
         const roaster1 = '322b5fed-932d-4fdc-982c-6f1b4355da78';
         mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
             if (roasterId === roaster1) {
-                return ['Kenya'];
+                return [bean('Kenya')];
             }
-            return ['Milky cake', 'Colombian express'];
+            return [bean('Milky cake'), bean('Colombian express')];
         });
 
         await renderComponent(roaster1);
@@ -78,12 +85,12 @@ describe('beans-list', () => {
     });
 
     it('has an add bean button', async () => {
-        const savedBeans: string[] = [];
+        const savedBeans: Bean[] = [];
         mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
             return savedBeans;
         });
         mockBeansService.addBean = vi.fn(async (roasterId: string, beanName: string) => {
-            savedBeans.push(beanName);
+            savedBeans.push(bean(beanName));
         });
 
         await renderComponent();
@@ -94,12 +101,12 @@ describe('beans-list', () => {
     });
 
     it('is able to save two beans', async () => {
-        const savedBeans: string[] = [];
+        const savedBeans: Bean[] = [];
         mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
             return savedBeans;
         });
         mockBeansService.addBean = vi.fn(async (roasterId: string, beanName: string) => {
-            savedBeans.push(beanName);
+            savedBeans.push(bean(beanName));
         });
 
         await renderComponent();
@@ -111,12 +118,12 @@ describe('beans-list', () => {
     });
 
     it('is able to cancel adding a bean', async () => {
-        const savedBeans: string[] = [];
+        const savedBeans: Bean[] = [];
         mockBeansService.getBeans = vi.fn(async (roasterId: string) => {
             return savedBeans;
         });
         mockBeansService.addBean = vi.fn(async (roasterId: string, beanName: string) => {
-            savedBeans.push(beanName);
+            savedBeans.push(bean(beanName));
         });
 
         await renderComponent();

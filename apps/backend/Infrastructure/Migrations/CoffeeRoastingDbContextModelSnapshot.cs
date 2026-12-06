@@ -17,7 +17,7 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -46,6 +46,9 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("BeanId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<TimeSpan>("Duration")
                         .HasColumnType("time");
 
@@ -59,6 +62,8 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BeanId");
 
                     b.HasIndex("TenantId");
 
@@ -90,6 +95,10 @@ namespace CoffeeRoasting.Backend.Infrastructure.Migrations
 
             modelBuilder.Entity("CoffeeRoasting.Roasting.Roast", b =>
                 {
+                    b.HasOne("CoffeeRoasting.Roasting.Bean", null)
+                        .WithMany()
+                        .HasForeignKey("BeanId");
+
                     b.HasOne("CoffeeRoasting.Roasting.Roaster", null)
                         .WithMany()
                         .HasForeignKey("TenantId")

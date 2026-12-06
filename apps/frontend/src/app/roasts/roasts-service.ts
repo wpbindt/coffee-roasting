@@ -5,6 +5,7 @@ export interface Roast {
   id: string;
   duration: string;
   heat: number;
+  beanId: string | undefined;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -18,13 +19,15 @@ export class RoastsService {
       id: roast.id,
       duration: fromWireDuration(roast.duration),
       heat: roast.heat,
+      beanId: roast.beanId,
     }));
   }
 
-  async record(roasterId: string, duration: string, heat: number): Promise<void> {
+  async record(roasterId: string, duration: string, heat: number, beanId: string): Promise<void> {
     const roast = new AddRoast();
     roast.duration = toWireDuration(duration);
     roast.heat = heat;
+    roast.beanId = beanId === '' ? undefined : beanId;
 
     await this.api.addRoast(roasterId, roast);
   }

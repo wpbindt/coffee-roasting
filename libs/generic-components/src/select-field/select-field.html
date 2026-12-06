@@ -1,0 +1,11 @@
+<label [for]="inputId()" class="text-muted">{{ label() }}</label>
+
+<select
+  #inputEl
+  [id]="inputId()"
+  class="rounded border border-border bg-surface px-2 py-1 text-ink"
+>
+  @for (option of options(); track option.value) {
+    <option [value]="option.value">{{ option.label }}</option>
+  }
+</select>

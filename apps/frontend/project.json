@@ -105,7 +105,9 @@
       },
       "inputs": [
         "{workspaceRoot}/apps/backend/**/*.cs",
-        "{workspaceRoot}/apps/backend/**/*.csproj"
+        "{workspaceRoot}/apps/backend/**/*.csproj",
+        "{workspaceRoot}/libs/**/*.cs",
+        "{workspaceRoot}/libs/**/*.csproj"
       ]
     },
     "watch": {
