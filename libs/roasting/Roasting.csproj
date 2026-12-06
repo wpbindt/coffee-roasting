@@ -13,9 +13,9 @@
        with the first test. -->
 
   <ItemGroup>
-    <ProjectReference Include="../clock/Clock.csproj" />
-    <ProjectReference Include="../repository/Repository.csproj" />
-    <ProjectReference Include="../server/Server.csproj" />
+    <ProjectReference Include="../technical/clock/Clock.csproj" />
+    <ProjectReference Include="../technical/repository/Repository.csproj" />
+    <ProjectReference Include="../technical/server/Server.csproj" />
   </ItemGroup>
 
 </Project>
