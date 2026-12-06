@@ -8,9 +8,9 @@ namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 public sealed class BeansStepDefinitions(IBeansDriver beans)
 {
     [When("{string} adds a bean called {string}")]
-    public async Task RoasterAddsABeanCalled(RoasterContext roaster, string beanName)
+    public async Task RoasterAddsABeanCalled(RoasterContext roaster, BeanContext bean)
     {
-        await beans.AddBean(roaster, beanName);
+        await beans.AddBean(roaster, bean);
     }
 
     [Then("{string} sees the following beans:")]

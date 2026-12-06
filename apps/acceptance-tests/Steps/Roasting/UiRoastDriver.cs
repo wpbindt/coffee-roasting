@@ -6,14 +6,14 @@ namespace CoffeeRoasting.AcceptanceTests.Steps.Roasting;
 public sealed class UiRoastDriver(IPage page) : IRoastDriver
 {
 
-    public async Task AddRoast(RoasterContext roaster, TimeSpan duration, int heat, string beanName)
+    public async Task AddRoast(RoasterContext roaster, TimeSpan duration, int heat, BeanContext bean)
     {
         await OpenRoastsOf(roaster);
 
         await page.GetByLabel("Duration").FillAsync(RoastDurationFormat.Format(duration));
         await page.GetByLabel("Heat").FillAsync(heat.ToString());
 
-        await page.GetByLabel("Bean").SelectOptionAsync(new SelectOptionValue { Label = beanName });
+        await page.GetByLabel("Bean").SelectOptionAsync(new SelectOptionValue { Label = bean.Name });
         await page.GetByRole(AriaRole.Button, new() { Name = "Add roast" }).ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
     }

@@ -24,7 +24,7 @@ public sealed class GetBeansHandler(
   }
 }
 
-public sealed record AddBeanResponse() : IResponse;
+public sealed record AddBeanResponse(Guid Id, string Name) : IResponse;
 public sealed record AddBean(string BeanName) : IRequest<AddBeanResponse>;
 
 public sealed class AddBeanHandler(
@@ -37,6 +37,6 @@ public sealed class AddBeanHandler(
     var bean = new Bean(Guid.NewGuid(), request.BeanName);
     repository.Add(bean);
     await uow.Commit(cancellationToken);
-    return new AddBeanResponse();
+    return new AddBeanResponse(bean.Id, bean.Name);
   }
 }

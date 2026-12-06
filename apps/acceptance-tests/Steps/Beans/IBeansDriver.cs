@@ -7,5 +7,5 @@ public interface IBeansDriver
 {
     Task<ImmutableList<string>> GetBeans(RoasterContext roaster);
 
-    Task AddBean(RoasterContext roaster, string beanName);
+    Task AddBean(RoasterContext roaster, BeanContext bean);
 }

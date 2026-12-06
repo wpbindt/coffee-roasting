@@ -14,8 +14,8 @@ public sealed class BackendBeansDriver(IServiceCommunicator<Guid> backend) : IBe
             .ToImmutableList();
     }
 
-    public async Task AddBean(RoasterContext roaster, string beanName)
+    public async Task AddBean(RoasterContext roaster, BeanContext bean)
     {
-        await backend.Send(roaster.Id, new AddBean(beanName), CancellationToken.None);
+        bean.Id = (await backend.Send(roaster.Id, new AddBean(bean.Name), CancellationToken.None)).Id;
     }
 }

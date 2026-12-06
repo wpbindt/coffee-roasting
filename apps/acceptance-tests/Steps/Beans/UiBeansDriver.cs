@@ -6,16 +6,16 @@ namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 
 public sealed class UiBeansDriver(IPage page) : IBeansDriver
 {
-  public async Task AddBean(RoasterContext roaster, string beanName)
+  public async Task AddBean(RoasterContext roaster, BeanContext bean)
   {
     await GoToBeansPage(roaster);
     await page.GetByLabel("Add bean").ClickAsync();
     var beanNameInput = page.GetByRole(AriaRole.Textbox, new () { Name = "Bean name" });
-    await beanNameInput.FillAsync(beanName);
+    await beanNameInput.FillAsync(bean.Name);
     var saveButton = page.GetByRole(AriaRole.Button, new () { Name = "Save bean" });
     await saveButton.ClickAsync();
     await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-    await page.GetByRole(AriaRole.Cell, new () { Name = beanName }).First.WaitForAsync();
+    await page.GetByRole(AriaRole.Cell, new () { Name = bean.Name }).First.WaitForAsync();
   }
 
   public async Task<ImmutableList<string>> GetBeans(RoasterContext roaster)
