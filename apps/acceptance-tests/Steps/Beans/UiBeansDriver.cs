@@ -47,7 +47,9 @@ public sealed class UiBeansDriver(IPage page) : IBeansDriver
         var roasterSelector = page.GetByRole(AriaRole.Combobox, new() { Name = "Roaster" });
         await roasterSelector.SelectOptionAsync(roaster.Id.ToString());
         var beansLink = page.GetByRole(AriaRole.Link, new() { Name = "Beans page" });
-        await beansLink.ClickAsync();
+        await page.RunAndWaitForResponseAsync(
+            async () => await beansLink.ClickAsync(),
+            response => response.Url.Contains("GetBeans"));
         await page.GetByLabel("Add bean").WaitForAsync();
     }
 }
