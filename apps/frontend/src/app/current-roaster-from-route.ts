@@ -1,7 +1,7 @@
 import { Directive, Signal, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import { CURRENT_ROASTER } from './current-roaster';
+import { CURRENT_ROASTER } from '@coffee-roasting/roasting-frontend';
 
 @Directive({
   selector: 'router-outlet[currentRoaster]',

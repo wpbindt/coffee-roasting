@@ -1,0 +1,34 @@
+{
+  "name": "backend-api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/backend-api/src",
+  "tags": [],
+  "targets": {
+    "generate-client": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        {
+          "projects": [
+            "backend"
+          ],
+          "target": "build"
+        }
+      ],
+      "outputs": [
+        "{workspaceRoot}/libs/backend-api/src/backend-api.ts"
+      ],
+      "cache": true,
+      "options": {
+        "cwd": "{workspaceRoot}",
+        "command": "pnpm generate:api-client"
+      },
+      "inputs": [
+        "{workspaceRoot}/apps/backend/**/*.cs",
+        "{workspaceRoot}/apps/backend/**/*.csproj",
+        "{workspaceRoot}/libs/**/*.cs",
+        "{workspaceRoot}/libs/**/*.csproj"
+      ]
+    }
+  }
+}

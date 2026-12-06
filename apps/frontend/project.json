@@ -8,7 +8,9 @@
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/frontend",
@@ -20,7 +22,9 @@
             "input": "apps/frontend/public"
           }
         ],
-        "styles": ["apps/frontend/src/styles.css"]
+        "styles": [
+          "apps/frontend/src/styles.css"
+        ]
       },
       "configurations": {
         "production": {
@@ -44,7 +48,14 @@
           "sourceMap": true
         }
       },
-      "dependsOn": ["generate-api-client"]
+      "dependsOn": [
+        {
+          "projects": [
+            "backend-api"
+          ],
+          "target": "generate-client"
+        }
+      ]
     },
     "serve": {
       "continuous": true,
@@ -64,51 +75,29 @@
       "options": {
         "port": 4200
       },
-      "dependsOn": ["generate-api-client"]
+      "dependsOn": [
+        {
+          "projects": [
+            "backend-api"
+          ],
+          "target": "generate-client"
+        }
+      ]
     },
     "serve-static": {
       "continuous": true,
       "readyWhen": {
         "signal": true
       },
-      "dependsOn": ["build"],
+      "dependsOn": [
+        "build"
+      ],
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "frontend:build",
         "staticFilePath": "dist/apps/frontend/browser",
         "spa": true
       }
-    },
-    "test": {
-      "executor": "@angular/build:unit-test",
-      "options": {
-        "buildTarget": "frontend:build:development",
-        "tsConfig": "apps/frontend/tsconfig.spec.json",
-        "runnerConfig": "apps/frontend/vitest.config.mts",
-        "watch": false
-      },
-      "dependsOn": ["generate-api-client"]
-    },
-    "generate-api-client": {
-      "executor": "nx:run-commands",
-      "dependsOn": [
-        {
-          "projects": ["backend"],
-          "target": "build"
-        }
-      ],
-      "outputs": ["{workspaceRoot}/apps/frontend/src/generated/backend-api.ts"],
-      "cache": true,
-      "options": {
-        "cwd": "{workspaceRoot}",
-        "command": "pnpm generate:api-client"
-      },
-      "inputs": [
-        "{workspaceRoot}/apps/backend/**/*.cs",
-        "{workspaceRoot}/apps/backend/**/*.csproj",
-        "{workspaceRoot}/libs/**/*.cs",
-        "{workspaceRoot}/libs/**/*.csproj"
-      ]
     },
     "watch": {
       "continuous": true,

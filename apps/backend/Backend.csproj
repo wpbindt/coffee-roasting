@@ -31,10 +31,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../libs/technical/clock/Clock.csproj" />
-    <ProjectReference Include="../../libs/technical/repository/Repository.csproj" />
+    <ProjectReference Include="../../libs/application-agnostic/clock/Clock.csproj" />
+    <ProjectReference Include="../../libs/application-agnostic/repository/Repository.csproj" />
     <ProjectReference Include="../../libs/roasting/Roasting.csproj" />
-    <ProjectReference Include="../../libs/technical/server/Server.csproj" />
+    <ProjectReference Include="../../libs/application-agnostic/server/Server.csproj" />
   </ItemGroup>
 
 </Project>

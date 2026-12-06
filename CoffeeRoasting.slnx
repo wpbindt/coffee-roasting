@@ -7,16 +7,16 @@
     <Project Path="apps/backend/Backend.csproj" />
   </Folder>
   <Folder Name="/libs/" />
-  <Folder Name="/libs/technical/clock/">
-    <Project Path="libs/technical/clock/Clock.csproj" />
+  <Folder Name="/libs/application-agnostic/clock/">
+    <Project Path="libs/application-agnostic/clock/Clock.csproj" />
   </Folder>
-  <Folder Name="/libs/technical/repository/">
-    <Project Path="libs/technical/repository/Repository.csproj" />
+  <Folder Name="/libs/application-agnostic/repository/">
+    <Project Path="libs/application-agnostic/repository/Repository.csproj" />
   </Folder>
   <Folder Name="/libs/roasting/">
     <Project Path="libs/roasting/Roasting.csproj" />
   </Folder>
-  <Folder Name="/libs/technical/server/">
-    <Project Path="libs/technical/server/Server.csproj" />
+  <Folder Name="/libs/application-agnostic/server/">
+    <Project Path="libs/application-agnostic/server/Server.csproj" />
   </Folder>
 </Solution>

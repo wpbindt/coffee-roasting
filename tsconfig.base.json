@@ -16,7 +16,13 @@
     "strict": false,
     "paths": {
       "@coffee-roasting/generic-components": [
-        "./libs/technical/generic-components/src/index.ts"
+        "./libs/application-agnostic/generic-components/src/index.ts"
+      ],
+      "@coffee-roasting/backend-api": [
+        "./libs/backend-api/src/index.ts"
+      ],
+      "@coffee-roasting/roasting-frontend": [
+        "./libs/roasting-frontend/src/index.ts"
       ]
     }
   },

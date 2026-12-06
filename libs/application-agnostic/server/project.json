@@ -1,7 +1,7 @@
 {
-  "name": "repository",
+  "name": "server",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
-  "sourceRoot": "libs/technical/repository",
+  "sourceRoot": "libs/application-agnostic/server",
   "tags": []
 }
