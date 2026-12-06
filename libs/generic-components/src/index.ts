@@ -1,3 +1,4 @@
 export { Card } from './card/card';
-export { TextField } from './text-field/text-field';
+export { Modal } from './modal/modal';
 export { NumberField } from './number-field/number-field';
+export { TextField } from './text-field/text-field';

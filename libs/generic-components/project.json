@@ -3,5 +3,16 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/generic-components/src",
-  "tags": []
+  "tags": [],
+  "targets": {
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "buildTarget": "frontend:build:development",
+        "tsConfig": "libs/generic-components/tsconfig.spec.json",
+        "runnerConfig": "libs/generic-components/vitest.config.mts",
+        "watch": false
+      }
+    }
+  }
 }
