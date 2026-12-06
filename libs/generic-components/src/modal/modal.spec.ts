@@ -14,7 +14,7 @@ async function renderModal(
 }
 
 describe('modal', () => {
-  it.skip('renders when open', async () => {
+  it('renders when open', async () => {
     await renderModal({ open: true, content: 'hi' });
 
     await screen.findByText('hi')
