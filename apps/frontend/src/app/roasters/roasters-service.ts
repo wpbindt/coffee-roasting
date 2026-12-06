@@ -6,8 +6,6 @@ export interface Roaster {
   name: string;
 }
 
-// Roasters are the tenants, so listing them is the one call that is not made
-// on behalf of a roaster.
 const noRoaster = '00000000-0000-0000-0000-000000000000';
 
 @Injectable({ providedIn: 'root' })

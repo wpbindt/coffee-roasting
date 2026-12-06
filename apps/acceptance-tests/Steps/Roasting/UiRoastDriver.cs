@@ -50,8 +50,6 @@ public sealed class UiRoastDriver(IPage page) : IRoastDriver
         await roasterSelector.SelectOptionAsync(roaster.Id.ToString());
         var roastsLink = page.GetByRole(AriaRole.Link, new() { Name = "Roasts page" });
 
-        // The page names the bean each roast used, so both requests have to land
-        // before it is worth reading.
         var roastsLoaded = page.WaitForResponseAsync(response => response.Url.Contains("GetRoasts"));
         var beansLoaded = page.WaitForResponseAsync(response => response.Url.Contains("GetBeans"));
         await roastsLink.ClickAsync();

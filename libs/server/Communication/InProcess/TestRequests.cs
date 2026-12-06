@@ -2,9 +2,6 @@ using CoffeeRoasting.Server.Messaging;
 
 namespace CoffeeRoasting.Server.Communication.InProcess;
 
-// Fixtures for the communicator tests. Grouped in one file rather than split
-// per type: they are scaffolding, not API, and are internal for that reason.
-
 internal sealed record Greet(string Name) : IRequest<GreetResponse>;
 
 internal sealed record GreetResponse(string Greeting) : IResponse;

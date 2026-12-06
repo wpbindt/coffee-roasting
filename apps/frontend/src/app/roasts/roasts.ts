@@ -44,8 +44,6 @@ export class Roasts {
     return this.beans().find((bean) => bean.id === roast.beanId)?.name ?? '';
   }
 
-  // A roast only renders a bean name once its bean is known, so the two are
-  // loaded together.
   private async load() {
     const [roasts, beans] = await Promise.all([
       this.roastsService.roastsOf(this.roasterId),
