@@ -11,11 +11,13 @@
 
     <modal>
         <ng-template>
-            <div class="mt-4 flex flex-wrap items-end gap-4">
-                <text-field #beanNameInput inputId="bean-name" label="Bean name" />
+            <card heading="Add bean">
+                <div class="mt-4 flex flex-wrap items-end gap-4">
+                    <text-field #beanNameInput inputId="bean-name" label="Bean name" />
 
-                <button class="rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
-            </div>
+                    <button class="rounded-card bg-accent px-4 py-2 font-medium text-accent-ink" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
+                </div>
+            </card>
         </ng-template>
     </modal>
 </card>

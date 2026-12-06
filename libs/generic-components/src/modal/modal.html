@@ -1,3 +1,7 @@
 @if (!closed()) {
-    <ng-container [ngTemplateOutlet]="content()" />
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-bg/70 backdrop-blur-sm">
+        <div class="max-h-full overflow-y-auto">
+            <ng-container [ngTemplateOutlet]="content()" />
+        </div>
+    </div>
 }
