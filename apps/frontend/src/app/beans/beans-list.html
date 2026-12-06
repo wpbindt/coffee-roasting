@@ -1,27 +1,29 @@
 <card heading="Beans">
-    <table class="w-full text-left border-collapse">
-        <tbody>
-            @for (bean of beans(); track bean.id) {
-                <tr><td class="border-b border-border py-2">{{ bean.name }}</td></tr>
-            }
-        </tbody>
-    </table>
+    @if (loaded()) {
+        <table class="w-full text-left border-collapse">
+            <tbody>
+                @for (bean of beans(); track bean.id) {
+                    <tr><td class="border-b border-border py-2">{{ bean.name }}</td></tr>
+                }
+            </tbody>
+        </table>
 
-    <button kind="primary" class="mt-5" aria-label="Add bean" (click)="startAdding()">Add bean</button>
+        <button kind="primary" class="mt-5" aria-label="Add bean" (click)="startAdding()">Add bean</button>
 
-    <modal>
-        <ng-template>
-            <card heading="Add bean" class="w-112 max-w-[calc(100vw_-_2rem)]">
-                <div class="mt-4 flex flex-col gap-4">
-                    <text-field #beanNameInput inputId="bean-name" label="Bean name" />
+        <modal>
+            <ng-template>
+                <card heading="Add bean" class="w-112 max-w-[calc(100vw_-_2rem)]">
+                    <div class="mt-4 flex flex-col gap-4">
+                        <text-field #beanNameInput inputId="bean-name" label="Bean name" />
 
-                    <div class="flex flex-wrap items-center justify-end gap-4">
-                        <button kind="secondary" aria-label="Cancel" (click)="cancelAdding()">Cancel</button>
+                        <div class="flex flex-wrap items-center justify-end gap-4">
+                            <button kind="secondary" aria-label="Cancel" (click)="cancelAdding()">Cancel</button>
 
-                        <button kind="primary" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
+                            <button kind="primary" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
+                        </div>
                     </div>
-                </div>
-            </card>
-        </ng-template>
-    </modal>
+                </card>
+            </ng-template>
+        </modal>
+    }
 </card>

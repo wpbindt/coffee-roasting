@@ -1,5 +1,24 @@
-<header class="border-b border-border bg-surface">
-  <a class="inline-block px-5 py-4 font-bold text-ink no-underline" routerLink="/">Coffee Roasting</a>
+<header class="flex flex-wrap items-center gap-5 border-b border-border bg-surface px-5 py-4">
+  <a class="font-bold text-ink no-underline" routerLink="/">Coffee Roasting</a>
+
+  <label for="roaster" class="text-muted">Roaster</label>
+  <select
+    id="roaster"
+    class="rounded border border-border bg-surface px-2 py-1 text-ink"
+    (change)="selectRoaster($any($event.target).value)"
+  >
+    @for (roaster of roasters(); track roaster.id) {
+      <option [value]="roaster.id">{{ roaster.name }}</option>
+    }
+  </select>
+
+  @if (selectedRoasterId(); as roasterId) {
+    <a
+      class="text-ink no-underline hover:text-accent"
+      [routerLink]="['/roasters', roasterId, 'beans']"
+      >Beans page</a
+    >
+  }
 </header>
 
 <main class="max-w-2xl mx-auto px-5 pt-8 pb-16">

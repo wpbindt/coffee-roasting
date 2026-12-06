@@ -40,8 +40,14 @@ public sealed class UiBeansDriver(IPage page) : IBeansDriver
   private async Task GoToBeansPage(RoasterContext roaster)
     {
         await page.GotoAsync(
-            $"{FrontendUrl.Get()}/roasters/{roaster.Id}/beans",
+            $"{FrontendUrl.Get()}",
             new () { WaitUntil = WaitUntilState.NetworkIdle }
         );
+
+        var roasterSelector = page.GetByRole(AriaRole.Combobox, new() { Name = "Roaster" });
+        await roasterSelector.SelectOptionAsync(roaster.Id.ToString());
+        var beansLink = page.GetByRole(AriaRole.Link, new() { Name = "Beans page" });
+        await beansLink.ClickAsync();
+        await page.GetByLabel("Add bean").WaitForAsync();
     }
 }
