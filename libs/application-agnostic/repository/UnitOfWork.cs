@@ -1,5 +1,7 @@
 namespace CoffeeRoasting.Repository;
 
+public class AlreadyCommitted : Exception;
+
 public interface IEntityTables<TTenantId>
 where TTenantId : notnull
 {
@@ -14,6 +16,7 @@ public sealed class UnitOfWork<TTenantId>(IEntityTables<TTenantId> tables)
 where TTenantId : notnull
 {
     readonly Dictionary<Type, object> repositories = new();
+    bool committed;
 
     public IRepository<TEntityId, TEntity> Repository<TEntityId, TEntity>()
     where TEntityId : notnull
@@ -30,6 +33,9 @@ where TTenantId : notnull
 
     public async Task Commit(CancellationToken cancellationToken)
     {
+        if (committed) throw new AlreadyCommitted();
+        committed = true;
+
         foreach (var repository in Pending()) await repository.Flush();
         await tables.Save(cancellationToken);
     }
