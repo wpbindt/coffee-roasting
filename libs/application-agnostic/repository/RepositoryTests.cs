@@ -84,6 +84,20 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     }
 
     [Fact]
+    public async Task ItDoesNotListEntitiesTwiceAfterCommitting()
+    {
+        var unitOfWork = Open(TenantA);
+        var repository = RepositoryFor<TPlatformEntity>(unitOfWork);
+
+        repository.Add(PlatformEntity(9));
+        await unitOfWork.Commit(CancellationToken.None);
+
+        var entities = await repository.All();
+
+        Assert.Equal([9], entities.Select(entity => entity.Id));
+    }
+
+    [Fact]
     public async Task ItPromisesNoParticularOrder()
     {
         var insertionOrder = Enumerable.Range(1, 20).Reverse().ToList();

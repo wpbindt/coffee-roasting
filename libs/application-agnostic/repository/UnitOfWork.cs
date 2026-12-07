@@ -32,7 +32,6 @@ where TTenantId : notnull
     {
         foreach (var repository in Pending()) await repository.Flush();
         await tables.Save(cancellationToken);
-        foreach (var repository in Pending()) repository.Discard();
     }
 
     IEnumerable<IPendingChanges> Pending()

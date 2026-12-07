@@ -12,7 +12,6 @@ where TEntity : class, HasId<TEntityId>
 interface IPendingChanges
 {
     Task Flush();
-    void Discard();
 }
 
 public sealed class Repository<TEntityId, TEntity>(IEntityTable<TEntityId, TEntity> table)
@@ -47,10 +46,5 @@ where TEntity : class, HasId<TEntityId>
     Task IPendingChanges.Flush()
     {
         return table.Insert(pending.Values.ToList());
-    }
-
-    void IPendingChanges.Discard()
-    {
-        pending.Clear();
     }
 }
