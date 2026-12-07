@@ -3,13 +3,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeRoasting.Repository;
 
-public class EFUoWAdapter<TTenantId>(DbContext context, TTenantId tenant)
-    : IUnitOfWork<TTenantId>, IEntitySource
+public class EFUoWAdapter<TTenantId>(DbContext context, TTenantId tenant) : IUnitOfWork<TTenantId>
 where TTenantId : notnull
 {
     public const string TenantProperty = "TenantId";
 
-    async Task<TEntity?> IEntitySource.Find<TEntityId, TEntity>(TEntityId id)
+    public async Task<TEntity?> Find<TEntityId, TEntity>(TEntityId id)
+    where TEntityId : notnull
     where TEntity : class
     {
         var entity = await context.Set<TEntity>().FindAsync(id);
@@ -17,7 +17,7 @@ where TTenantId : notnull
         return BelongsToTenant(entity) ? entity : null;
     }
 
-    async Task<IReadOnlyList<TEntity>> IEntitySource.All<TEntity>()
+    public async Task<IReadOnlyList<TEntity>> All<TEntity>() where TEntity : class
     {
         var query = context.Set<TEntity>().AsQueryable();
         if (IsTenantScoped<TEntity>()) query = query.Where(OwnedByTenant<TEntity>());
@@ -41,7 +41,7 @@ where TTenantId : notnull
             Expression.Equal(owner, Expression.Constant(tenant, typeof(TTenantId))), entity);
     }
 
-    void IEntitySource.Track<TEntity>(TEntity entity)
+    public void Track<TEntity>(TEntity entity) where TEntity : class
     {
         var entry = context.Add(entity);
         if (IsTenantScoped<TEntity>()) entry.Property<TTenantId>(TenantProperty).CurrentValue = tenant;

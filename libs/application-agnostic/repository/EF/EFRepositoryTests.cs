@@ -25,7 +25,7 @@ public class EFRepositoryTests
 
     protected override IRepository<int, TEntity> RepositoryFor<TEntity>(EFUoWAdapter<Guid> unitOfWork)
     {
-        return new EFRepository<int, TEntity>(unitOfWork);
+        return new EFRepository<Guid, int, TEntity>(unitOfWork);
     }
 
     protected override EFTestEntity PlatformEntity(int id)

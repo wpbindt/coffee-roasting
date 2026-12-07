@@ -24,7 +24,6 @@ public sealed class AddRoastHandler(
             return new AddRoastResponse();
     }
 
-    // The repository is scoped to the roaster, so another roaster's bean is simply unknown.
     private async Task EnsureBeanIsKnown(Guid beanId)
     {
         try

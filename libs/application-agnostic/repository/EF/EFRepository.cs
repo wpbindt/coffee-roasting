@@ -1,19 +1,10 @@
 namespace CoffeeRoasting.Repository;
 
-public interface IEntitySource
-{
-    Task<TEntity?> Find<TEntityId, TEntity>(TEntityId id)
-    where TEntityId : notnull
-    where TEntity : class, HasId<TEntityId>;
-
-    Task<IReadOnlyList<TEntity>> All<TEntity>() where TEntity : class;
-
-    void Track<TEntity>(TEntity entity) where TEntity : class;
-}
-
-public sealed class EFRepository<TEntityId, TEntity>(IEntitySource entities) : IRepository<TEntityId, TEntity>
-where TEntity : class, HasId<TEntityId>
+public sealed class EFRepository<TTenantId, TEntityId, TEntity>(EFUoWAdapter<TTenantId> entities)
+    : IRepository<TEntityId, TEntity>
+where TTenantId : notnull
 where TEntityId : notnull
+where TEntity : class, HasId<TEntityId>
 {
     public async Task<TEntity> Get(TEntityId id)
     {

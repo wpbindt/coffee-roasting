@@ -121,10 +121,10 @@ public static class CompositionRoot
             provider.GetRequiredService<EFUoWAdapter<Guid>>());
 
         services.AddScoped<IRepository<Guid, Roaster>>(provider =>
-            new EFRepository<Guid, Roaster>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
+            new EFRepository<Guid, Guid, Roaster>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
         services.AddScoped<IRepository<Guid, Roast>>(provider =>
-            new EFRepository<Guid, Roast>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
+            new EFRepository<Guid, Guid, Roast>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
         services.AddScoped<IRepository<Guid, Bean>>(provider =>
-            new EFRepository<Guid, Bean>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
+            new EFRepository<Guid, Guid, Bean>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
     }
 }
