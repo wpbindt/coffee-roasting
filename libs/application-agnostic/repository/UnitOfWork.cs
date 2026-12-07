@@ -1,23 +1,16 @@
 namespace CoffeeRoasting.Repository;
 
-public interface IUnitOfWork<TTenantId> : IDisposable
+public interface IEntityTables<TTenantId>
 where TTenantId : notnull
 {
-    IRepository<TEntityId, TEntity> Repository<TEntityId, TEntity>()
+    IEntityTable<TEntityId, TEntity> Table<TEntityId, TEntity>()
     where TEntityId : notnull
     where TEntity : class, HasId<TEntityId>;
 
-    Task Commit(CancellationToken cancellationToken);
+    Task Save(CancellationToken cancellationToken);
 }
 
-public interface IUnitOfWork<TSelf, TTenantId> : IUnitOfWork<TTenantId>
-where TSelf : IUnitOfWork<TSelf, TTenantId>
-where TTenantId : notnull
-{
-    static abstract TSelf Open(TTenantId tenant);
-}
-
-public abstract class UnitOfWork<TTenantId> : IUnitOfWork<TTenantId>
+public sealed class UnitOfWork<TTenantId>(IEntityTables<TTenantId> tables) : IDisposable
 where TTenantId : notnull
 {
     readonly Dictionary<Type, object> repositories = new();
@@ -28,23 +21,17 @@ where TTenantId : notnull
     {
         if (!repositories.TryGetValue(typeof(TEntity), out var repository))
         {
-            repository = new Repository<TEntityId, TEntity>(Table<TEntityId, TEntity>());
+            repository = new Repository<TEntityId, TEntity>(tables.Table<TEntityId, TEntity>());
             repositories.Add(typeof(TEntity), repository);
         }
 
         return (IRepository<TEntityId, TEntity>)repository;
     }
 
-    protected abstract IEntityTable<TEntityId, TEntity> Table<TEntityId, TEntity>()
-    where TEntityId : notnull
-    where TEntity : class, HasId<TEntityId>;
-
-    protected abstract Task Save(CancellationToken cancellationToken);
-
     public async Task Commit(CancellationToken cancellationToken)
     {
         foreach (var repository in Pending()) await repository.Flush();
-        await Save(cancellationToken);
+        await tables.Save(cancellationToken);
         Discard();
     }
 

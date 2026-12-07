@@ -99,16 +99,16 @@ public static class CompositionRoot
     where TEntity : class, HasId<Guid>
     {
         services.AddScoped<IRepository<Guid, TEntity>>(provider =>
-            provider.GetRequiredService<IUnitOfWork<Guid>>().Repository<Guid, TEntity>());
+            provider.GetRequiredService<UnitOfWork<Guid>>().Repository<Guid, TEntity>());
     }
 
     private static void AddInMemoryPersistence(this IServiceCollection services)
     {
         services.AddSingleton<InMemoryDatabase>();
 
-        services.AddScoped<IUnitOfWork<Guid>>(provider => new InMemoryUoW<Guid>(
+        services.AddScoped(provider => new UnitOfWork<Guid>(new InMemoryStore<Guid>(
             provider.GetRequiredService<InMemoryDatabase>(),
-            provider.GetRequiredService<CurrentTenant<Guid>>().Tenant));
+            provider.GetRequiredService<CurrentTenant<Guid>>().Tenant)));
     }
 
     private static void AddSqlServerPersistence(this IServiceCollection services, IConfiguration configuration)
@@ -116,8 +116,8 @@ public static class CompositionRoot
         services.AddDbContext<CoffeeRoastingDbContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("CoffeeRoasting")));
 
-        services.AddScoped<IUnitOfWork<Guid>>(provider => new EFUoWAdapter<Guid>(
+        services.AddScoped(provider => new UnitOfWork<Guid>(new EFStore<Guid>(
             provider.GetRequiredService<CoffeeRoastingDbContext>(),
-            provider.GetRequiredService<CurrentTenant<Guid>>().Tenant));
+            provider.GetRequiredService<CurrentTenant<Guid>>().Tenant)));
     }
 }

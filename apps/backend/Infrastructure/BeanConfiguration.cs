@@ -14,7 +14,7 @@ internal sealed class BeanConfiguration : IEntityTypeConfiguration<Bean>
         bean.Property(r => r.Id).ValueGeneratedNever();
         bean.Property(r => r.Name).IsRequired();
 
-        bean.Property<Guid>(EFUoWAdapter<Guid>.TenantProperty);
-        bean.HasOne<Roaster>().WithMany().HasForeignKey(EFUoWAdapter<Guid>.TenantProperty).IsRequired();
+        bean.Property<Guid>(EFStore<Guid>.TenantProperty);
+        bean.HasOne<Roaster>().WithMany().HasForeignKey(EFStore<Guid>.TenantProperty).IsRequired();
     }
 }

@@ -2,8 +2,7 @@ using Xunit;
 
 namespace CoffeeRoasting.Repository;
 
-public abstract class RepositoryTests<TUnitOfWork, TTenantId, TPlatformEntity, TTenantScopedEntity>
-where TUnitOfWork : IUnitOfWork<TTenantId>
+public abstract class RepositoryTests<TTenantId, TPlatformEntity, TTenantScopedEntity>
 where TTenantId : notnull
 where TPlatformEntity : class, HasId<int>
 where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
@@ -11,9 +10,9 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     protected abstract TTenantId TenantA { get; }
     protected abstract TTenantId TenantB { get; }
 
-    protected abstract TUnitOfWork Open(TTenantId tenant);
+    protected abstract UnitOfWork<TTenantId> Open(TTenantId tenant);
 
-    static IRepository<int, TEntity> RepositoryFor<TEntity>(TUnitOfWork unitOfWork)
+    static IRepository<int, TEntity> RepositoryFor<TEntity>(UnitOfWork<TTenantId> unitOfWork)
     where TEntity : class, HasId<int>
     {
         return unitOfWork.Repository<int, TEntity>();

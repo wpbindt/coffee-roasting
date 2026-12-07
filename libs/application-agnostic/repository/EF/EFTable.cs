@@ -29,7 +29,7 @@ where TEntity : class, HasId<TEntityId>
         foreach (var entity in entities)
         {
             var entry = context.Add(entity);
-            if (IsTenantScoped) entry.Property<TTenantId>(EFUoWAdapter<TTenantId>.TenantProperty).CurrentValue = tenant;
+            if (IsTenantScoped) entry.Property<TTenantId>(EFStore<TTenantId>.TenantProperty).CurrentValue = tenant;
         }
 
         return Task.CompletedTask;
@@ -43,7 +43,7 @@ where TEntity : class, HasId<TEntityId>
             nameof(EF.Property),
             [typeof(TTenantId)],
             entity,
-            Expression.Constant(EFUoWAdapter<TTenantId>.TenantProperty));
+            Expression.Constant(EFStore<TTenantId>.TenantProperty));
 
         return Expression.Lambda<Func<TEntity, bool>>(
             Expression.Equal(owner, Expression.Constant(tenant, typeof(TTenantId))), entity);
@@ -52,7 +52,7 @@ where TEntity : class, HasId<TEntityId>
     bool BelongsToTenant(TEntity entity)
     {
         if (!IsTenantScoped) return true;
-        var owner = context.Entry(entity).Property<TTenantId>(EFUoWAdapter<TTenantId>.TenantProperty).CurrentValue;
+        var owner = context.Entry(entity).Property<TTenantId>(EFStore<TTenantId>.TenantProperty).CurrentValue;
         return EqualityComparer<TTenantId>.Default.Equals(owner, tenant);
     }
 

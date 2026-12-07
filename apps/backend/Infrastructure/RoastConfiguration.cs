@@ -21,7 +21,7 @@ internal sealed class RoastConfiguration : IEntityTypeConfiguration<Roast>
         roast.HasOne<Bean>().WithMany().HasForeignKey(r => r.BeanId)
              .IsRequired().OnDelete(DeleteBehavior.Restrict);
 
-        roast.Property<Guid>(EFUoWAdapter<Guid>.TenantProperty);
-        roast.HasOne<Roaster>().WithMany().HasForeignKey(EFUoWAdapter<Guid>.TenantProperty).IsRequired();
+        roast.Property<Guid>(EFStore<Guid>.TenantProperty);
+        roast.HasOne<Roaster>().WithMany().HasForeignKey(EFStore<Guid>.TenantProperty).IsRequired();
     }
 }

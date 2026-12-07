@@ -29,7 +29,7 @@ public sealed record AddBean(string BeanName) : IRequest<AddBeanResponse>;
 
 public sealed class AddBeanHandler(
   IRepository<Guid, Bean> repository,
-  IUnitOfWork<Guid> uow
+  UnitOfWork<Guid> uow
 ) : IRequestHandler<AddBean, AddBeanResponse>
 {
   public async Task<AddBeanResponse> Handle(AddBean request, CancellationToken cancellationToken)

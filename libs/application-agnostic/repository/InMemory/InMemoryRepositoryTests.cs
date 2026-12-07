@@ -1,16 +1,16 @@
 namespace CoffeeRoasting.Repository;
 
 public class InMemoryRepositoryTests
-    : RepositoryTests<InMemoryUoW<string>, string, TestEntity, TenantScopedTestEntity>
+    : RepositoryTests<string, TestEntity, TenantScopedTestEntity>
 {
     readonly InMemoryDatabase database = new();
 
     protected override string TenantA => "tenant-a";
     protected override string TenantB => "tenant-b";
 
-    protected override InMemoryUoW<string> Open(string tenant)
+    protected override UnitOfWork<string> Open(string tenant)
     {
-        return new InMemoryUoW<string>(database, tenant);
+        return new UnitOfWork<string>(new InMemoryStore<string>(database, tenant));
     }
 
     protected override TestEntity PlatformEntity(int id)

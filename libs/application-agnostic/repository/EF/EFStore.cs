@@ -2,17 +2,19 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeRoasting.Repository;
 
-public class EFUoWAdapter<TTenantId>(DbContext context, TTenantId tenant) : UnitOfWork<TTenantId>
+public sealed class EFStore<TTenantId>(DbContext context, TTenantId tenant) : IEntityTables<TTenantId>
 where TTenantId : notnull
 {
     public const string TenantProperty = "TenantId";
 
-    protected override IEntityTable<TEntityId, TEntity> Table<TEntityId, TEntity>()
+    public IEntityTable<TEntityId, TEntity> Table<TEntityId, TEntity>()
+    where TEntityId : notnull
+    where TEntity : class, HasId<TEntityId>
     {
         return new EFTable<TTenantId, TEntityId, TEntity>(context, tenant);
     }
 
-    protected override Task Save(CancellationToken cancellationToken)
+    public Task Save(CancellationToken cancellationToken)
     {
         return context.SaveChangesAsync(cancellationToken);
     }

@@ -9,7 +9,7 @@ public sealed record AddRoasterResponse(Guid Id, string Name) : IResponse;
 
 public sealed class AddRoasterHandler(
     IRepository<Guid, Roaster> roasters,
-    IUnitOfWork<Guid> uow
+    UnitOfWork<Guid> uow
 ) : IRequestHandler<AddRoaster, AddRoasterResponse>
 {
     public async Task<AddRoasterResponse> Handle(AddRoaster request, CancellationToken cancellationToken)

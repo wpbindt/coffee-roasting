@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 namespace CoffeeRoasting.Repository;
 
 public class EFRepositoryTests
-    : RepositoryTests<EFUoWAdapter<Guid>, Guid, EFTestEntity, EFTenantScopedTestEntity>
+    : RepositoryTests<Guid, EFTestEntity, EFTenantScopedTestEntity>
 {
     const string ConnectionString =
         "Server=localhost,1433;Database=CoffeeRoastingRepositoryTests;User Id=sa;Password=CoffeeRoasting1!;TrustServerCertificate=True";
@@ -18,9 +18,9 @@ public class EFRepositoryTests
     protected override Guid TenantA => new("aaaaaaaa-0000-0000-0000-000000000000");
     protected override Guid TenantB => new("bbbbbbbb-0000-0000-0000-000000000000");
 
-    protected override EFUoWAdapter<Guid> Open(Guid tenant)
+    protected override UnitOfWork<Guid> Open(Guid tenant)
     {
-        return new EFUoWAdapter<Guid>(NewContext(), tenant);
+        return new UnitOfWork<Guid>(new EFStore<Guid>(NewContext(), tenant));
     }
 
     protected override EFTestEntity PlatformEntity(int id)
@@ -49,7 +49,7 @@ public sealed class TestDbContext(DbContextOptions<TestDbContext> options) : DbC
 
         modelBuilder.Entity<EFTenantScopedTestEntity>().HasKey(entity => entity.Id);
         modelBuilder.Entity<EFTenantScopedTestEntity>().Property(entity => entity.Id).ValueGeneratedNever();
-        modelBuilder.Entity<EFTenantScopedTestEntity>().Property<Guid>(EFUoWAdapter<Guid>.TenantProperty);
+        modelBuilder.Entity<EFTenantScopedTestEntity>().Property<Guid>(EFStore<Guid>.TenantProperty);
     }
 }
 

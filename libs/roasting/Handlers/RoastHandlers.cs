@@ -12,7 +12,7 @@ public sealed class AddRoastHandler(
     IClock clock, 
     IRepository<Guid, Roast> roasts, 
     IRepository<Guid, Bean> beans, 
-    IUnitOfWork<Guid> uow
+    UnitOfWork<Guid> uow
 ) : IRequestHandler<AddRoast, AddRoastResponse>
 {
     public async Task<AddRoastResponse> Handle(AddRoast request, CancellationToken cancellationToken)
