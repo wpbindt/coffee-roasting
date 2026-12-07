@@ -9,13 +9,8 @@ where TEntity : class, HasId<TEntityId>
     Task Insert(IReadOnlyCollection<TEntity> entities);
 }
 
-interface IPendingChanges
-{
-    Task Flush();
-}
-
 public sealed class Repository<TEntityId, TEntity>(IEntityTable<TEntityId, TEntity> table)
-    : IRepository<TEntityId, TEntity>, IPendingChanges
+    : IRepository<TEntityId, TEntity>
 where TEntityId : notnull
 where TEntity : class, HasId<TEntityId>
 {
@@ -43,7 +38,7 @@ where TEntity : class, HasId<TEntityId>
         pending.Add(entity.Id, entity);
     }
 
-    Task IPendingChanges.Flush()
+    public Task Flush()
     {
         return table.Insert(pending.Values.ToList());
     }
