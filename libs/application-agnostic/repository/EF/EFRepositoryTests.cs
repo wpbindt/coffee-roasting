@@ -23,11 +23,6 @@ public class EFRepositoryTests
         return new EFUoWAdapter<Guid>(NewContext(), tenant);
     }
 
-    protected override IRepository<int, TEntity> RepositoryFor<TEntity>(EFUoWAdapter<Guid> unitOfWork)
-    {
-        return new EFRepository<Guid, int, TEntity>(unitOfWork);
-    }
-
     protected override EFTestEntity PlatformEntity(int id)
     {
         return new EFTestEntity(id);

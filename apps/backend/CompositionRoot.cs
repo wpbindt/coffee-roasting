@@ -89,24 +89,26 @@ public static class CompositionRoot
                 services.AddSqlServerPersistence(configuration);
                 break;
         }
+
+        services.AddRepository<Roaster>();
+        services.AddRepository<Roast>();
+        services.AddRepository<Bean>();
+    }
+
+    private static void AddRepository<TEntity>(this IServiceCollection services)
+    where TEntity : class, HasId<Guid>
+    {
+        services.AddScoped<IRepository<Guid, TEntity>>(provider =>
+            provider.GetRequiredService<IUnitOfWork<Guid>>().Repository<Guid, TEntity>());
     }
 
     private static void AddInMemoryPersistence(this IServiceCollection services)
     {
         services.AddSingleton<InMemoryDatabase>();
 
-        services.AddScoped(provider => new InMemoryUoW<Guid>(
+        services.AddScoped<IUnitOfWork<Guid>>(provider => new InMemoryUoW<Guid>(
             provider.GetRequiredService<InMemoryDatabase>(),
             provider.GetRequiredService<CurrentTenant<Guid>>().Tenant));
-        services.AddScoped<IUnitOfWork<Guid>>(provider =>
-            provider.GetRequiredService<InMemoryUoW<Guid>>());
-
-        services.AddScoped<IRepository<Guid, Roaster>>(provider =>
-            new InMemoryRepository<Guid, Roaster>(provider.GetRequiredService<InMemoryUoW<Guid>>()));
-        services.AddScoped<IRepository<Guid, Roast>>(provider =>
-            new InMemoryRepository<Guid, Roast>(provider.GetRequiredService<InMemoryUoW<Guid>>()));
-        services.AddScoped<IRepository<Guid, Bean>>(provider =>
-            new InMemoryRepository<Guid, Bean>(provider.GetRequiredService<InMemoryUoW<Guid>>()));
     }
 
     private static void AddSqlServerPersistence(this IServiceCollection services, IConfiguration configuration)
@@ -114,17 +116,8 @@ public static class CompositionRoot
         services.AddDbContext<CoffeeRoastingDbContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("CoffeeRoasting")));
 
-        services.AddScoped(provider => new EFUoWAdapter<Guid>(
+        services.AddScoped<IUnitOfWork<Guid>>(provider => new EFUoWAdapter<Guid>(
             provider.GetRequiredService<CoffeeRoastingDbContext>(),
             provider.GetRequiredService<CurrentTenant<Guid>>().Tenant));
-        services.AddScoped<IUnitOfWork<Guid>>(provider =>
-            provider.GetRequiredService<EFUoWAdapter<Guid>>());
-
-        services.AddScoped<IRepository<Guid, Roaster>>(provider =>
-            new EFRepository<Guid, Guid, Roaster>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
-        services.AddScoped<IRepository<Guid, Roast>>(provider =>
-            new EFRepository<Guid, Guid, Roast>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
-        services.AddScoped<IRepository<Guid, Bean>>(provider =>
-            new EFRepository<Guid, Guid, Bean>(provider.GetRequiredService<EFUoWAdapter<Guid>>()));
     }
 }

@@ -13,8 +13,11 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
 
     protected abstract TUnitOfWork Open(TTenantId tenant);
 
-    protected abstract IRepository<int, TEntity> RepositoryFor<TEntity>(TUnitOfWork unitOfWork)
-    where TEntity : class, HasId<int>;
+    static IRepository<int, TEntity> RepositoryFor<TEntity>(TUnitOfWork unitOfWork)
+    where TEntity : class, HasId<int>
+    {
+        return unitOfWork.Repository<int, TEntity>();
+    }
 
     protected abstract TPlatformEntity PlatformEntity(int id);
     protected abstract TTenantScopedEntity TenantScopedEntity(int id);

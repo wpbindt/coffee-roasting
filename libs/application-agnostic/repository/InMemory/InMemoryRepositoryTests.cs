@@ -13,11 +13,6 @@ public class InMemoryRepositoryTests
         return new InMemoryUoW<string>(database, tenant);
     }
 
-    protected override IRepository<int, TEntity> RepositoryFor<TEntity>(InMemoryUoW<string> unitOfWork)
-    {
-        return new InMemoryRepository<int, TEntity>(unitOfWork);
-    }
-
     protected override TestEntity PlatformEntity(int id)
     {
         return new TestEntity(id);
