@@ -10,7 +10,7 @@ where TTenantId : notnull
     Task Save(CancellationToken cancellationToken);
 }
 
-public sealed class UnitOfWork<TTenantId>(IEntityTables<TTenantId> tables) : IDisposable
+public sealed class UnitOfWork<TTenantId>(IEntityTables<TTenantId> tables)
 where TTenantId : notnull
 {
     readonly Dictionary<Type, object> repositories = new();
@@ -32,17 +32,6 @@ where TTenantId : notnull
     {
         foreach (var repository in Pending()) await repository.Flush();
         await tables.Save(cancellationToken);
-        Discard();
-    }
-
-    public void Dispose()
-    {
-        Discard();
-        repositories.Clear();
-    }
-
-    void Discard()
-    {
         foreach (var repository in Pending()) repository.Discard();
     }
 

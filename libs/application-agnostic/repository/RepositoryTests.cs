@@ -24,7 +24,7 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     [Fact]
     public async Task ItThrowsOnUnknownEntity()
     {
-        using var unitOfWork = Open(TenantA);
+        var unitOfWork = Open(TenantA);
         var repository = RepositoryFor<TPlatformEntity>(unitOfWork);
 
         await Assert.ThrowsAsync<UnknownEntity>(() => repository.Get(1));
@@ -33,7 +33,7 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     [Fact]
     public async Task ItGivesBackStoredEntity()
     {
-        using var unitOfWork = Open(TenantA);
+        var unitOfWork = Open(TenantA);
         var repository = RepositoryFor<TPlatformEntity>(unitOfWork);
 
         repository.Add(PlatformEntity(9));
@@ -45,12 +45,10 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     [Fact]
     public async Task ItDoesNotShareUncommittedEntitiesWithOtherUnitsOfWork()
     {
-        using (var unitOfWork = Open(TenantA))
-        {
-            RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(9));
-        }
+        var unitOfWork = Open(TenantA);
+        RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(9));
 
-        using var otherUnitOfWork = Open(TenantA);
+        var otherUnitOfWork = Open(TenantA);
         var otherRepository = RepositoryFor<TPlatformEntity>(otherUnitOfWork);
 
         await Assert.ThrowsAsync<UnknownEntity>(() => otherRepository.Get(9));
@@ -59,13 +57,11 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     [Fact]
     public async Task ItSharesCommittedEntitiesWithOtherUnitsOfWork()
     {
-        using (var unitOfWork = Open(TenantA))
-        {
-            RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(9));
-            await unitOfWork.Commit(CancellationToken.None);
-        }
+        var unitOfWork = Open(TenantA);
+        RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(9));
+        await unitOfWork.Commit(CancellationToken.None);
 
-        using var otherUnitOfWork = Open(TenantA);
+        var otherUnitOfWork = Open(TenantA);
         var otherRepository = RepositoryFor<TPlatformEntity>(otherUnitOfWork);
 
         var retrievedEntity = await otherRepository.Get(9);
@@ -76,7 +72,7 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     [Fact]
     public async Task ItListsEntitiesAddedInTheSameUnitOfWork()
     {
-        using var unitOfWork = Open(TenantA);
+        var unitOfWork = Open(TenantA);
         var repository = RepositoryFor<TPlatformEntity>(unitOfWork);
 
         repository.Add(PlatformEntity(1));
@@ -92,14 +88,12 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     {
         var insertionOrder = Enumerable.Range(1, 20).Reverse().ToList();
 
-        using (var unitOfWork = Open(TenantA))
-        {
-            var repository = RepositoryFor<TPlatformEntity>(unitOfWork);
-            foreach (var id in insertionOrder) repository.Add(PlatformEntity(id));
-            await unitOfWork.Commit(CancellationToken.None);
-        }
+        var unitOfWork = Open(TenantA);
+        var repository = RepositoryFor<TPlatformEntity>(unitOfWork);
+        foreach (var id in insertionOrder) repository.Add(PlatformEntity(id));
+        await unitOfWork.Commit(CancellationToken.None);
 
-        using var otherUnitOfWork = Open(TenantA);
+        var otherUnitOfWork = Open(TenantA);
         var entities = await RepositoryFor<TPlatformEntity>(otherUnitOfWork).All();
 
         Assert.NotEqual(insertionOrder, entities.Select(entity => entity.Id));
@@ -108,14 +102,12 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     [Fact]
     public async Task ItDoesNotListOtherTenantsEntities()
     {
-        using (var unitOfWork = Open(TenantA))
-        {
-            RepositoryFor<TTenantScopedEntity>(unitOfWork).Add(TenantScopedEntity(9));
-            await unitOfWork.Commit(CancellationToken.None);
-        }
+        var unitOfWork = Open(TenantA);
+        RepositoryFor<TTenantScopedEntity>(unitOfWork).Add(TenantScopedEntity(9));
+        await unitOfWork.Commit(CancellationToken.None);
 
-        using var tenantAUnitOfWork = Open(TenantA);
-        using var tenantBUnitOfWork = Open(TenantB);
+        var tenantAUnitOfWork = Open(TenantA);
+        var tenantBUnitOfWork = Open(TenantB);
 
         var tenantAEntities = await RepositoryFor<TTenantScopedEntity>(tenantAUnitOfWork).All();
         var tenantBEntities = await RepositoryFor<TTenantScopedEntity>(tenantBUnitOfWork).All();
@@ -127,13 +119,11 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     [Fact]
     public async Task ItSharesPlatformEntitiesBetweenTenants()
     {
-        using (var unitOfWork = Open(TenantA))
-        {
-            RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(9));
-            await unitOfWork.Commit(CancellationToken.None);
-        }
+        var unitOfWork = Open(TenantA);
+        RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(9));
+        await unitOfWork.Commit(CancellationToken.None);
 
-        using var otherUnitOfWork = Open(TenantB);
+        var otherUnitOfWork = Open(TenantB);
         var otherRepository = RepositoryFor<TPlatformEntity>(otherUnitOfWork);
 
         var retrievedEntity = await otherRepository.Get(9);
@@ -144,13 +134,11 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     [Fact]
     public async Task ItIsolatesTenantScopedEntitiesBetweenTenants()
     {
-        using (var unitOfWork = Open(TenantA))
-        {
-            RepositoryFor<TTenantScopedEntity>(unitOfWork).Add(TenantScopedEntity(9));
-            await unitOfWork.Commit(CancellationToken.None);
-        }
+        var unitOfWork = Open(TenantA);
+        RepositoryFor<TTenantScopedEntity>(unitOfWork).Add(TenantScopedEntity(9));
+        await unitOfWork.Commit(CancellationToken.None);
 
-        using var otherUnitOfWork = Open(TenantB);
+        var otherUnitOfWork = Open(TenantB);
         var otherRepository = RepositoryFor<TTenantScopedEntity>(otherUnitOfWork);
 
         await Assert.ThrowsAsync<UnknownEntity>(() => otherRepository.Get(9));
@@ -159,15 +147,13 @@ where TTenantScopedEntity : class, HasId<int>, ITenantScoped<TTenantId>
     [Fact]
     public async Task ItCommitsPlatformAndTenantScopedEntitiesTogether()
     {
-        using (var unitOfWork = Open(TenantA))
-        {
-            RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(42));
-            RepositoryFor<TTenantScopedEntity>(unitOfWork).Add(TenantScopedEntity(42));
+        var unitOfWork = Open(TenantA);
+        RepositoryFor<TPlatformEntity>(unitOfWork).Add(PlatformEntity(42));
+        RepositoryFor<TTenantScopedEntity>(unitOfWork).Add(TenantScopedEntity(42));
 
-            await unitOfWork.Commit(CancellationToken.None);
-        }
+        await unitOfWork.Commit(CancellationToken.None);
 
-        using var otherUnitOfWork = Open(TenantA);
+        var otherUnitOfWork = Open(TenantA);
 
         var platformEntity = await RepositoryFor<TPlatformEntity>(otherUnitOfWork).Get(42);
         var tenantScopedEntity = await RepositoryFor<TTenantScopedEntity>(otherUnitOfWork).Get(42);
