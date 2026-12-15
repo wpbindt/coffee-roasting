@@ -1,7 +1,7 @@
 <card heading="Beans">
     
-    @if (beans().length == 0) {
-        No beans added yet.
+    @if (beans().length === 0) {
+        <p class="text-muted italic">No beans added yet.</p>
     }
 
     <table class="w-full text-left border-collapse">
