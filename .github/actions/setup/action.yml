@@ -4,7 +4,6 @@ description: Install Node, pnpm and the .NET SDK, then restore both dependency t
 runs:
   using: composite
   steps:
-    # Reads the pnpm version from package.json's packageManager field.
     - uses: pnpm/action-setup@v4
 
     - uses: actions/setup-node@v4
@@ -16,8 +15,6 @@ runs:
       with:
         global-json-file: global.json
 
-    # setup-dotnet only caches against packages.lock.json, which this workspace
-    # does not use, so cache the package folder against the project files.
     - uses: actions/cache@v4
       with:
         path: ~/.nuget/packages
@@ -25,4 +22,7 @@ runs:
         restore-keys: nuget-${{ runner.os }}-
 
     - run: pnpm install --frozen-lockfile
+      shell: bash
+
+    - run: dotnet restore CoffeeRoasting.slnx
       shell: bash
