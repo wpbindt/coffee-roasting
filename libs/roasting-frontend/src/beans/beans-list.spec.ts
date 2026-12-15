@@ -64,6 +64,16 @@ describe('beans-list', () => {
 
         await screen.findByText('Milky cake');
         await screen.findByText('Colombian express');
+        const noBeansMessage = screen.queryByText('No beans added yet.');
+        expect(noBeansMessage).toBeNull();
+    });
+
+    it('shows a nice message when there are no beans', async () => {
+        mockBeansService.getBeans = vi.fn(async () => []);
+
+        await renderComponent();
+
+        await screen.findByText('No beans added yet.')
     });
 
     it('renders the right beans for the right roaster', async () => {

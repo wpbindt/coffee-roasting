@@ -1,4 +1,9 @@
 <card heading="Beans">
+    
+    @if (beans().length == 0) {
+        No beans added yet.
+    }
+
     <table class="w-full text-left border-collapse">
         <tbody>
             @for (bean of beans(); track bean.id) {
