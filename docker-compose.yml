@@ -8,3 +8,22 @@ services:
       MSSQL_SA_PASSWORD: "CoffeeRoasting1!"
     ports:
       - "1433:1433"
+    healthcheck:
+      # `docker compose up --wait` blocks on this, so the pipeline can start the
+      # backend the moment the database accepts logins.
+      test:
+        - CMD
+        - /opt/mssql-tools18/bin/sqlcmd
+        - -C
+        - -S
+        - localhost
+        - -U
+        - sa
+        - -P
+        - CoffeeRoasting1!
+        - -Q
+        - SELECT 1
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s

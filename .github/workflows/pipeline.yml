@@ -1,0 +1,99 @@
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  BACKEND_URL: http://localhost:5080
+
+jobs:
+  commit:
+    name: Commit stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      - name: Acceptance tests, no I/O
+        run: pnpm exec nx no-io acceptance-tests --output-style=static
+
+      - name: Publish the backend
+        run: dotnet publish apps/backend/Backend.csproj --configuration Release --output dist/backend
+        env:
+          SkipOpenApi: 'true'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backend
+          path: dist/backend
+          retention-days: 7
+
+  acceptance:
+    name: Acceptance stage
+    needs: commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: backend
+          path: dist/backend
+
+      - name: Start SQL Server
+        run: docker compose up -d --wait
+
+      - name: Start the backend
+        env:
+          ASPNETCORE_URLS: http://localhost:5080
+          # The published appsettings.json already points at the compose
+          # database; this only selects the SQL Server composition root.
+          EXECUTION_ENVIRONMENT: local
+        run: |
+          # The app reads appsettings.json, which holds the connection string,
+          # relative to its working directory, so run it from the artifact.
+          cd dist/backend
+          chmod +x ./Backend
+          nohup ./Backend > "$GITHUB_WORKSPACE/backend.log" 2>&1 &
+          backend=$!
+
+          # The app maps no route to /, so any response means it is listening.
+          # Migrations run during startup, before the first response.
+          for _ in $(seq 1 60); do
+            if ! kill -0 "$backend" 2>/dev/null; then
+              echo "The backend exited during startup."
+              cat "$GITHUB_WORKSPACE/backend.log"
+              exit 1
+            fi
+            if curl -s -o /dev/null --max-time 2 "$BACKEND_URL/"; then
+              echo "Backend is up."
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "The backend did not come up within 60 seconds."
+          cat "$GITHUB_WORKSPACE/backend.log"
+          exit 1
+
+      - name: Acceptance tests, no UI
+        run: pnpm exec nx no-ui acceptance-tests --output-style=static
+        env:
+          SkipOpenApi: 'true'
+
+      - name: Backend log
+        if: failure()
+        run: cat backend.log
