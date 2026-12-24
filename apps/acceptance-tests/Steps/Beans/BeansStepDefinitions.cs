@@ -5,12 +5,12 @@ using Xunit;
 namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 
 [Binding]
-public sealed class BeansStepDefinitions(IBeansDriver beans)
+public sealed class BeansStepDefinitions(IBeansDriver beans, ScenarioWorld world)
 {
-    [When("{string} adds a bean called {string}")]
-    public async Task RoasterAddsABeanCalled(RoasterContext roaster, BeanContext bean)
+    [When("{string} adds a bean:")]
+    public async Task RoasterAddsABean(RoasterContext roaster, DataTable newBean)
     {
-        await beans.AddBean(roaster, bean);
+        await beans.AddBean(roaster, world.Bean(newBean.Rows.Single()["Name"]));
     }
 
     [Then("{string} sees the following beans:")]

@@ -10,7 +10,9 @@ Feature: Coffee beans
 
   Scenario: Save one type of bean
     Given I add a roaster named "Dak"
-    When "Dak" adds a bean called "Milky cake"
+    When "Dak" adds a bean:
+        | Name       |
+        | Milky cake |
     Then "Dak" sees the following beans:
         | Name |
         | Milky cake |
@@ -18,8 +20,12 @@ Feature: Coffee beans
   @ui
   Scenario: Save two types of beans
     Given I add a roaster named "Dak"
-    When "Dak" adds a bean called "Milky cake"
-    When "Dak" adds a bean called "Lemongrass"
+    When "Dak" adds a bean:
+        | Name       |
+        | Milky cake |
+    When "Dak" adds a bean:
+        | Name       |
+        | Lemongrass |
     Then "Dak" sees the following beans:
         | Name |
         | Milky cake |
