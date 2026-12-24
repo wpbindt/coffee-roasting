@@ -81,7 +81,14 @@ jobs:
       - name: Start the frontend
         run: .github/scripts/start-frontend.sh "$FRONTEND_URL" "$GITHUB_WORKSPACE/frontend.log"
 
+      - uses: actions/cache@v4
+        id: browser
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('apps/acceptance-tests/AcceptanceTests.csproj') }}
+
       - name: Install the browser the tests drive
+        if: steps.browser.outputs.cache-hit != 'true'
         run: |
           dotnet build apps/acceptance-tests/AcceptanceTests.csproj --no-restore
           pwsh apps/acceptance-tests/bin/Debug/net10.0/playwright.ps1 install --with-deps chromium
