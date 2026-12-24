@@ -33,7 +33,7 @@ jobs:
         run: pnpm exec nx build frontend --output-style=static
 
       - name: Unit tests
-        run: pnpm exec nx run-many -t test --exclude acceptance-tests --output-style=static
+        run: pnpm exec nx run-many -t test --output-style=static
 
       - name: Acceptance tests, no I/O
         run: pnpm exec nx no-io acceptance-tests --output-style=static

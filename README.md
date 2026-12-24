@@ -17,7 +17,7 @@ npx nx serve frontend    # http://localhost:4200
 ## Unit tests
 
 ```sh
-npx nx run-many -t test --exclude acceptance-tests
+npx nx run-many -t test
 ```
 
 ## Acceptance tests

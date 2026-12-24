@@ -35,6 +35,9 @@
           "EXECUTION_ENVIRONMENT": "in_memory"
         }
       }
+    },
+    "test": {
+      "executor": "nx:noop"
     }
   }
 }
