@@ -84,6 +84,19 @@
         }
       ]
     },
+    "serve-prebuilt": {
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
+      "executor": "@nx/web:file-server",
+      "options": {
+        "staticFilePath": "dist/apps/frontend/browser",
+        "spa": true,
+        "watch": false,
+        "port": 4200
+      }
+    },
     "serve-static": {
       "continuous": true,
       "readyWhen": {
