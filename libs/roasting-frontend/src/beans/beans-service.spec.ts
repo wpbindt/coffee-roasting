@@ -11,7 +11,13 @@ describe('BeansService', () => {
         expectedBeans = [];
 
         async function addBean(x_Tenant_Id: string, body: AddBean): Promise<AddBeanResponse> {
-            expectedBeans.push(new BeanDTO({ id: `bean-${expectedBeans.length + 1}`, name: body.beanName }));
+            expectedBeans.push(new BeanDTO({
+                id: `bean-${expectedBeans.length + 1}`,
+                name: body.beanName,
+                variety: body.variety,
+                process: body.process,
+                origin: body.origin,
+            }));
             return new AddBeanResponse();
         }
 

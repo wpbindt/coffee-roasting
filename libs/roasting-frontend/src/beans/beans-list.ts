@@ -30,8 +30,14 @@ export class BeansList {
         this.modal().close();
     }
     
-    async saveBean(beanName: string) {
-        await this.beansService.addBean(this.roasterId(), beanName);
+    async saveBean(beanName: string, variety: string, process: string, origin: string) {
+        await this.beansService.addBean(
+            this.roasterId(),
+            beanName,
+            variety || undefined,
+            process || undefined,
+            origin || undefined,
+        );
         this.modal().close();
         await this.load();
     }

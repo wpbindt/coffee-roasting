@@ -10,8 +10,10 @@ public sealed class UiBeansDriver(IPage page) : IBeansDriver
   {
     await GoToBeansPage(roaster);
     await page.GetByLabel("Add bean").ClickAsync();
-    var beanNameInput = page.GetByRole(AriaRole.Textbox, new () { Name = "Bean name" });
-    await beanNameInput.FillAsync(bean.Name);
+    await Fill("Bean name", bean.Name);
+    await Fill("Variety", bean.Variety);
+    await Fill("Process", bean.Process);
+    await Fill("Origin", bean.Origin);
     var saveButton = page.GetByRole(AriaRole.Button, new () { Name = "Save bean" });
     await saveButton.ClickAsync();
     await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
@@ -31,11 +33,20 @@ public sealed class UiBeansDriver(IPage page) : IBeansDriver
             var cells = rows.Nth(row).GetByRole(AriaRole.Cell);
             beans.Add(new BeanDetails(
                 await cells.Nth(0).InnerTextAsync(),
-                null, null, null
+                await cells.Nth(1).InnerTextAsync(),
+                await cells.Nth(2).InnerTextAsync(),
+                await cells.Nth(3).InnerTextAsync()
             ));
 
     }
     return beans.ToImmutableList();
+  }
+
+  private async Task Fill(string field, string? value)
+  {
+    if (value is null) return;
+
+    await page.GetByRole(AriaRole.Textbox, new () { Name = field }).FillAsync(value);
   }
 
   private async Task GoToBeansPage(RoasterContext roaster)

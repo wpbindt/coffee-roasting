@@ -5,9 +5,22 @@
     }
 
     <table class="w-full text-left border-collapse">
+        <thead>
+            <tr>
+                <th class="border-b border-border py-2">Name</th>
+                <th class="border-b border-border py-2">Variety</th>
+                <th class="border-b border-border py-2">Process</th>
+                <th class="border-b border-border py-2">Origin</th>
+            </tr>
+        </thead>
         <tbody>
             @for (bean of beans(); track bean.id) {
-                <tr><td class="border-b border-border py-2">{{ bean.name }}</td></tr>
+                <tr>
+                    <td class="border-b border-border py-2">{{ bean.name }}</td>
+                    <td class="border-b border-border py-2">{{ bean.variety }}</td>
+                    <td class="border-b border-border py-2">{{ bean.process }}</td>
+                    <td class="border-b border-border py-2">{{ bean.origin }}</td>
+                </tr>
             }
         </tbody>
     </table>
@@ -19,11 +32,14 @@
             <card heading="Add bean" class="w-112 max-w-[calc(100vw_-_2rem)]">
                 <div class="mt-4 flex flex-col gap-4">
                     <text-field #beanNameInput inputId="bean-name" label="Bean name" />
+                    <text-field #varietyInput inputId="bean-variety" label="Variety" />
+                    <text-field #processInput inputId="bean-process" label="Process" />
+                    <text-field #originInput inputId="bean-origin" label="Origin" />
 
                     <div class="flex flex-wrap items-center justify-end gap-4">
                         <button kind="secondary" aria-label="Cancel" (click)="cancelAdding()">Cancel</button>
 
-                        <button kind="primary" aria-label="Save bean" (click)="saveBean(beanNameInput.value)">Save bean</button>
+                        <button kind="primary" aria-label="Save bean" (click)="saveBean(beanNameInput.value, varietyInput.value, processInput.value, originInput.value)">Save bean</button>
                     </div>
                 </div>
             </card>

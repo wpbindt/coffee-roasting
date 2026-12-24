@@ -21,21 +21,12 @@ Feature: Coffee beans
   Scenario: Save two types of beans
     Given I add a roaster named "Dak"
     When "Dak" adds a bean:
-        | Name       |
-        | Milky cake |
+        | Name       | Variety | Process | Origin   |
+        | Milky cake | Bourbon | Washed  | Ethiopia |
     When "Dak" adds a bean:
         | Name       |
         | Lemongrass |
     Then "Dak" sees the following beans:
-        | Name |
-        | Milky cake |
-        | Lemongrass |
-
-  Scenario: Save a bean's variety, process and origin
-    Given I add a roaster named "Dak"
-    When "Dak" adds a bean:
         | Name       | Variety | Process | Origin   |
         | Milky cake | Bourbon | Washed  | Ethiopia |
-    Then "Dak" sees the following beans:
-        | Name       | Variety | Process | Origin   |
-        | Milky cake | Bourbon | Washed  | Ethiopia |
+        | Lemongrass |         |         |          |
