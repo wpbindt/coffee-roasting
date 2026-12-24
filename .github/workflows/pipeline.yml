@@ -76,56 +76,10 @@ jobs:
         env:
           ASPNETCORE_URLS: http://localhost:5080
           EXECUTION_ENVIRONMENT: local
-        run: |
-          # The app reads appsettings.json, which holds the connection string,
-          # relative to its working directory, so run it from the artifact.
-          cd dist/backend
-          chmod +x ./Backend
-          nohup ./Backend > "$GITHUB_WORKSPACE/backend.log" 2>&1 &
-          backend=$!
-
-          # The app maps no route to /, so any response means it is listening.
-          # Migrations run during startup, before the first response.
-          for _ in $(seq 1 60); do
-            if ! kill -0 "$backend" 2>/dev/null; then
-              echo "The backend exited during startup."
-              cat "$GITHUB_WORKSPACE/backend.log"
-              exit 1
-            fi
-            if curl -s -o /dev/null --max-time 2 "$BACKEND_URL/"; then
-              echo "Backend is up."
-              exit 0
-            fi
-            sleep 1
-          done
-
-          echo "The backend did not come up within 60 seconds."
-          cat "$GITHUB_WORKSPACE/backend.log"
-          exit 1
+        run: .github/scripts/start-backend.sh "$BACKEND_URL" "$GITHUB_WORKSPACE/backend.log"
 
       - name: Start the frontend
-        run: |
-          # serve-prebuilt serves the commit stage's build; it does not rebuild.
-          nohup pnpm exec nx serve-prebuilt frontend --output-style=static \
-            > "$GITHUB_WORKSPACE/frontend.log" 2>&1 &
-          frontend=$!
-
-          for _ in $(seq 1 60); do
-            if ! kill -0 "$frontend" 2>/dev/null; then
-              echo "The frontend exited during startup."
-              cat "$GITHUB_WORKSPACE/frontend.log"
-              exit 1
-            fi
-            if curl -s -o /dev/null --max-time 2 "$FRONTEND_URL/"; then
-              echo "Frontend is up."
-              exit 0
-            fi
-            sleep 1
-          done
-
-          echo "The frontend did not come up within 60 seconds."
-          cat "$GITHUB_WORKSPACE/frontend.log"
-          exit 1
+        run: .github/scripts/start-frontend.sh "$FRONTEND_URL" "$GITHUB_WORKSPACE/frontend.log"
 
       - name: Install the browser the tests drive
         run: |
