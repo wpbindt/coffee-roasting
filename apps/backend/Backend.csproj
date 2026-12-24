@@ -8,12 +8,12 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- Emit the OpenAPI document at build time; the acceptance tests generate
-         their client from it. -->
+    <!-- The frontend generates its API client from this document. -->
     <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
-    <!-- `dotnet ef` builds the project, and that build boots the app to emit
-         the document. Turn the document off for those builds. -->
-    <OpenApiGenerateDocuments Condition="'$(SkipOpenApi)' == 'true'">false</OpenApiGenerateDocuments>
+    <!-- Emitting the document boots the app to read its routes, which every
+         other build pays for and none of them need. The backend's
+         `generate-openapi` target asks for it instead. -->
+    <OpenApiGenerateDocumentsOnBuild>false</OpenApiGenerateDocumentsOnBuild>
     <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)</OpenApiDocumentsDirectory>
   </PropertyGroup>
 

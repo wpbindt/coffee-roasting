@@ -37,8 +37,6 @@ jobs:
 
       - name: Publish the backend
         run: dotnet publish apps/backend/Backend.csproj --configuration Release --output dist/backend --no-restore
-        env:
-          SkipOpenApi: 'true'
 
       - uses: actions/upload-artifact@v4
         with:
@@ -133,13 +131,9 @@ jobs:
         run: |
           dotnet build apps/acceptance-tests/AcceptanceTests.csproj --no-restore
           pwsh apps/acceptance-tests/bin/Debug/net10.0/playwright.ps1 install --with-deps chromium
-        env:
-          SkipOpenApi: 'true'
 
       - name: Acceptance tests, UI
         run: pnpm exec nx ui acceptance-tests --output-style=static
-        env:
-          SkipOpenApi: 'true'
 
       - name: Backend log
         if: failure()

@@ -12,7 +12,7 @@
           "projects": [
             "backend"
           ],
-          "target": "build"
+          "target": "generate-openapi"
         }
       ],
       "outputs": [

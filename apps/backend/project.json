@@ -12,21 +12,21 @@
         "cwd": "{workspaceRoot}",
         "command": "dotnet run --project apps/backend/Backend.csproj",
         "env": {
-          "EXECUTION_ENVIRONMENT": "local",
-          "SkipOpenApi": "true"
+          "EXECUTION_ENVIRONMENT": "local"
         }
       }
     },
     "watch": {
       "continuous": true,
       "executor": "nx:run-commands",
-      "dependsOn": ["db"],
+      "dependsOn": [
+        "db"
+      ],
       "options": {
         "cwd": "{workspaceRoot}",
         "command": "dotnet watch --no-hot-reload run --project apps/backend/Backend.csproj",
         "env": {
-          "EXECUTION_ENVIRONMENT": "local",
-          "SkipOpenApi": "true"
+          "EXECUTION_ENVIRONMENT": "local"
         }
       }
     },
@@ -42,10 +42,39 @@
         "cwd": "{workspaceRoot}",
         "command": "dotnet ef migrations add {args.name} --project apps/backend/Backend.csproj --output-dir Infrastructure/Migrations",
         "env": {
-          "EXECUTION_ENVIRONMENT": "local",
-          "SkipOpenApi": "true"
+          "EXECUTION_ENVIRONMENT": "local"
         }
       }
+    },
+    "generate-openapi": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "build"
+      ],
+      "outputs": [
+        "{projectRoot}/Backend.json"
+      ],
+      "cache": true,
+      "options": {
+        "cwd": "apps/backend",
+        "command": "dotnet build -t:GenerateOpenApiDocuments --no-restore --no-dependencies",
+        "env": {
+          "EXECUTION_ENVIRONMENT": "in_memory"
+        }
+      }
+    },
+    "build": {
+      "outputs": [
+        "{projectRoot}/bin",
+        "{projectRoot}/obj/**/*",
+        "!{projectRoot}/obj/**/project.assets.json",
+        "!{projectRoot}/obj/**/project.nuget.cache",
+        "!{projectRoot}/obj/**/project.packagespec.json",
+        "!{projectRoot}/obj/**/*.nuget.dgspec.json",
+        "!{projectRoot}/obj/**/*.nuget.g.props",
+        "!{projectRoot}/obj/**/*.nuget.g.targets",
+        "!{projectRoot}/obj/**/*.OpenApiFiles.cache"
+      ]
     }
   }
 }
