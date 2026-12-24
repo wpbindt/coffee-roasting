@@ -1,6 +1,6 @@
 using CoffeeRoasting.AcceptanceTests.Support;
 using Reqnroll;
-using Xunit;
+using Reqnroll.Assist;
 
 namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 
@@ -10,14 +10,19 @@ public sealed class BeansStepDefinitions(IBeansDriver beans, ScenarioWorld world
     [When("{string} adds a bean:")]
     public async Task RoasterAddsABean(RoasterContext roaster, DataTable newBean)
     {
-        await beans.AddBean(roaster, world.Bean(newBean.Rows.Single()["Name"]));
+        var row = newBean.Rows.Single();
+        row.TryGetValue("Variety", out var variety);
+        row.TryGetValue("Process", out var process);
+        row.TryGetValue("Origin", out var origin);
+        var name = row["Name"];
+
+        world.NewBean(name, variety, process, origin);
+        await beans.AddBean(roaster, world.Bean(name));
     }
 
     [Then("{string} sees the following beans:")]
     public async Task RoasterSeesTheFollowingBeans(RoasterContext roaster, DataTable expectedBeans)
     {
-        var expectedBeanNames = expectedBeans.Rows.Select(row => row["Name"]).Order();
-        var actualBeanNames = (await beans.GetBeans(roaster)).Order();
-        Assert.Equal(expectedBeanNames, actualBeanNames);
+        expectedBeans.CompareToSet(await beans.GetBeans(roaster));
     }
 }

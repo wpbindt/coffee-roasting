@@ -14,4 +14,7 @@ public sealed class ScenarioWorld
         _beans.TryGetValue(name, out var bean)
             ? bean
             : _beans[name] = new BeanContext(name);
+
+    public void NewBean(string name, string? variety, string? process, string? origin) =>
+        _beans[name] = new BeanContext(name, variety, process, origin);
 }

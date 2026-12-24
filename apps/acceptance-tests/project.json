@@ -9,7 +9,7 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": "{workspaceRoot}",
-        "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj --filter-trait \"Category=ui\"",
+        "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj --filter-trait \"Category=ui\" --filter-not-trait \"Category=skip\"",
         "env": {
           "ACCEPTANCE_TEST_TARGET": "ui"
         }
@@ -19,7 +19,7 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": "{workspaceRoot}",
-        "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj",
+        "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj --filter-not-trait \"Category=skip\"",
         "env": {
           "ACCEPTANCE_TEST_TARGET": "backend"
         }
@@ -29,7 +29,7 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": "{workspaceRoot}",
-        "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj",
+        "command": "dotnet test apps/acceptance-tests/AcceptanceTests.csproj --filter-not-trait \"Category=skip\"",
         "env": {
           "ACCEPTANCE_TEST_TARGET": "no-io",
           "EXECUTION_ENVIRONMENT": "in_memory"

@@ -7,10 +7,10 @@ namespace CoffeeRoasting.AcceptanceTests.Steps.Beans;
 
 public sealed class BackendBeansDriver(IServiceCommunicator<Guid> backend) : IBeansDriver
 {
-    public async Task<ImmutableList<string>> GetBeans(RoasterContext roaster)
+    public async Task<ImmutableList<BeanDetails>> GetBeans(RoasterContext roaster)
     {
         return (await backend.Send(roaster.Id, new GetBeans(), CancellationToken.None)).Beans
-            .Select(bean => bean.Name)
+            .Select(bean => new BeanDetails(bean.Name, null, null, null))
             .ToImmutableList();
     }
 

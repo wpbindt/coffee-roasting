@@ -30,3 +30,13 @@ Feature: Coffee beans
         | Name |
         | Milky cake |
         | Lemongrass |
+
+  @skip
+  Scenario: Save a bean's variety, process and origin
+    Given I add a roaster named "Dak"
+    When "Dak" adds a bean:
+        | Name       | Variety | Process | Origin   |
+        | Milky cake | Bourbon | Washed  | Ethiopia |
+    Then "Dak" sees the following beans:
+        | Name       | Variety | Process | Origin   |
+        | Milky cake | Bourbon | Washed  | Ethiopia |

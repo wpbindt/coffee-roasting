@@ -18,20 +18,21 @@ public sealed class UiBeansDriver(IPage page) : IBeansDriver
     await page.GetByRole(AriaRole.Cell, new () { Name = bean.Name }).First.WaitForAsync();
   }
 
-  public async Task<ImmutableList<string>> GetBeans(RoasterContext roaster)
+  public async Task<ImmutableList<BeanDetails>> GetBeans(RoasterContext roaster)
   {
     await GoToBeansPage(roaster);
 
     var rows = page.GetByRole(AriaRole.Row)
                    .Filter(new () { Has = page.GetByRole(AriaRole.Cell) });
 
-    var beans = new List<string>();
+    var beans = new List<BeanDetails>();
     for (var row = 0; row < await rows.CountAsync(); row++)
     {
             var cells = rows.Nth(row).GetByRole(AriaRole.Cell);
-            beans.Add(
-                await cells.Nth(0).InnerTextAsync()
-            );
+            beans.Add(new BeanDetails(
+                await cells.Nth(0).InnerTextAsync(),
+                null, null, null
+            ));
 
     }
     return beans.ToImmutableList();
