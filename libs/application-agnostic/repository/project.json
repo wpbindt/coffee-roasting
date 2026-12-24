@@ -3,5 +3,23 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/application-agnostic/repository",
-  "tags": []
+  "tags": [],
+  "targets": {
+    "test": {
+      "options": {
+        "args": ["--no-build", "--no-restore", "--filter-not-trait", "Category=integration"]
+      }
+    },
+    "integration-test": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "cache": true,
+      "outputs": ["{projectRoot}/TestResults"],
+      "options": {
+        "cwd": "libs/application-agnostic/repository",
+        "command": "dotnet test",
+        "args": ["--no-build", "--no-restore", "--filter-trait", "Category=integration"]
+      }
+    }
+  }
 }

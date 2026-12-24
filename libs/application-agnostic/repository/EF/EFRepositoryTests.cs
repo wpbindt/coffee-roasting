@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
+using Xunit;
 
 namespace CoffeeRoasting.Repository;
 
+[Trait("Category", "integration")]
 public class EFRepositoryTests
     : RepositoryTests<Guid, EFTestEntity, EFTenantScopedTestEntity>
 {
