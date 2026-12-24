@@ -25,6 +25,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
 
+      - name: Build the backend
+        run: pnpm exec nx build backend --output-style=static
+
+      - name: Build the frontend
+        run: pnpm exec nx build frontend --output-style=static
+
       - name: Acceptance tests, no I/O
         run: pnpm exec nx no-io acceptance-tests --output-style=static
 
