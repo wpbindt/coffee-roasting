@@ -10,12 +10,15 @@ public sealed class BackendBeansDriver(IServiceCommunicator<Guid> backend) : IBe
     public async Task<ImmutableList<BeanDetails>> GetBeans(RoasterContext roaster)
     {
         return (await backend.Send(roaster.Id, new GetBeans(), CancellationToken.None)).Beans
-            .Select(bean => new BeanDetails(bean.Name, null, null, null))
+            .Select(bean => new BeanDetails(bean.Name, bean.Variety, bean.Process, bean.Origin))
             .ToImmutableList();
     }
 
     public async Task AddBean(RoasterContext roaster, BeanContext bean)
     {
-        bean.Id = (await backend.Send(roaster.Id, new AddBean(bean.Name), CancellationToken.None)).Id;
+        bean.Id = (await backend.Send(
+            roaster.Id,
+            new AddBean(bean.Name, bean.Variety, bean.Process, bean.Origin),
+            CancellationToken.None)).Id;
     }
 }

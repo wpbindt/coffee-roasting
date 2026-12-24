@@ -5,7 +5,7 @@ using CoffeeRoasting.Server.Messaging;
 namespace CoffeeRoasting.Roasting.Handlers;
 
 
-public sealed record BeanDTO(Guid Id, string Name);
+public sealed record BeanDTO(Guid Id, string Name, string? Variety, string? Process, string? Origin);
 public sealed record GetBeansResponse(ImmutableList<BeanDTO> Beans) : IResponse;
 public sealed record GetBeans() : IRequest<GetBeansResponse>;
 
@@ -18,14 +18,19 @@ public sealed class GetBeansHandler(
     var beans = await repository.All()!;
     return new GetBeansResponse(
       beans
-        .Select(bean => new BeanDTO(bean.Id, bean.Name))
+        .Select(bean => new BeanDTO(bean.Id, bean.Name, bean.Variety, bean.Process, bean.Origin))
         .ToImmutableList()
     );
   }
 }
 
 public sealed record AddBeanResponse(Guid Id, string Name) : IResponse;
-public sealed record AddBean(string BeanName) : IRequest<AddBeanResponse>;
+public sealed record AddBean(
+  string BeanName,
+  string? Variety = null,
+  string? Process = null,
+  string? Origin = null
+) : IRequest<AddBeanResponse>;
 
 public sealed class AddBeanHandler(
   IRepository<Guid, Bean> repository,
@@ -34,7 +39,7 @@ public sealed class AddBeanHandler(
 {
   public async Task<AddBeanResponse> Handle(AddBean request, CancellationToken cancellationToken)
   {
-    var bean = new Bean(Guid.NewGuid(), request.BeanName);
+    var bean = new Bean(Guid.NewGuid(), request.BeanName, request.Variety, request.Process, request.Origin);
     repository.Add(bean);
     await uow.Commit(cancellationToken);
     return new AddBeanResponse(bean.Id, bean.Name);
